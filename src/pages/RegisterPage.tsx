@@ -2,8 +2,10 @@ import React, {JSX, useState} from "react";
 import {Button, Form} from "react-bootstrap";
 import AlertComponent from "../components/AlertComponent";
 import {Helmet} from "react-helmet";
+import {useTranslation} from "react-i18next";
 
 const RegisterForm: React.FC = () => {
+    const [t] = useTranslation();
     const [error, setError] = useState(false);
     const [message, setMessage] = useState("");
     const [formData, setFormData] = useState({
@@ -41,7 +43,7 @@ const RegisterForm: React.FC = () => {
         }).then((response: Response) => response.json())
             .then((data) => {
                 setError(false);
-                setMessage("Account created successfully. Redirecting to login in 3s...");
+                setMessage(`${t(`register_form.user_created_successfully`).toString()} 3s...`);
                 setTimeout(() => {
                     window.location.href = "/dashboard/";
                 }, 3*10e2);
@@ -58,25 +60,25 @@ const RegisterForm: React.FC = () => {
             }
             <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="formEmail" onChange={handleInputChange}>
-                    <Form.Label>Email address</Form.Label>
-                    <Form.Control name="email" type="email" placeholder="Email"/>
+                    <Form.Label>{t("forms.email_address")}</Form.Label>
+                    <Form.Control name="email" type="email" placeholder={t("forms.email_address")}/>
                     <Form.Text className="text-muted">
-                        We'll never share your email with anyone else.
+                        {t("forms.text")}
                     </Form.Text>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="formPassword" onChange={handleInputChange}>
-                    <Form.Label>Password</Form.Label>
-                    <Form.Control name="password" type="password" placeholder="Password"/>
+                    <Form.Label>{t("forms.password")}</Form.Label>
+                    <Form.Control name="password" type="password" placeholder={t("forms.password")}/>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="formPasswordConfirm" onChange={handleInputChange}>
-                    <Form.Label>Confirm password</Form.Label>
-                    <Form.Control name="password2" type="password" placeholder="Password again"/>
+                    <Form.Label>{t("forms.password")}</Form.Label>
+                    <Form.Control name="password2" type="password" placeholder={t("forms.password")}/>
                 </Form.Group>
 
                 <Button variant="primary" type="submit">
-                    Submit
+                    {t("forms.submit")}
                 </Button>
             </Form>
         </>

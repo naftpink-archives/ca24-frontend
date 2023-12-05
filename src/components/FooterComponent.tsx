@@ -1,11 +1,13 @@
-import {JSX} from "react";
+import React from "react";
+import {useTranslation} from "react-i18next";
 
-function FooterComponent(): JSX.Element {
+const FooterComponent: React.FC  = () => {
+    const [t] = useTranslation();
     return (
         <footer className="page-footer container-fluid text-center bottom-0 position-fixed">
-            <p>Created by naftusdev and heeaart </p>
+            <p>{t("footer.copyright")} naftusdev, heeaart</p>
         </footer>
-    );
+    )
 }
 
 export default FooterComponent;
