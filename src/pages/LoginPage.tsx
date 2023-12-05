@@ -39,6 +39,10 @@ const LoginForm: React.FC = () => {
         }).then((response: Response) => response.json())
             .then((data) => {
                 setCookie("token", `${data.token}`);
+                setMessage("Logged in... Redirect in 3s");
+                setTimeout(() => {
+                    window.location.href = "/dashboard/";
+                }, 3*10e2);
             })
             .catch((error) => {
                 setError(true);

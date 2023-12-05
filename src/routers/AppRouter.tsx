@@ -9,6 +9,8 @@ import AdminDashboardLayout from "../layouts/AdminDashboardLayout";
 import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
 import ErrorNotFoundPage from "../pages/errors/ErrorNotFoundPage";
 import UsersManagePage from "../pages/admin/UsersManagePage";
+import UserDashboardLayout from "../layouts/UserDashboardLayout";
+import UserDashboardPage from "../pages/users/UserDashboardPage";
 
 
 const appRouter = createBrowserRouter(
@@ -30,6 +32,10 @@ const appRouter = createBrowserRouter(
             <Route path="/admin/" element={<AdminDashboardLayout/>} errorElement={<ErrorNotFoundPage/>}>
                 <Route index element={<AdminDashboardPage/>}/>
                 <Route path="users" element={<UsersManagePage/>}/>
+            </Route>
+            <Route path="/dashboard/" element={<UserDashboardLayout/>} errorElement={<ErrorNotFoundPage/>}>
+                <Route index element={<UserDashboardPage/>}/>
+                <Route path="topup" element={<h1>Placeholder</h1>}/>
             </Route>
         </>
     )

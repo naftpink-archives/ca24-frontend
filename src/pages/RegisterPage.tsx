@@ -41,7 +41,10 @@ const RegisterForm: React.FC = () => {
         }).then((response: Response) => response.json())
             .then((data) => {
                 setError(false);
-                setMessage("Account created successfully. You can login now!");
+                setMessage("Account created successfully. Redirecting to login in 3s...");
+                setTimeout(() => {
+                    window.location.href = "/dashboard/";
+                }, 3*10e2);
             })
             .catch((error) => {
                 setMessage(`Server responded with ${error}`);
