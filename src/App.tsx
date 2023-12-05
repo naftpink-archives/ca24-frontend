@@ -1,12 +1,10 @@
 import React from 'react';
-import NavBarComponent from "./components/NavBarComponent";
+import {RouterProvider} from "react-router-dom";
+import appRouter from "./routers/AppRouter";
 
 function App() {
   return (
-    <div className="App">
-      <NavBarComponent/>
-
-    </div>
+    <RouterProvider router={appRouter}/>
   );
 }
 
