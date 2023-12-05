@@ -2,6 +2,7 @@ import React, {JSX, useState} from "react";
 import {Button, Form} from "react-bootstrap";
 import {useCookies} from "react-cookie";
 import AlertComponent from "../components/AlertComponent";
+import {Helmet} from "react-helmet";
 
 const LoginForm: React.FC = () => {
     const [cookies, setCookie, removeCookie] = useCookies(['token']);
@@ -78,7 +79,12 @@ const LoginForm: React.FC = () => {
 
 const LoginPage = (): JSX.Element  => {
     return (
-        <LoginForm/>
+        <>
+            <Helmet>
+                <title>Aneta24 - Login Page</title>
+            </Helmet>
+            <LoginForm/>
+        </>
     )
 }
 

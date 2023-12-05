@@ -1,6 +1,7 @@
 import React, {JSX, useState} from "react";
 import {Button, Form} from "react-bootstrap";
 import AlertComponent from "../components/AlertComponent";
+import {Helmet} from "react-helmet";
 
 const RegisterForm: React.FC = () => {
     const [error, setError] = useState(false);
@@ -82,7 +83,12 @@ const RegisterForm: React.FC = () => {
 
 const RegisterPage = (): JSX.Element  => {
     return (
-        <RegisterForm/>
+        <>
+            <Helmet>
+                <title>Aneta24 - Register Page</title>
+            </Helmet>
+            <RegisterForm/>
+        </>
     )
 }
 
