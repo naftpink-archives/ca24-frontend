@@ -12,18 +12,20 @@ import UsersManagePage from "../pages/admin/UsersManagePage";
 import UserDashboardLayout from "../layouts/UserDashboardLayout";
 import UserDashboardPage from "../pages/users/UserDashboardPage";
 
+const loggedIn = false;
+
 
 const appRouter = createBrowserRouter(
     createRoutesFromElements(
         <>
             <Route path="/" element={<RootLayout/>} errorElement={<ErrorNotFoundPage/>}>
                 <Route index element={<HomePage/>}/>
-                <Route path="login" element={document.cookie.length !== 0 ? (
+                <Route path="login" element={loggedIn ? (
                     <Navigate replace to="/"/>
                 ) : (
                     <LoginPage/>
                 )}/>
-                <Route path="register" element={document.cookie.length !== 0 ? (
+                <Route path="register" element={loggedIn ? (
                     <Navigate replace to="/"/>
                 ) : (
                     <RegisterPage/>

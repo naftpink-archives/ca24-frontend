@@ -1,20 +1,21 @@
-import {JSX, useState} from "react";
+import React, {useState} from "react";
 import {Alert, Button} from "react-bootstrap";
+import {useTranslation} from "react-i18next";
 
-const AlertComponent = (props: {message: string, error?: boolean}): JSX.Element => {
+const AlertComponent: React.FC<{message: string, error?: boolean}> = (message, error?) => {
     const [show, setShow] = useState(true);
-
+    const [t] = useTranslation();
     return (
         <>
-            <Alert show={show} variant={props.error ? "danger" : "success"}>
-                <Alert.Heading>{props.error ? "Error" : "Info"}</Alert.Heading>
+            <Alert show={show} variant={error ? "danger" : "success"}>
+                <Alert.Heading>{error ? "Error" : "Info"}</Alert.Heading>
                 <p>
-                    {props.message}
+
                 </p>
                 <hr />
                 <div className="d-flex justify-content-end">
                     <Button onClick={() => setShow(false)} variant="outline-success">
-                        Close me
+                        {t("alert.close_button")}
                     </Button>
                 </div>
             </Alert>

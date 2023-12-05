@@ -1,7 +1,7 @@
-import React, {JSX} from 'react';
+import React from 'react';
 import {Helmet} from "react-helmet";
 
-const NotFoundPage = (): JSX.Element => {
+const NotFoundPage: React.FC = () => {
     return (
         <>
             <Helmet>
