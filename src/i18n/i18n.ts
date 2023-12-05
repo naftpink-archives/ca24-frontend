@@ -20,7 +20,7 @@ i18n
             lookupFromPathIndex: 0,
             lookupFromSubdomainIndex: 0,
         },
-        debug: true,
+        debug: process.env.NODE_ENV === "development",
         fallbackLng: 'en',
         interpolation: {
             escapeValue: false, // not needed for react as it escapes by default
@@ -42,7 +42,7 @@ i18n
                     },
                     admin_dashboard: {
                         panel_name: "Admin Dashboard",
-                        users_manager: "Users Management",
+                        user_manager: "Users Management",
                     },
                     forms: {
                         submit: "Submit",
@@ -67,44 +67,7 @@ i18n
                 }
             },
             pl: {
-                translation: {
-                    main_dashboard: {
-                        home: "Strona Główna",
-                        login: "Zaloguj się",
-                        register: "Zarejestruj się",
-                    },
-                    dashboards: {
-                        return_to_main_page: "Powrót na Stronę Główną",
-                    },
-                    user_dashboard: {
-                        panel_name: "Panel Użytkownika",
-                        top_up: "Doładuj konto",
-                    },
-                    admin_dashboard: {
-                        panel_name: "Panel Admina",
-                        users_manager: "Zarządzanie Użytkownikami"
-                    },
-                    forms: {
-                        submit: "Wyślij",
-                        email_address: "Adres Email",
-                        password: "Hasło",
-                        text: "Nigdy nie udostępnimy twoich danych nikomu.",
-                        server_responded: "Serwer wysłał odpowiedź: ",
-                    },
-                    register_form: {
-                        user_created_successfully: "Rejestracja udana! Przekierowanie na stronę logowania za ",
-                    },
-                    login_form: {
-                        user_logged_successfully: "Logowanie się powiodło! Przekierowanie do dashboardu za ",
-                    },
-                    alert: {
-                        close_button: "Zamknij",
-                        show_alert: "Pokaż Wiadomość",
-                    },
-                    footer: {
-                        copyright: "Stworzone przez: ",
-                    }
-                }
+
             }
         }
     });

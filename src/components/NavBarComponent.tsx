@@ -1,7 +1,7 @@
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
-import React, {JSX} from "react";
+import React from "react";
 import {useTranslation} from "react-i18next";
 
 export const DefaultNavbarComponent: React.FC  = () => {
@@ -33,7 +33,7 @@ export const AdminNavbarComponent: React.FC  = () => {
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="me-auto">
                         <Nav.Link href="/">{t('dashboards.return_to_main_page')}</Nav.Link>
-                        <Nav.Link href="/admin/users">{t('admin_dashboard.users_manager')}</Nav.Link>
+                        <Nav.Link href="/admin/users">{t('admin_dashboard.user_manager')}</Nav.Link>
                         {
                             /* <Nav.Link href="/register">Register</Nav.Link> */
                         }
