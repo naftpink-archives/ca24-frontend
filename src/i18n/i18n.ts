@@ -1,0 +1,112 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+i18n
+    // detect user language
+    // learn more: https://github.com/i18next/i18next-browser-languageDetector
+    .use(LanguageDetector)
+    // pass the i18n instance to react-i18next.
+    .use(initReactI18next)
+    // init i18next
+    // for all options read: https://www.i18next.com/overview/configuration-options
+    .init({
+        detection: {
+            order: ['querystring', 'cookie', 'localStorage', 'sessionStorage', 'navigator', 'htmlTag', 'path', 'subdomain'],
+            lookupQuerystring: 'lng',
+            lookupCookie: 'language',
+            lookupLocalStorage: 'i18nextLng',
+            lookupSessionStorage: 'i18nextLng',
+            lookupFromPathIndex: 0,
+            lookupFromSubdomainIndex: 0,
+        },
+        debug: true,
+        fallbackLng: 'en',
+        interpolation: {
+            escapeValue: false, // not needed for react as it escapes by default
+        },
+        resources: {
+            en: {
+                translation: {
+                    main_dashboard: {
+                        home: "Home",
+                        login: "Login",
+                        register: "Register",
+                    },
+                    dashboards: {
+                        return_to_main_page: "Return to Main Page",
+                    },
+                    user_dashboard: {
+                        panel_name: "User Dashboard",
+                        top_up: "Top up",
+                    },
+                    admin_dashboard: {
+                        panel_name: "Admin Dashboard",
+                        users_manager: "Users Management",
+                    },
+                    forms: {
+                        submit: "Submit",
+                        email_address: "Email Address",
+                        password: "Password",
+                        text: "We'll never share your data with anyone else.",
+                        server_responded: "Server responded with: ",
+                    },
+                    register_form: {
+                        user_created_successfully: "Registration success! Redirect to login page in ",
+                    },
+                    login_form: {
+                        user_logged_successfully: "Login success! Redirect to dashboard in ",
+                    },
+                    alert: {
+                        close_button: "Close me",
+                        show_alert: "Show Alert",
+                    },
+                    footer: {
+                        copyright: "Created by: ",
+                    }
+                }
+            },
+            pl: {
+                translation: {
+                    main_dashboard: {
+                        home: "Strona Główna",
+                        login: "Zaloguj się",
+                        register: "Zarejestruj się",
+                    },
+                    dashboards: {
+                        return_to_main_page: "Powrót na Stronę Główną",
+                    },
+                    user_dashboard: {
+                        panel_name: "Panel Użytkownika",
+                        top_up: "Doładuj konto",
+                    },
+                    admin_dashboard: {
+                        panel_name: "Panel Admina",
+                        users_manager: "Zarządzanie Użytkownikami"
+                    },
+                    forms: {
+                        submit: "Wyślij",
+                        email_address: "Adres Email",
+                        password: "Hasło",
+                        text: "Nigdy nie udostępnimy twoich danych nikomu.",
+                        server_responded: "Serwer wysłał odpowiedź: ",
+                    },
+                    register_form: {
+                        user_created_successfully: "Rejestracja udana! Przekierowanie na stronę logowania za ",
+                    },
+                    login_form: {
+                        user_logged_successfully: "Logowanie się powiodło! Przekierowanie do dashboardu za ",
+                    },
+                    alert: {
+                        close_button: "Zamknij",
+                        show_alert: "Pokaż Wiadomość",
+                    },
+                    footer: {
+                        copyright: "Stworzone przez: ",
+                    }
+                }
+            }
+        }
+    });
+
+export default i18n;

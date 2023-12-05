@@ -1,13 +1,13 @@
-import {JSX} from 'react';
+import React from 'react';
 import {Outlet} from 'react-router-dom';
-import NavBarComponent from "../components/NavBarComponent";
+import {DefaultNavbarComponent} from "../components/NavBarComponent";
 import FooterComponent from "../components/FooterComponent";
 
-const rootLayout = (): JSX.Element => {
+const RootLayout: React.FC = () => {
     return (
         <div className="App">
             <header>
-                <NavBarComponent/>
+                <DefaultNavbarComponent/>
             </header>
             <main>
                 <Outlet/>
@@ -17,4 +17,4 @@ const rootLayout = (): JSX.Element => {
     )
 }
 
-export default rootLayout;
+export default RootLayout;

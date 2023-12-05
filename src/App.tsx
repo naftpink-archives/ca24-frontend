@@ -4,7 +4,9 @@ import appRouter from "./routers/AppRouter";
 
 function App() {
   return (
-    <RouterProvider router={appRouter}/>
+      <>
+        <RouterProvider router={appRouter}/>
+      </>
   );
 }
 

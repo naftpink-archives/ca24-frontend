@@ -3,8 +3,10 @@ import {Button, Form} from "react-bootstrap";
 import {useCookies} from "react-cookie";
 import AlertComponent from "../components/AlertComponent";
 import {Helmet} from "react-helmet";
+import {useTranslation} from "react-i18next";
 
 const LoginForm: React.FC = () => {
+    const [t] = useTranslation();
     // eslint-disable-next-line
     const [cookies, setCookie, removeCookie] = useCookies(['token']);
 
@@ -39,17 +41,13 @@ const LoginForm: React.FC = () => {
         }).then((response: Response) => response.json())
             .then((data) => {
                 setCookie("token", `${data.token}`);
-                setMessage("Logged in... Redirect in 3s");
+                setMessage(`${t(`login_form.user_logged_successfully`).toString()} 3s`);
                 setTimeout(() => {
                     window.location.href = "/dashboard/";
                 }, 3*10e2);
             })
             .catch((error) => {
                 setError(true);
-                if (error.code === 404){
-                    setMessage("Route doesn't exist!");
-                    return;
-                }
                 setMessage(`Server responded with ${error}`);
             });
     }
@@ -61,20 +59,20 @@ const LoginForm: React.FC = () => {
             }
             <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="formEmail" onChange={handleInputChange}>
-                    <Form.Label>Email address</Form.Label>
-                    <Form.Control name="email" type="email" placeholder="Email"/>
+                    <Form.Label>{t("forms.email_address")}</Form.Label>
+                    <Form.Control name="email" type="email" placeholder={t("forms.email_address")}/>
                     <Form.Text className="text-muted">
-                        We'll never share your email with anyone else.
+                        {t("forms.text")}
                     </Form.Text>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="formPassword" onChange={handleInputChange}>
-                    <Form.Label>Password</Form.Label>
-                    <Form.Control name="password" type="password" placeholder="Password"/>
+                    <Form.Label>{t("forms.password")}</Form.Label>
+                    <Form.Control name="password" type="password" placeholder={t("forms.password")}/>
                 </Form.Group>
 
                 <Button variant="primary" type="submit">
-                    Submit
+                    {t("forms.submit")}
                 </Button>
             </Form>
         </>
