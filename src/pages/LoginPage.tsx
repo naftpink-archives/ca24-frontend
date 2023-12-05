@@ -5,6 +5,7 @@ import AlertComponent from "../components/AlertComponent";
 import {Helmet} from "react-helmet";
 
 const LoginForm: React.FC = () => {
+    // eslint-disable-next-line
     const [cookies, setCookie, removeCookie] = useCookies(['token']);
 
     const [error, setError] = useState(false);
