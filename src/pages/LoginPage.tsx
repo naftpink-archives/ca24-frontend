@@ -1,4 +1,4 @@
-import React, {JSX, lazy, Suspense, useState} from "react";
+import React, {lazy, Suspense, useState} from "react";
 import {Button, Form} from "react-bootstrap";
 import {useCookies} from "react-cookie";
 import {Helmet} from "react-helmet";
@@ -7,9 +7,10 @@ import {useTranslation} from "react-i18next";
 
 const AlertComponent = lazy(() => import("../components/AlertComponent"));
 
+const timeout: number = 3*10e2;
+
 const LoginForm: React.FC = () => {
     const [t] = useTranslation();
-    // eslint-disable-next-line
     const [cookies, setCookie, removeCookie] = useCookies(['token']);
 
     const [error, setError] = useState(false);
@@ -33,7 +34,7 @@ const LoginForm: React.FC = () => {
             "email": formData.email,
             "password": formData.password
         }
-        fetch(`${process.env.REACT_APP_API_URL}/login`, {
+        fetch(`${process.env.PUBLIC_API_URL}/login`, {
             method: "POST",
             headers: {
                 Accept: "application/json",
@@ -43,10 +44,9 @@ const LoginForm: React.FC = () => {
         }).then((response: Response) => response.json())
             .then((data) => {
                 setCookie("token", `${data.token}`);
-                setMessage(`${t(`login_form.user_logged_successfully`).toString()} 3s`);
                 setTimeout(() => {
                     window.location.href = "/dashboard/";
-                }, 3*10e2);
+                }, timeout);
             })
             .catch((error) => {
                 setError(true);
@@ -84,11 +84,12 @@ const LoginForm: React.FC = () => {
     )
 }
 
-const LoginPage = (): JSX.Element  => {
+const LoginPage: React.FC = ()  => {
+    const [t] = useTranslation();
     return (
         <>
             <Helmet>
-                <title>Aneta24 - Login Page</title>
+                <title>Aneta24 - {t("main_dashboard.login")}</title>
             </Helmet>
             <LoginForm/>
         </>
