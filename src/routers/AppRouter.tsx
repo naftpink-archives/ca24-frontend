@@ -1,16 +1,21 @@
 import {
     createBrowserRouter, createRoutesFromElements, Navigate, Route
 } from "react-router-dom";
-import HomePage from "../pages/HomePage";
-import LoginPage from "../pages/LoginPage";
-import RegisterPage from "../pages/RegisterPage";
-import RootLayout from "../layouts/RootLayout";
-import AdminDashboardLayout from "../layouts/AdminDashboardLayout";
-import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
-import ErrorNotFoundPage from "../pages/errors/ErrorNotFoundPage";
-import UsersManagePage from "../pages/admin/UsersManagePage";
-import UserDashboardLayout from "../layouts/UserDashboardLayout";
-import UserDashboardPage from "../pages/users/UserDashboardPage";
+
+import {lazy} from "react";
+
+const HomePage = lazy(() => import('../pages/HomePage'));
+const LoginPage = lazy(() => import('../pages/LoginPage'));
+const RegisterPage = lazy(() => import('../pages/RegisterPage'));
+const RootLayout = lazy(() => import("../layouts/RootLayout"));
+const UserDashboardLayout = lazy(() => import("../layouts/UserDashboardLayout"));
+const UserDashboardPage = lazy(() => import('../pages/users/UserDashboardPage'));
+const AdminDashboardLayout = lazy(() => import("../layouts/AdminDashboardLayout"));
+const AdminDashboardPage = lazy(() => import("../pages/admin/AdminDashboardPage"));
+const UsersManagePage = lazy(() => import("../pages/admin/UsersManagePage"));
+const ErrorNotFoundPage = lazy(() => import("../pages/errors/ErrorNotFoundPage"));
+
+
 
 const loggedIn = false;
 

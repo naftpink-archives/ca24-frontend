@@ -1,9 +1,11 @@
-import React from 'react';
+import React, {lazy, Suspense} from 'react';
 import {Outlet} from 'react-router-dom';
-import FooterComponent from "../components/FooterComponent";
 import {UserNavbarComponent} from "../components/NavBarComponent";
 import {Helmet} from "react-helmet";
 import {useTranslation} from "react-i18next";
+
+
+const FooterComponent = lazy(() => import("../components/FooterComponent"));
 
 const UserLayout: React.FC = () => {
     const { t } = useTranslation();
@@ -18,7 +20,9 @@ const UserLayout: React.FC = () => {
             <main>
                 <Outlet/>
             </main>
-            <FooterComponent/>
+            <Suspense fallback={<div>Loading...</div>}>
+                <FooterComponent/>
+            </Suspense>
         </div>
     )
 }
