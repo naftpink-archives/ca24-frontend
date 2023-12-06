@@ -34,7 +34,7 @@ const RegisterForm: React.FC = () => {
             "email": formData.email,
             "password": formData.password
         }
-        fetch(`${process.env.REACT_APP_API_URL}/register`, {
+        fetch(`${process.env.PUBLIC_API_URL}/register`, {
             method: "POST",
             headers: {
                 Accept: "application/json",
@@ -89,11 +89,12 @@ const RegisterForm: React.FC = () => {
     )
 }
 
-const RegisterPage = (): JSX.Element  => {
+const RegisterPage: React.FC = ()  => {
+    const [t] = useTranslation();
     return (
         <>
             <Helmet>
-                <title>Aneta24 - Register Page</title>
+                <title>Aneta24 - {t("main_dashboard.register")}</title>
             </Helmet>
             <RegisterForm/>
         </>
