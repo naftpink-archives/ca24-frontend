@@ -1,9 +1,11 @@
-import React, {JSX, useState} from "react";
+import React, {JSX, lazy, Suspense, useState} from "react";
 import {Button, Form} from "react-bootstrap";
 import {useCookies} from "react-cookie";
-import AlertComponent from "../components/AlertComponent";
 import {Helmet} from "react-helmet";
 import {useTranslation} from "react-i18next";
+
+
+const AlertComponent = lazy(() => import("../components/AlertComponent"));
 
 const LoginForm: React.FC = () => {
     const [t] = useTranslation();
@@ -55,7 +57,9 @@ const LoginForm: React.FC = () => {
     return (
         <>
             {message &&
-                <AlertComponent error={error} message={message}/>
+                <Suspense fallback={<div className="text-center">Loading...</div>}>
+                    <AlertComponent error={error} message={message}/>
+                </Suspense>
             }
             <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="formEmail" onChange={handleInputChange}>
