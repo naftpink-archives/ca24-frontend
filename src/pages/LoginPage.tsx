@@ -1,6 +1,5 @@
 import React, {lazy, Suspense, useState} from "react";
 import {Button, Form} from "react-bootstrap";
-import {useCookies} from "react-cookie";
 import {Helmet} from "react-helmet";
 import {useTranslation} from "react-i18next";
 
@@ -11,12 +10,11 @@ const timeout: number = 3*10e2;
 
 const LoginForm: React.FC = () => {
     const [t] = useTranslation();
-    const [cookies, setCookie, removeCookie] = useCookies(['token']);
 
     const [error, setError] = useState(false);
     const [message, setMessage] = useState("");
     const [formData, setFormData] = useState({
-        email: '',
+        login: '',
         password: ''
     });
 
@@ -30,28 +28,26 @@ const LoginForm: React.FC = () => {
 
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault();
-        const postData = {
-            "email": formData.email,
-            "password": formData.password
-        }
-        fetch(`${process.env.PUBLIC_API_URL}/login`, {
+        fetch(`${process.env.PUBLIC_API_URL}/login/`, {
             method: "POST",
             headers: {
                 Accept: "application/json",
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(postData)
-        }).then((response: Response) => response.json())
-            .then((data) => {
-                setCookie("token", `${data.token}`);
+            body: JSON.stringify(formData)
+        }).then((response: Response) => {
+            if(response.status != 200){
+                setError(true);
+                return;
+            }
+            const json_resp = response.json()
+            json_resp.then((data) => {
+                localStorage.setItem("token", `${data.JWT_token}`)
                 setTimeout(() => {
                     window.location.href = "/dashboard/";
                 }, timeout);
             })
-            .catch((error) => {
-                setError(true);
-                setMessage(`Server responded with ${error}`);
-            });
+        });
     }
 
     return (
@@ -62,12 +58,9 @@ const LoginForm: React.FC = () => {
                 </Suspense>
             }
             <Form onSubmit={handleSubmit}>
-                <Form.Group className="mb-3" controlId="formEmail" onChange={handleInputChange}>
-                    <Form.Label>{t("forms.email_address")}</Form.Label>
-                    <Form.Control name="email" type="email" placeholder={t("forms.email_address")}/>
-                    <Form.Text className="text-muted">
-                        {t("forms.text")}
-                    </Form.Text>
+                <Form.Group className="mb-3" controlId="formLogin" onChange={handleInputChange}>
+                    <Form.Label>{t("forms.username")}</Form.Label>
+                    <Form.Control name="login" type="text" placeholder={t("forms.username")}/>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="formPassword" onChange={handleInputChange}>

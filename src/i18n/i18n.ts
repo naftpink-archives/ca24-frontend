@@ -45,6 +45,7 @@ i18n
                         user_manager: "Users Management",
                     },
                     forms: {
+                        username: "Username",
                         submit: "Submit",
                         email_address: "Email Address",
                         password: "Password",
@@ -85,6 +86,7 @@ i18n
                         users_manager: "Zarządzanie Użytkownikami"
                     },
                     forms: {
+                        username: "Nazwa użytkownika",
                         submit: "Wyślij",
                         email_address: "Adres Email",
                         password: "Hasło",

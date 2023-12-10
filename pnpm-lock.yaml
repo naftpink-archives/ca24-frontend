@@ -38,9 +38,6 @@ dependencies:
   react-router-dom:
     specifier: ^6.20.1
     version: 6.20.1(react-dom@18.2.0)(react@18.2.0)
-  typescript:
-    specifier: ^4.9.5
-    version: 4.9.5
 
 devDependencies:
   '@rsbuild/core':
@@ -70,6 +67,9 @@ devDependencies:
   react-refresh:
     specifier: ^0.14.0
     version: 0.14.0
+  typescript:
+    specifier: ^4.9.5
+    version: 4.9.5
   web-vitals:
     specifier: ^2.1.4
     version: 2.1.4
@@ -883,7 +883,7 @@ packages:
     resolution: {integrity: sha512-1FXk9E2Hm+QzZQ7z+McJiHL4NW1F2EzMu9Nq9i3zAaGqibafqYwCVU6WyWAuyQRRzOlxou8xZSyXLEN8oKj24g==}
     engines: {node: '>=4.2.0'}
     hasBin: true
-    dev: false
+    dev: true
 
   /uncontrollable@7.2.1(react@18.2.0):
     resolution: {integrity: sha512-svtcfoTADIB0nT9nltgjujTi7BzVmwjZClOmskKu/E8FW9BXzg9os8OLr4f8Dlnk0rYWJIWr4wv9eKUXiQvQwQ==}
