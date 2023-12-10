@@ -4,8 +4,10 @@ import {
 
 import {lazy} from "react";
 
+
 const HomePage = lazy(() => import('../pages/HomePage'));
 const LoginPage = lazy(() => import('../pages/LoginPage'));
+const LogoutPage = lazy(() => import('../pages/LogoutPage'));
 const RegisterPage = lazy(() => import('../pages/RegisterPage'));
 const RootLayout = lazy(() => import("../layouts/RootLayout"));
 const UserDashboardLayout = lazy(() => import("../layouts/UserDashboardLayout"));
@@ -15,12 +17,10 @@ const AdminDashboardPage = lazy(() => import("../pages/admin/AdminDashboardPage"
 const UsersManagePage = lazy(() => import("../pages/admin/UsersManagePage"));
 const ErrorNotFoundPage = lazy(() => import("../pages/errors/ErrorNotFoundPage"));
 
-
-
 const loggedIn = false;
 
-
-const appRouter = createBrowserRouter(
+// @ts-ignore
+const AppRouter = createBrowserRouter(
     createRoutesFromElements(
         <>
             <Route path="/" element={<RootLayout/>} errorElement={<ErrorNotFoundPage/>}>
@@ -35,6 +35,11 @@ const appRouter = createBrowserRouter(
                 ) : (
                     <RegisterPage/>
                 )}/>
+                <Route path="logout" element={!localStorage.getItem("token") ? (
+                    <Navigate replace to="/"/>
+                ) : (
+                    <LogoutPage/>
+                )}/>
             </Route>
             <Route path="/admin/" element={<AdminDashboardLayout/>} errorElement={<ErrorNotFoundPage/>}>
                 <Route index element={<AdminDashboardPage/>}/>
@@ -48,4 +53,4 @@ const appRouter = createBrowserRouter(
     )
 );
 
-export default appRouter;
+export default AppRouter;
