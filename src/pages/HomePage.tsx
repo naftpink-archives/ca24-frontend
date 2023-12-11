@@ -1,17 +1,19 @@
-import React from 'react';
-import {useTranslation} from "react-i18next";
-import {Helmet} from "react-helmet";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { Helmet } from "react-helmet";
 
 const HomePage: React.FC = () => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
     return (
         <>
             <Helmet>
-                <title>Aneta24 - {t('main_dashboard.home')}</title>
+                <title>Aneta24 - {t("main_dashboard.home")}</title>
             </Helmet>
-            <h1 className="text-center">Placeholder - {t('main_dashboard.home')}</h1>
+            <h1 className="text-center">
+                Placeholder - {t("main_dashboard.home")}
+            </h1>
         </>
-    )
-}
+    );
+};
 
 export default HomePage;
