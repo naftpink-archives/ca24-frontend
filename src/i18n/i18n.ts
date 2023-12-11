@@ -1,27 +1,30 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
-i18n
-    // detect user language
-    // learn more: https://github.com/i18next/i18next-browser-languageDetector
-    .use(LanguageDetector)
-    // pass the i18n instance to react-i18next.
+i18n.use(LanguageDetector)
     .use(initReactI18next)
-    // init i18next
-    // for all options read: https://www.i18next.com/overview/configuration-options
     .init({
         detection: {
-            order: ['querystring', 'cookie', 'localStorage', 'sessionStorage', 'navigator', 'htmlTag', 'path', 'subdomain'],
-            lookupQuerystring: 'lng',
-            lookupCookie: 'language',
-            lookupLocalStorage: 'i18nextLng',
-            lookupSessionStorage: 'i18nextLng',
+            order: [
+                "querystring",
+                "cookie",
+                "localStorage",
+                "sessionStorage",
+                "navigator",
+                "htmlTag",
+                "path",
+                "subdomain",
+            ],
+            lookupQuerystring: "lng",
+            lookupCookie: "language",
+            lookupLocalStorage: "i18nextLng",
+            lookupSessionStorage: "i18nextLng",
             lookupFromPathIndex: 0,
             lookupFromSubdomainIndex: 0,
         },
         debug: process.env.NODE_ENV === "development",
-        fallbackLng: 'en',
+        fallbackLng: "en",
         interpolation: {
             escapeValue: false, // not needed for react as it escapes by default
         },
@@ -53,10 +56,12 @@ i18n
                         server_responded: "Server responded with: ",
                     },
                     register_form: {
-                        user_created_successfully: "Registration success! Redirect to login page in ",
+                        user_created_successfully:
+                            "Registration success! Redirect to login page in ",
                     },
                     login_form: {
-                        user_logged_successfully: "Login success! Redirect to dashboard in ",
+                        user_logged_successfully:
+                            "Login success! Redirect to dashboard in ",
                     },
                     alert: {
                         close_button: "Close me",
@@ -64,8 +69,8 @@ i18n
                     },
                     footer: {
                         copyright: "Created by: ",
-                    }
-                }
+                    },
+                },
             },
             pl: {
                 translation: {
@@ -83,7 +88,7 @@ i18n
                     },
                     admin_dashboard: {
                         panel_name: "Panel Admina",
-                        users_manager: "Zarządzanie Użytkownikami"
+                        users_manager: "Zarządzanie Użytkownikami",
                     },
                     forms: {
                         username: "Nazwa użytkownika",
@@ -94,10 +99,12 @@ i18n
                         server_responded: "Serwer wysłał odpowiedź: ",
                     },
                     register_form: {
-                        user_created_successfully: "Rejestracja udana! Przekierowanie na stronę logowania za ",
+                        user_created_successfully:
+                            "Rejestracja udana! Przekierowanie na stronę logowania za ",
                     },
                     login_form: {
-                        user_logged_successfully: "Logowanie się powiodło! Przekierowanie do dashboardu za ",
+                        user_logged_successfully:
+                            "Logowanie się powiodło! Przekierowanie do dashboardu za ",
                     },
                     alert: {
                         close_button: "Zamknij",
@@ -105,10 +112,10 @@ i18n
                     },
                     footer: {
                         copyright: "Stworzone przez: ",
-                    }
-                }
-            }
-        }
+                    },
+                },
+            },
+        },
     });
 
 export default i18n;

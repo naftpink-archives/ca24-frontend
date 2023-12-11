@@ -1,13 +1,13 @@
-import React from 'react';
-import {RouterProvider} from "react-router-dom";
+import React from "react";
+import { RouterProvider } from "react-router-dom";
 import AppRouter from "./routers/AppRouter";
 
 function App() {
-  return (
-      <>
-        <RouterProvider router={AppRouter}/>
-      </>
-  );
+    return (
+        <>
+            <RouterProvider router={AppRouter} />
+        </>
+    );
 }
 
 export default App;

@@ -1,5 +1,5 @@
-import React from 'react';
-import {Helmet} from "react-helmet";
+import React from "react";
+import { Helmet } from "react-helmet";
 
 const NotFoundPage: React.FC = () => {
     return (
@@ -10,7 +10,7 @@ const NotFoundPage: React.FC = () => {
             <h1 className="text-center">Error</h1>
             <h2 className="text-center">Page not found!</h2>
         </>
-    )
-}
+    );
+};
 
 export default NotFoundPage;

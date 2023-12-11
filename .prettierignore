@@ -1,0 +1,13 @@
+dist
+node_modules
+.env.*
+pnpm-lock.yaml
+package.json
+*.config.*
+**/*.env.*
+**/*.d.ts
+tsconfig.json
+public
+.gitignore
+*.html
+*.md
