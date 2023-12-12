@@ -26,7 +26,7 @@ i18n.use(LanguageDetector)
         debug: process.env.NODE_ENV === "development",
         fallbackLng: "en",
         interpolation: {
-            escapeValue: false, // not needed for react as it escapes by default
+            escapeValue: false,
         },
         resources: {
             en: {
@@ -70,6 +70,15 @@ i18n.use(LanguageDetector)
                     footer: {
                         copyright: "Created by: ",
                     },
+                    errors: {
+                        common: {
+                            error: "Error",
+                        },
+                        not_found: {
+                            text: "Page not found! Please check if the URL is correct!",
+                            title: "Page not found!",
+                        },
+                    },
                 },
             },
             pl: {
@@ -112,6 +121,10 @@ i18n.use(LanguageDetector)
                     },
                     footer: {
                         copyright: "Stworzone przez: ",
+                    },
+                    errors: {
+                        page_not_found:
+                            "Strona nie została znaleziona na serwerze! Upewnij się, że wpisujesz prawidłowy URL!",
                     },
                 },
             },
