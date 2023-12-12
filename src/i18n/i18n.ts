@@ -123,8 +123,13 @@ i18n.use(LanguageDetector)
                         copyright: "Stworzone przez: ",
                     },
                     errors: {
-                        page_not_found:
-                            "Strona nie została znaleziona na serwerze! Upewnij się, że wpisujesz prawidłowy URL!",
+                        common: {
+                            error: "Błąd",
+                        },
+                        not_found: {
+                            text: "Strona nie została znaleziona! Proszę upewnij się, że adres URL jest prawidłowy!",
+                            title: "Strona nie została znaleziona!",
+                        },
                     },
                 },
             },
