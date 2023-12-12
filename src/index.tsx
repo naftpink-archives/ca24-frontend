@@ -6,6 +6,7 @@ import reportWebVitals from "./reportWebVitals"; //DEBUG
 import { disableReactDevTools } from "@fvilers/disable-react-devtools";
 import "bootstrap/dist/css/bootstrap.css";
 import { CookiesProvider } from "react-cookie";
+import { UserProvider } from "./contexts/UserContext";
 
 const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement,
@@ -17,9 +18,11 @@ if (process.env.NODE_ENV !== "development") {
 
 root.render(
     <React.StrictMode>
-        <CookiesProvider>
-            <App />
-        </CookiesProvider>
+        <UserProvider>
+            <CookiesProvider>
+                <App />
+            </CookiesProvider>
+        </UserProvider>
     </React.StrictMode>,
 );
 
