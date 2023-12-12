@@ -3,7 +3,7 @@ node_modules
 .env.*
 pnpm-lock.yaml
 package.json
-*.config.*
+**.config.**
 **/*.env.*
 **/*.d.ts
 tsconfig.json
