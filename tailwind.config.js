@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/pages/HomePage.tsx"],
+  content: ["./src/**/*.{tsx,ts,jsx}"],
   theme: {
     extend: {},
   },
