@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Form } from "react-bootstrap";
 import constance_variables from "../utils/constance_variables";
 import { useUser } from "../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
@@ -91,8 +90,8 @@ const LoginForm: React.FC = () => {
 
     return (
         <>
-            <Form onSubmit={handleSubmit}>
-                <Form.Group
+            <form onSubmit={handleSubmit}>
+                {/*<Form.Group
                     className="mb-3"
                     controlId="formLogin"
                     onChange={handleInputChange}
@@ -120,8 +119,8 @@ const LoginForm: React.FC = () => {
 
                 <Button variant="primary" type="submit">
                     {t("forms.submit")}
-                </Button>
-            </Form>
+                </Button> */}
+            </form>
         </>
     );
 };
