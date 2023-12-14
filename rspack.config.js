@@ -18,6 +18,15 @@ module.exports = {
             {
                 test: /\.tsx$/,
                 type: 'tsx',
+                use: {
+                    loader: 'builtin:swc-loader',
+                    transform: {
+                        react: {
+                            development: isDev,
+                            refresh: isDev,
+                        },
+                    },
+                }
             },
             {
                 test: /\.ts$/,
