@@ -3,7 +3,8 @@ import { pluginReact } from '@rsbuild/plugin-react';
 
 export default defineConfig({
     html:{
-      template: "./index.html",
+        favicon: "./public/favicon.ico",
+        template: "./index.html",
     },
     server:{
         port: 3000,
