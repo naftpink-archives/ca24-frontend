@@ -1,7 +1,7 @@
 import React, { lazy, Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import { UserNavbarComponent } from "../components/NavBarComponent";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 
 const FooterComponent = lazy(() => import("../components/FooterComponent"));

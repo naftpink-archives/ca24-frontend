@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 const HomePage: React.FC = () => {
     const { t } = useTranslation();
@@ -13,7 +13,7 @@ const HomePage: React.FC = () => {
                 Placeholder - {t("main_dashboard.home")}
             </h1>
         </>
-        )
+    );
 };
 
 export default HomePage;

@@ -7,6 +7,7 @@ import reportWebVitals from "./reportWebVitals"; //DEBUG
 import { disableReactDevTools } from "@fvilers/disable-react-devtools";
 import { CookiesProvider } from "react-cookie";
 import { UserProvider } from "./contexts/UserContext";
+import { HelmetProvider } from "react-helmet-async";
 
 const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement,
@@ -18,11 +19,13 @@ if (process.env.NODE_ENV !== "development") {
 
 root.render(
     <React.StrictMode>
-        <UserProvider>
-            <CookiesProvider>
-                <App />
-            </CookiesProvider>
-        </UserProvider>
+        <HelmetProvider>
+            <UserProvider>
+                <CookiesProvider>
+                    <App />
+                </CookiesProvider>
+            </UserProvider>
+        </HelmetProvider>
     </React.StrictMode>,
 );
 

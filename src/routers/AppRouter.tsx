@@ -37,7 +37,11 @@ const loggedIn = false;
 const AppRouter = createBrowserRouter(
     createRoutesFromElements(
         <>
-            <Route path="/" element={<RootLayout />} errorElement={<ErrorNotFoundPage />}>
+            <Route
+                path="/"
+                element={<RootLayout />}
+                errorElement={<ErrorNotFoundPage />}
+            >
                 <Route index element={<HomePage />} />
                 <Route
                     path="login"

@@ -1,5 +1,5 @@
-import React, { lazy, Suspense, useState } from "react";
-import { Helmet } from "react-helmet";
+import React from "react";
+import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import LoginForm from "../forms/LoginForm";
 
