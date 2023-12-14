@@ -13,23 +13,29 @@ module.exports = {
         rules: [
             {
                 test: /\.jsx$/,
-                use: {
-                    loader: 'builtin:swc-loader',
-                    options: {
-                        jsc: {
-                            parser: {
-                                syntax: 'ecmascript',
-                                jsx: true,
-                            },
-                            transform: {
-                                react: {
-                                    development: isDev,
-                                    refresh: isDev,
-                                },
-                            },
+                type: 'jsx',
+            },
+            {
+                test: /\.tsx$/,
+                type: 'tsx',
+            },
+            {
+                test: /\.ts$/,
+                exclude: [/node_modules/],
+                loader: 'builtin:swc-loader',
+                options: {
+                    sourceMap: true,
+                    jsc: {
+                        parser: {
+                            syntax: 'typescript',
                         },
                     },
                 },
+                type: 'javascript/auto',
+            },
+            {
+                test: /\.png$/,
+                type: 'asset',
             },
         ],
     },
