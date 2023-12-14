@@ -16,6 +16,23 @@ module.exports = {
     module: {
         rules: [
             {
+                test: /\.css$/,
+                use: [
+                    {
+                        loader: 'postcss-loader',
+                        options: {
+                            postcssOptions: {
+                                plugins: {
+                                    tailwindcss: {},
+                                    autoprefixer: {},
+                                },
+                            },
+                        },
+                    },
+                ],
+                type: 'css',
+            },
+            {
                 test: /\.jsx$/,
                 type: 'jsx',
             },
@@ -50,6 +67,7 @@ module.exports = {
                 test: /\.png$/,
                 type: 'asset',
             },
+
         ],
     },
     plugins: [isDev && new ReactRefreshPlugin()].filter(Boolean),

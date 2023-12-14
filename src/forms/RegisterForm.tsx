@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Form } from "react-bootstrap";
 import constance_variables from "../utils/constance_variables";
 import { useNavigate } from "react-router-dom";
 
@@ -59,66 +58,68 @@ const RegisterForm: React.FC = () => {
 
     return (
         <>
-            <Form onSubmit={handleSubmit}>
-                <Form.Group
-                    className="mb-3"
-                    controlId="formLogin"
-                    onChange={handleInputChange}
-                >
-                    <Form.Label>{t("forms.username")}</Form.Label>
-                    <Form.Control
-                        name="login"
-                        type="text"
-                        placeholder={t("forms.username")}
-                    />
-                </Form.Group>
+            <form onSubmit={handleSubmit}>
+                {/* <Form.Group
+                        className="mb-3"
+                        controlId="formLogin"
+                        onChange={handleInputChange}
+                    >
+                        <Form.Label>{t("forms.username")}</Form.Label>
+                        <Form.Control
+                            name="login"
+                            type="text"
+                            placeholder={t("forms.username")}
+                        />
+                    </Form.Group>
 
-                <Form.Group
+                    <Form.Group
                     className="mb-3"
                     controlId="formEmail"
                     onChange={handleInputChange}
-                >
-                    <Form.Label>{t("forms.email_address")}</Form.Label>
-                    <Form.Control
-                        name="email"
-                        type="email"
-                        placeholder={t("forms.email_address")}
-                    />
-                    <Form.Text className="text-muted">
-                        {t("forms.text")}
-                    </Form.Text>
-                </Form.Group>
+            >
+                <Form.Label>{t("forms.email_address")}</Form.Label>
+                <Form.Control
+                    name="email"
+                    type="email"
+                    placeholder={t("forms.email_address")}
+                />
+                <Form.Text className="text-muted">
+                    {t("forms.text")}
+                </Form.Text>
+            </Form.Group>
 
-                <Form.Group
-                    className="mb-3"
-                    controlId="formPassword"
-                    onChange={handleInputChange}
-                >
-                    <Form.Label>{t("forms.password")}</Form.Label>
-                    <Form.Control
-                        name="password"
-                        type="password"
-                        placeholder={t("forms.password")}
-                    />
-                </Form.Group>
+            <Form.Group
+                className="mb-3"
+                controlId="formPassword"
+                onChange={handleInputChange}
+            >
+                <Form.Label>{t("forms.password")}</Form.Label>
+                <Form.Control
+                    name="password"
+                    type="password"
+                    placeholder={t("forms.password")}
+                />
+            </Form.Group>
 
-                <Form.Group
-                    className="mb-3"
-                    controlId="formPasswordConfirm"
-                    onChange={handleInputChange}
-                >
-                    <Form.Label>{t("forms.password")}</Form.Label>
-                    <Form.Control
-                        name="password2"
-                        type="password"
-                        placeholder={t("forms.password")}
-                    />
-                </Form.Group>
+            <Form.Group
+                className="mb-3"
+                controlId="formPasswordConfirm"
+                onChange={handleInputChange}
+            >
+                <Form.Label>{t("forms.password")}</Form.Label>
+                <Form.Control
+                    name="password2"
+                    type="password"
+                    placeholder={t("forms.password")}
+                />
+            </Form.Group>
 
-                <Button variant="primary" type="submit">
-                    {t("forms.submit")}
-                </Button>
-            </Form>
+            <Button variant="primary" type="submit">
+                {t("forms.submit")}
+            </Button>
+
+                     */}
+            </form>
         </>
     );
 };
