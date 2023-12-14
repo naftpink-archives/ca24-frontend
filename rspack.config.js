@@ -20,14 +20,6 @@ module.exports = {
                 use: [
                     {
                         loader: 'postcss-loader',
-                        options: {
-                            postcssOptions: {
-                                plugins: {
-                                    tailwindcss: {},
-                                    autoprefixer: {},
-                                },
-                            },
-                        },
                     },
                 ],
                 type: 'css',

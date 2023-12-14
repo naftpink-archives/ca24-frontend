@@ -31,15 +31,13 @@ const ErrorNotFoundPage = lazy(
 
 const loggedIn = false;
 
+//                 {/*element={<RootLayout /> */}
+
 // @ts-ignore
 const AppRouter = createBrowserRouter(
     createRoutesFromElements(
         <>
-            <Route
-                path="/"
-                element={<RootLayout />}
-                errorElement={<ErrorNotFoundPage />}
-            >
+            <Route path="/" errorElement={<ErrorNotFoundPage />}>
                 <Route index element={<HomePage />} />
                 <Route
                     path="login"
