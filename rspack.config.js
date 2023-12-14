@@ -1,13 +1,17 @@
 const ReactRefreshPlugin = require('@rspack/plugin-react-refresh');
 const isDev = process.env.NODE_ENV === 'development';
+const rspack = require("@rspack/core")
+
+const {env} = process;
+
 
 module.exports = {
+    target: "web",
     experiments: {
         rspackFuture: {
             disableTransformByDefault: true,
         },
     },
-    // ...
     mode: isDev ? 'development' : 'production',
     module: {
         rules: [
