@@ -6,7 +6,6 @@ import React, {
     useEffect,
     useState,
 } from "react";
-import * as process from "process";
 
 interface UserInt {
     id: number;
@@ -27,7 +26,7 @@ const UserContext = createContext<UserContextProps | undefined>(undefined);
 export type { UserInt, UserContextProps };
 
 interface UserProviderProps {
-    children: ReactNode;
+    children: ReactNode,
 }
 
 export const useUser = () => {
@@ -48,7 +47,8 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
         const headers: HeadersInit = {
             Authorization: token ? `${token}` : '',
         };
-        fetch(`http://127.0.0.1:8000/get_info/`, { //to fix
+        console.log(`${process.env.PUBLIC_API_URL}`);
+        fetch(`${process.env.PUBLIC_API_URL}/get_info/`, { //to fix
             method: 'GET',
             headers
         }).then((response) => response.json()).then((response) => {
