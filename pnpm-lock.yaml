@@ -9,7 +9,7 @@ dependencies:
     specifier: ^1.3.0
     version: 1.3.0
   i18next:
-    specifier: ^23.7.10
+    specifier: ^23.7.11
     version: 23.7.11
   i18next-browser-languagedetector:
     specifier: ^7.2.0
@@ -35,11 +35,11 @@ dependencies:
 
 devDependencies:
   '@rsbuild/core':
-    specifier: ^0.2.4
-    version: 0.2.4
+    specifier: ^0.2.5
+    version: 0.2.5
   '@rsbuild/plugin-react':
-    specifier: ^0.2.4
-    version: 0.2.4
+    specifier: ^0.2.5
+    version: 0.2.5
   '@rspack/core':
     specifier: ^0.4.3
     version: 0.4.3
@@ -215,29 +215,29 @@ packages:
     engines: {node: '>=14.0.0'}
     dev: false
 
-  /@rsbuild/core@0.2.4:
-    resolution: {integrity: sha512-AgYrK9KEywN27UIpoyKNFb3IjyQEQx8gPLgvCywS1arVlNu31rpM4Zm0vfFwmeLYKJIG1a2oFONyHw126pk7/w==}
+  /@rsbuild/core@0.2.5:
+    resolution: {integrity: sha512-LOnrCOCc1Qyvdky61tRWbUc1jHvtlxScH9OUpdaOsi0XGuKjw0J9GtZNcP30sQWBPygX6qWhFltF9uMmsi3MjQ==}
     engines: {node: '>=14.0.0'}
     hasBin: true
     dependencies:
-      '@rsbuild/shared': 0.2.4
+      '@rsbuild/shared': 0.2.5
       '@rspack/core': 0.4.3
       core-js: 3.32.2
       html-webpack-plugin: /html-rspack-plugin@5.5.7
       postcss: 8.4.31
     dev: true
 
-  /@rsbuild/plugin-react@0.2.4:
-    resolution: {integrity: sha512-6mbZ5pTjzV+dSOyJZqdxjeJ3e6S/+Onu8vgjo1doqt2w4dH4nooio8M0y9tmSkQAVXNRP49yPtro7x50ehV/Dg==}
+  /@rsbuild/plugin-react@0.2.5:
+    resolution: {integrity: sha512-7CI+FhPY/eVnTWyvcO1ALtzzqmXHzrorBwkCM1yThO53yAYoPzjC1HIwY0vl7/H13w9ME3IDr8CpmCu6iQv16Q==}
     dependencies:
-      '@rsbuild/shared': 0.2.4
+      '@rsbuild/shared': 0.2.5
       '@rspack/plugin-react-refresh': 0.4.3(react-refresh@0.14.0)
       react-refresh: 0.14.0
       semver: 7.5.4
     dev: true
 
-  /@rsbuild/shared@0.2.4:
-    resolution: {integrity: sha512-JqqOm1cs5w0eupI3pMRgwzL77crRrtagzzIiOjJlfiCPHiysxsHQJTUU9H/WSA8qHSNGBq/yjKdPJt6EFZUD4A==}
+  /@rsbuild/shared@0.2.5:
+    resolution: {integrity: sha512-R5ceycicv+Fvscbo2WAE48EmRD7bTMzEYldv50eOkQHn67rAJIsEUUPEY1WRI/95HOs1Y/TBfHhLTqrlnGQZ+g==}
     dependencies:
       '@rspack/core': 0.4.3
       caniuse-lite: 1.0.30001570
