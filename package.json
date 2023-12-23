@@ -9,9 +9,9 @@
     "react": "^18.2.0",
     "react-cookie": "^6.1.1",
     "react-dom": "^18.2.0",
-    "react-helmet-async": "^2.0.3",
-    "react-i18next": "^13.5.0",
-    "react-router-dom": "^6.21.0"
+    "react-helmet-async": "^2.0.4",
+    "react-i18next": "^14.0.0",
+    "react-router-dom": "^6.21.1"
   },
   "scripts": {
     "start": "rsbuild dev",
@@ -20,21 +20,21 @@
     "prettier": "pnpm exec prettier . --write"
   },
   "devDependencies": {
-    "@rsbuild/core": "^0.2.5",
-    "@rsbuild/plugin-react": "^0.2.5",
-    "@rspack/core": "^0.4.3",
-    "@rspack/plugin-react-refresh": "^0.4.3",
+    "@rsbuild/core": "^0.2.8",
+    "@rsbuild/plugin-react": "^0.2.8",
+    "@rspack/core": "^0.4.4",
+    "@rspack/plugin-react-refresh": "^0.4.4",
     "@types/jest": "^29.5.11",
-    "@types/node": "^20.10.4",
+    "@types/node": "^20.10.5",
     "@types/react": "^18.2.45",
-    "@types/react-dom": "^18.2.17",
+    "@types/react-dom": "^18.2.18",
     "@types/react-helmet": "^6.1.11",
     "autoprefixer": "^10.4.16",
     "postcss": "^8.4.32",
     "postcss-loader": "^7.3.3",
     "prettier": "3.1.1",
     "react-refresh": "^0.14.0",
-    "tailwindcss": "^3.3.6",
+    "tailwindcss": "^3.4.0",
     "typescript": "^5.3.3",
     "web-vitals": "^3.5.0"
   }
