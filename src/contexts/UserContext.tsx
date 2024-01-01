@@ -19,6 +19,7 @@ interface UserInt {
 interface UserContextProps {
     user: UserInt | null;
     setUser: React.Dispatch<React.SetStateAction<any>>;
+    setModbyscript: React.Dispatch<React.SetStateAction<any>>;
 }
 
 const UserContext = createContext<UserContextProps | undefined>(undefined);
@@ -38,6 +39,7 @@ export const useUser = () => {
 };
 
 const UserProvider: FC<UserProviderProps> = ({ children }) => {
+    const [modbyscript, setModbyscript] = useState(false);
     const [user, setUser] = useState<UserInt | null>(
         JSON.parse(localStorage.getItem("user")!!),
     );
@@ -64,6 +66,7 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
 
     const handlelocalStorage = (event: StorageEvent) => {
         if (event.key == "user") {
+            if (modbyscript) return;
             if (!localStorage.getItem("user")) return;
             if (!localStorage.getItem("token")) return;
             if (
@@ -94,7 +97,7 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
     }, [user]);
 
     return (
-        <UserContext.Provider value={{ user, setUser }}>
+        <UserContext.Provider value={{ user, setUser, setModbyscript }}>
             {children}
         </UserContext.Provider>
     );

@@ -62,7 +62,7 @@ const LoginForm: React.FC = () => {
     const handleLogin = async () => {
         try {
             const response = await fetch(
-                `${process.env.PUBLIC_API_URL}/api/login/`,
+                `${process.env.PUBLIC_API_URL}/login/`,
                 {
                     method: "POST",
                     headers: {
@@ -91,6 +91,23 @@ const LoginForm: React.FC = () => {
     return (
         <>
             <form onSubmit={handleSubmit}>
+                <label htmlFor="login">{t("forms.username")}</label>
+                <input
+                    type="text"
+                    name="login"
+                    id="login"
+                    placeholder={t("forms.username")}
+                    onChange={handleInputChange}
+                ></input>
+                <label htmlFor="password">{t("forms.password")}</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder={t("forms.password")}
+                    onChange={handleInputChange}
+                ></input>
+                <button type="submit">{t("forms.submit")}</button>
                 {/*<Form.Group
                     className="mb-3"
                     controlId="formLogin"
