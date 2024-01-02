@@ -8,7 +8,7 @@ const App: React.FC = () => {
     document.documentElement.lang = i18n.language;
     return (
         <>
-            <RouterProvider router={AppRouter} />
+            <AppRouter />
         </>
     );
 };

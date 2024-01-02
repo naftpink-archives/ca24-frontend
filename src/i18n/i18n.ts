@@ -78,6 +78,15 @@ i18n.use(LanguageDetector)
                             text: "Page not found! Please check if the URL is correct!",
                             title: "Page not found!",
                         },
+                        access_denied: {
+                            texts: {
+                                text1: "Try to login",
+                                text2: "here",
+                                insufficient_permissions:
+                                    "You don't have permission to access that website",
+                            },
+                            title: "Access Denied",
+                        },
                     },
                 },
             },
@@ -129,6 +138,15 @@ i18n.use(LanguageDetector)
                         not_found: {
                             text: "Strona nie została znaleziona! Proszę upewnij się, że adres URL jest prawidłowy!",
                             title: "Strona nie została znaleziona!",
+                        },
+                        access_denied: {
+                            texts: {
+                                text1: "Spróbuj się zalogować",
+                                text2: "tutaj",
+                                insufficient_permissions:
+                                    "Nie masz uprawnień, aby wejść na te stronę",
+                            },
+                            title: "Odmowa Dostępu",
                         },
                     },
                 },

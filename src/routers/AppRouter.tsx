@@ -1,11 +1,13 @@
 import {
-    createBrowserRouter,
-    createRoutesFromElements,
     Navigate,
     Route,
+    BrowserRouter as Router,
+    Routes,
 } from "react-router-dom";
 
-import { lazy } from "react";
+import React, { lazy, Suspense } from "react";
+import { useUser } from "../contexts/UserContext";
+import ErrorPermissionDeniedPage from "../pages/errors/ErrorPermissionDeniedPage";
 
 const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
@@ -33,61 +35,99 @@ const loggedIn = false;
 
 //                 {/*element={<RootLayout /> */}
 
-// @ts-ignore
-const AppRouter = createBrowserRouter(
-    createRoutesFromElements(
+const AppRouter: React.FC = () => {
+    const { user } = useUser();
+    return (
         <>
-            <Route
-                path="/"
-                element={<RootLayout />}
-                errorElement={<ErrorNotFoundPage />}
-            >
-                <Route index element={<HomePage />} />
-                <Route
-                    path="login"
-                    element={
-                        loggedIn ? <Navigate replace to="/" /> : <LoginPage />
-                    }
-                />
-                <Route
-                    path="register"
-                    element={
-                        loggedIn ? (
-                            <Navigate replace to="/" />
-                        ) : (
-                            <RegisterPage />
-                        )
-                    }
-                />
-                <Route
-                    path="logout"
-                    element={
-                        !localStorage.getItem("token") ? (
-                            <Navigate replace to="/" />
-                        ) : (
-                            <LogoutPage />
-                        )
-                    }
-                />
-            </Route>
-            <Route
-                path="/admin/"
-                element={<AdminDashboardLayout />}
-                errorElement={<ErrorNotFoundPage />}
-            >
-                <Route index element={<AdminDashboardPage />} />
-                <Route path="users" element={<UsersManagePage />} />
-            </Route>
-            <Route
-                path="/dashboard/"
-                element={<UserDashboardLayout />}
-                errorElement={<ErrorNotFoundPage />}
-            >
-                <Route index element={<UserDashboardPage />} />
-                <Route path="topup" element={<h1>Placeholder</h1>} />
-            </Route>
-        </>,
-    ),
-);
+            <Router>
+                <Suspense fallback={"<div>Loading</div>"}>
+                    <Routes>
+                        <Route
+                            path="/"
+                            element={<RootLayout />}
+                            errorElement={<ErrorNotFoundPage />}
+                        >
+                            <Route index element={<HomePage />} />
+                            <Route
+                                path="login"
+                                element={
+                                    user ? (
+                                        <Navigate replace to="/" />
+                                    ) : (
+                                        <LoginPage />
+                                    )
+                                }
+                            />
+                            <Route
+                                path="register"
+                                element={
+                                    user ? (
+                                        <Navigate replace to="/" />
+                                    ) : (
+                                        <RegisterPage />
+                                    )
+                                }
+                            />
+                            <Route
+                                path="logout"
+                                element={
+                                    !user ? (
+                                        <Navigate replace to="/" />
+                                    ) : (
+                                        <LogoutPage />
+                                    )
+                                }
+                            />
+                        </Route>
+                        <Route path="/errors/">
+                            <Route path="404" element={<ErrorNotFoundPage />} />
+                            <Route
+                                path="access_denied"
+                                element={<ErrorPermissionDeniedPage />}
+                            />
+                        </Route>
+                        <Route
+                            path="/admin/"
+                            element={
+                                !user?.admin!! ? (
+                                    <Navigate
+                                        replace
+                                        to="/errors/access_denied"
+                                    />
+                                ) : (
+                                    <AdminDashboardLayout />
+                                )
+                            }
+                            errorElement={<ErrorNotFoundPage />}
+                        >
+                            <Route index element={<AdminDashboardPage />} />
+                            <Route path="users" element={<UsersManagePage />} />
+                        </Route>
+                        <Route
+                            path="/dashboard/"
+                            element={
+                                !user ? (
+                                    <Navigate
+                                        replace
+                                        to="/errors/access_denied"
+                                    />
+                                ) : (
+                                    <UserDashboardLayout />
+                                )
+                            }
+                            errorElement={<ErrorNotFoundPage />}
+                        >
+                            <Route index element={<UserDashboardPage />} />
+                            <Route
+                                path="topup"
+                                element={<h1>Placeholder</h1>}
+                            />
+                        </Route>
+                    </Routes>
+                </Suspense>
+            </Router>
+        </>
+    );
+};
 
 export default AppRouter;
