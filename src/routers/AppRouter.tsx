@@ -31,10 +31,6 @@ const ErrorNotFoundPage = lazy(
     () => import("../pages/errors/ErrorNotFoundPage"),
 );
 
-const loggedIn = false;
-
-//                 {/*element={<RootLayout /> */}
-
 const AppRouter: React.FC = () => {
     const { user } = useUser();
     return (

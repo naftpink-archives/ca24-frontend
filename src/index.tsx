@@ -5,7 +5,6 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals"; //DEBUG
 import { disableReactDevTools } from "@fvilers/disable-react-devtools";
-import { CookiesProvider } from "react-cookie";
 import { UserProvider } from "./contexts/UserContext";
 import { HelmetProvider } from "react-helmet-async";
 
@@ -21,9 +20,7 @@ root.render(
     <React.StrictMode>
         <HelmetProvider>
             <UserProvider>
-                <CookiesProvider>
-                    <App />
-                </CookiesProvider>
+                <App />
             </UserProvider>
         </HelmetProvider>
     </React.StrictMode>,
