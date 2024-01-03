@@ -6,7 +6,7 @@ const FooterComponent = lazy(() => import("../components/FooterComponent"));
 
 const RootLayout: React.FC = () => {
     return (
-        <div id="App">
+        <div id="App" className="text-white">
             <header>
                 <DefaultNavbarComponent />
             </header>
