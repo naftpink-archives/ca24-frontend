@@ -8,6 +8,7 @@ import {
 import React, { lazy, Suspense } from "react";
 import { useUser } from "../contexts/UserContext";
 import ErrorPermissionDeniedPage from "../pages/errors/ErrorPermissionDeniedPage";
+import Spinner from "../utils/Spinner";
 
 const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
@@ -36,7 +37,7 @@ const AppRouter: React.FC = () => {
     return (
         <>
             <Router>
-                <Suspense fallback={"<div>Loading</div>"}>
+                <Suspense fallback={<Spinner />}>
                     <Routes>
                         <Route
                             path="/"
