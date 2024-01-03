@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import constance_variables from "../utils/constance_variables";
 import { useNavigate } from "react-router-dom";
+import FormInputComponent from "../components/FormInputComponent";
+import SubmitButtonComponent from "../components/SubmitButtonComponent";
 
 const timeout = constance_variables.timeout;
 
@@ -58,7 +60,26 @@ const RegisterForm: React.FC = () => {
 
     return (
         <>
-            <form onSubmit={handleSubmit}>
+            <div className="text-center justify-center">
+                <p className="mt-2">{t("register_form.text")}</p>
+                <form onSubmit={handleSubmit}>
+                    <FormInputComponent type="email" text={t("forms.email_address")} name="email"
+                                        onChange={handleInputChange} />
+                    <br />
+                    <FormInputComponent type="text" text={t("forms.username")} name="login"
+                                        onChange={handleInputChange} />
+                    <br />
+                    <FormInputComponent type="password" text={t("forms.password")} name="password"
+                                        onChange={handleInputChange} />
+                    <br />
+                    <FormInputComponent type="password" text={t("forms.password")} name="password2"
+                                        onChange={handleInputChange} />
+                    <br />
+                    <SubmitButtonComponent text={t("forms.submit")} />
+                </form>
+            </div>
+            {
+                /* <form onSubmit={handleSubmit}>
                 <label htmlFor="email">{t("forms.email_address")}</label>
                 <input
                     type="email"
@@ -92,67 +113,7 @@ const RegisterForm: React.FC = () => {
                     onChange={handleInputChange}
                 ></input>
                 <button type="submit">{t("forms.submit")}</button>
-                {/* <Form.Group
-                        className="mb-3"
-                        controlId="formLogin"
-                        onChange={handleInputChange}
-                    >
-                        <Form.Label>{t("forms.username")}</Form.Label>
-                        <Form.Control
-                            name="login"
-                            type="text"
-                            placeholder={t("forms.username")}
-                        />
-                    </Form.Group>
-
-                    <Form.Group
-                    className="mb-3"
-                    controlId="formEmail"
-                    onChange={handleInputChange}
-            >
-                <Form.Label>{t("forms.email_address")}</Form.Label>
-                <Form.Control
-                    name="email"
-                    type="email"
-                    placeholder={t("forms.email_address")}
-                />
-                <Form.Text className="text-muted">
-                    {t("forms.text")}
-                </Form.Text>
-            </Form.Group>
-
-            <Form.Group
-                className="mb-3"
-                controlId="formPassword"
-                onChange={handleInputChange}
-            >
-                <Form.Label>{t("forms.password")}</Form.Label>
-                <Form.Control
-                    name="password"
-                    type="password"
-                    placeholder={t("forms.password")}
-                />
-            </Form.Group>
-
-            <Form.Group
-                className="mb-3"
-                controlId="formPasswordConfirm"
-                onChange={handleInputChange}
-            >
-                <Form.Label>{t("forms.password")}</Form.Label>
-                <Form.Control
-                    name="password2"
-                    type="password"
-                    placeholder={t("forms.password")}
-                />
-            </Form.Group>
-
-            <Button variant="primary" type="submit">
-                {t("forms.submit")}
-            </Button>
-
-                     */}
-            </form>
+            </form>*/}
         </>
     );
 };

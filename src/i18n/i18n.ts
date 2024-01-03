@@ -56,10 +56,12 @@ i18n.use(LanguageDetector)
                         server_responded: "Server responded with: ",
                     },
                     register_form: {
+                        text: "Register Form",
                         user_created_successfully:
                             "Registration success! Redirect to login page in ",
                     },
                     login_form: {
+                        text: "Login Form",
                         user_logged_successfully:
                             "Login success! Redirect to dashboard in ",
                     },
@@ -128,10 +130,12 @@ i18n.use(LanguageDetector)
                         server_responded: "Serwer wysłał odpowiedź: ",
                     },
                     register_form: {
+                        text: "Formularz Rejestracji",
                         user_created_successfully:
                             "Rejestracja udana! Przekierowanie na stronę logowania za ",
                     },
                     login_form: {
+                        text: "Formularz Logowania",
                         user_logged_successfully:
                             "Logowanie się powiodło! Przekierowanie do dashboardu za ",
                     },

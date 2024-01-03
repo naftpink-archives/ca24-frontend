@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import constance_variables from "../utils/constance_variables";
 import { useUser } from "../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
+import SubmitButtonComponent from "../components/SubmitButtonComponent";
+import FormInputComponent from "../components/FormInputComponent";
 
 const timeout: number = constance_variables.timeout;
 const LoginForm: React.FC = () => {
@@ -90,54 +92,18 @@ const LoginForm: React.FC = () => {
 
     return (
         <>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="login">{t("forms.username")}</label>
-                <input
-                    type="text"
-                    name="login"
-                    id="login"
-                    placeholder={t("forms.username")}
-                    onChange={handleInputChange}
-                ></input>
-                <label htmlFor="password">{t("forms.password")}</label>
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    placeholder={t("forms.password")}
-                    onChange={handleInputChange}
-                ></input>
-                <button type="submit">{t("forms.submit")}</button>
-                {/*<Form.Group
-                    className="mb-3"
-                    controlId="formLogin"
-                    onChange={handleInputChange}
-                >
-                    <Form.Label>{t("forms.username")}</Form.Label>
-                    <Form.Control
-                        name="login"
-                        type="text"
-                        placeholder={t("forms.username")}
-                    />
-                </Form.Group>
-
-                <Form.Group
-                    className="mb-3"
-                    controlId="formPassword"
-                    onChange={handleInputChange}
-                >
-                    <Form.Label>{t("forms.password")}</Form.Label>
-                    <Form.Control
-                        name="password"
-                        type="password"
-                        placeholder={t("forms.password")}
-                    />
-                </Form.Group>
-
-                <Button variant="primary" type="submit">
-                    {t("forms.submit")}
-                </Button> */}
-            </form>
+            <div className="text-center justify-center">
+                <p className="mt-2">{t("login_form.text")}</p>
+                <form onSubmit={handleSubmit}>
+                    <FormInputComponent type="text" text={t("forms.username")} name="login"
+                                        onChange={handleInputChange} />
+                    <br />
+                    <FormInputComponent type="password" text={t("forms.password")} name="password"
+                                        onChange={handleInputChange} />
+                    <br />
+                    <SubmitButtonComponent text={t("forms.submit")} />
+                </form>
+            </div>
         </>
     );
 };
