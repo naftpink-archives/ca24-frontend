@@ -9,8 +9,8 @@ dependencies:
     specifier: ^1.3.0
     version: 1.3.0
   i18next:
-    specifier: ^23.7.13
-    version: 23.7.13
+    specifier: ^23.7.15
+    version: 23.7.15
   i18next-browser-languagedetector:
     specifier: ^7.2.0
     version: 7.2.0
@@ -25,7 +25,7 @@ dependencies:
     version: 2.0.4(react-dom@18.2.0)(react@18.2.0)
   react-i18next:
     specifier: ^14.0.0
-    version: 14.0.0(i18next@23.7.13)(react-dom@18.2.0)(react@18.2.0)
+    version: 14.0.0(i18next@23.7.15)(react-dom@18.2.0)(react@18.2.0)
   react-icons:
     specifier: ^4.12.0
     version: 4.12.0(react@18.2.0)
@@ -35,11 +35,11 @@ dependencies:
 
 devDependencies:
   '@rsbuild/core':
-    specifier: ^0.2.14
-    version: 0.2.14
+    specifier: ^0.2.15
+    version: 0.2.15
   '@rsbuild/plugin-react':
-    specifier: ^0.2.14
-    version: 0.2.14
+    specifier: ^0.2.15
+    version: 0.2.15
   '@rspack/core':
     specifier: ^0.4.5
     version: 0.4.5
@@ -258,28 +258,28 @@ packages:
     engines: {node: '>=14.0.0'}
     dev: false
 
-  /@rsbuild/core@0.2.14:
-    resolution: {integrity: sha512-BH84D2xe0iEhxVHFtz+WBD6eMUwvlJRiNTV09djvkaQzxhy6pbaJJe3dkohH46ILEhu20AfQLwhEG5Lfq6kPkw==}
+  /@rsbuild/core@0.2.15:
+    resolution: {integrity: sha512-NvaFXtccQRhrnJo0QNwFG4cbuteSx8jJOcuu8kxI4z01YbOFIFUB1T/3vRNhq5Zp6rZBXOl/GyperIKKjY63pg==}
     engines: {node: '>=14.0.0'}
     hasBin: true
     dependencies:
-      '@rsbuild/shared': 0.2.14
+      '@rsbuild/shared': 0.2.15
       '@rspack/core': 0.4.5
       core-js: 3.32.2
       html-webpack-plugin: /html-rspack-plugin@5.5.7
       postcss: 8.4.31
     dev: true
 
-  /@rsbuild/plugin-react@0.2.14:
-    resolution: {integrity: sha512-vi+/ggDHJs01RSahePGsuuLyFBJLjXeHuCqz9np/P+q6Vzbs6u0ipAzFSF4O1dxtPFwRHN08hqT3WjMMYdtGgg==}
+  /@rsbuild/plugin-react@0.2.15:
+    resolution: {integrity: sha512-Emc95ZcPHmhV9lR+irhxIsJzxa/wy2btsqInn5EbzlbbNmHwmfBjGI/VYmIO+qVZrknpYXQDHZ+AsBWZsOqrQw==}
     dependencies:
-      '@rsbuild/shared': 0.2.14
+      '@rsbuild/shared': 0.2.15
       '@rspack/plugin-react-refresh': 0.4.5(react-refresh@0.14.0)
       react-refresh: 0.14.0
     dev: true
 
-  /@rsbuild/shared@0.2.14:
-    resolution: {integrity: sha512-BvKuZbmu7DpneWCOzamyW7Q1BP3jTqyJRNLJO7jQeDHDjjX2eA2CEOoNOkC9jiZz1DgAqw0K9TJWA5x/hTHMXg==}
+  /@rsbuild/shared@0.2.15:
+    resolution: {integrity: sha512-gg8Ccw9hAefQrmYQWSgdCvO30pEKj0q6y3d+DCoZeasOjPRSkC5Xlaxb9YLzxjWA472NwV5M5KliFGr9EnSc3g==}
     dependencies:
       '@rspack/core': 0.4.5
       caniuse-lite: 1.0.30001572
@@ -419,12 +419,12 @@ packages:
   /@types/eslint-scope@3.7.7:
     resolution: {integrity: sha512-MzMFlSLBqNF2gcHWO0G1vP/YQyfvrxZ0bF+u7mzUdZ1/xK4A4sru+nraZz5i3iEIk1l1uyicaDVTB4QbbEkAYg==}
     dependencies:
-      '@types/eslint': 8.56.0
+      '@types/eslint': 8.56.1
       '@types/estree': 1.0.5
     dev: true
 
-  /@types/eslint@8.56.0:
-    resolution: {integrity: sha512-FlsN0p4FhuYRjIxpbdXovvHQhtlG05O1GG/RNWvdAxTboR438IOTwmrY/vLA+Xfgg06BTkP045M3vpFwTMv1dg==}
+  /@types/eslint@8.56.1:
+    resolution: {integrity: sha512-18PLWRzhy9glDQp3+wOgfLYRWlhgX0azxgJ63rdpoUHyrC9z0f5CkFburjQx4uD7ZCruw85ZtMt6K+L+R8fLJQ==}
     dependencies:
       '@types/estree': 1.0.5
       '@types/json-schema': 7.0.15
@@ -759,7 +759,7 @@ packages:
     hasBin: true
     dependencies:
       caniuse-lite: 1.0.30001572
-      electron-to-chromium: 1.4.616
+      electron-to-chromium: 1.4.619
       node-releases: 2.0.14
       update-browserslist-db: 1.0.13(browserslist@4.22.2)
     dev: true
@@ -915,8 +915,8 @@ packages:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
     dev: true
 
-  /electron-to-chromium@1.4.616:
-    resolution: {integrity: sha512-1n7zWYh8eS0L9Uy+GskE0lkBUNK83cXTVJI0pU3mGprFsbfSdAc15VTFbo+A+Bq4pwstmL30AVcEU3Fo463lNg==}
+  /electron-to-chromium@1.4.619:
+    resolution: {integrity: sha512-gW4qlnHxa49kp9kXlLdvnwdYEUlQRio30QOR61YfOQU8MaC/NGHWiJhyMMUl1EwFHbbzQTxvP1Dypdw95DjIow==}
     dev: true
 
   /emoji-regex@8.0.0:
@@ -1140,8 +1140,8 @@ packages:
       '@babel/runtime': 7.23.7
     dev: false
 
-  /i18next@23.7.13:
-    resolution: {integrity: sha512-DbCPlw6VmURSZa43iOnycxq9o15e+WuBWDBZ3aj+gQZcDz4sgnuKwrcwmP1n8gSSCwCN7CRFGTpnwTd93A16Mg==}
+  /i18next@23.7.15:
+    resolution: {integrity: sha512-WukNgiqkUgU7xSaY8k2B4nXNesD+O8O4ta5g344U5B6Ag7mG61A1EBcDmktFgc4aL447V0cmpjw5l18v58KUfg==}
     dependencies:
       '@babel/runtime': 7.23.7
     dev: false
@@ -1636,7 +1636,7 @@ packages:
       shallowequal: 1.1.0
     dev: false
 
-  /react-i18next@14.0.0(i18next@23.7.13)(react-dom@18.2.0)(react@18.2.0):
+  /react-i18next@14.0.0(i18next@23.7.15)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-OCrS8rHNAmnr8ggGRDxjakzihrMW7HCbsplduTm3EuuQ6fyvWGT41ksZpqbduYoqJurBmEsEVZ1pILSUWkHZng==}
     peerDependencies:
       i18next: '>= 23.2.3'
@@ -1651,7 +1651,7 @@ packages:
     dependencies:
       '@babel/runtime': 7.23.7
       html-parse-stringify: 3.0.1
-      i18next: 23.7.13
+      i18next: 23.7.15
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
     dev: false
