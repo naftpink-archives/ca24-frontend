@@ -7,38 +7,61 @@ import { useUser } from "../contexts/UserContext";
 export const DefaultNavbarComponent: React.FC = () => {
     const { t } = useTranslation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const {user} = useUser();
+    const { user } = useUser();
 
     return (
         <>
             <nav className="flex justify-between items-center max-container bg-blue-800">
-                <img src="/logo.png" className="max-w-16" alt="logo"/>
+                <img src="/logo.png" className="max-w-16" alt="logo" />
                 <ul className="flex-1 flex justify-center items-center gap-16 max-lg:hidden">
                     <li key="Home">
-                        <a href="/" className="font-montserrat leading-normal text-lg text-slate-gray">{t("main_dashboard.home")}</a>
+                        <a
+                            href="/"
+                            className="font-montserrat leading-normal text-lg text-slate-gray"
+                        >
+                            {t("main_dashboard.home")}
+                        </a>
                     </li>
-                    {!user &&
+                    {!user && (
                         <>
                             <li key="Login">
-                                <a href="/login" className="font-montserrat leading-normal text-lg text-slate-gray">{t("main_dashboard.login")}</a>
+                                <a
+                                    href="/login"
+                                    className="font-montserrat leading-normal text-lg text-slate-gray"
+                                >
+                                    {t("main_dashboard.login")}
+                                </a>
                             </li>
                             <li key="Register">
-                                <a href="/register" className="font-montserrat leading-normal text-lg text-slate-gray">{t("main_dashboard.register")}</a>
+                                <a
+                                    href="/register"
+                                    className="font-montserrat leading-normal text-lg text-slate-gray"
+                                >
+                                    {t("main_dashboard.register")}
+                                </a>
                             </li>
                         </>
-                    }
-                    {user &&
+                    )}
+                    {user && (
                         <li key="dashboard">
-                            <a href="/dashboard"
-                               className="font-montserrat leading-normal text-lg text-slate-gray">{t("user_dashboard.panel_name")}</a>
+                            <a
+                                href="/dashboard"
+                                className="font-montserrat leading-normal text-lg text-slate-gray"
+                            >
+                                {t("user_dashboard.panel_name")}
+                            </a>
                         </li>
-                    }
-                    {user?.admin &&
+                    )}
+                    {user?.admin && (
                         <li key="admin_dashboard">
-                            <a href="/admin"
-                               className="font-montserrat leading-normal text-lg text-slate-gray">{t("admin_dashboard.panel_name")}</a>
+                            <a
+                                href="/admin"
+                                className="font-montserrat leading-normal text-lg text-slate-gray"
+                            >
+                                {t("admin_dashboard.panel_name")}
+                            </a>
                         </li>
-                    }
+                    )}
                 </ul>
                 <div
                     className="hidden max-lg:block cursor-pointer"
@@ -62,48 +85,58 @@ export const DefaultNavbarComponent: React.FC = () => {
                         </div>
                         <ul className=" lg:hidden flex flex-col items-center justify-center h-full ">
                             <li>
-                                <a href="/" className="font-montserrat leading-normal text-lg text-slate-gray">
+                                <a
+                                    href="/"
+                                    className="font-montserrat leading-normal text-lg text-slate-gray"
+                                >
                                     {t("main_dashboard.home")}
                                 </a>
                             </li>
-                            {!user &&
+                            {!user && (
                                 <>
                                     <li>
-                                        <a href="/login"
-                                           className="font-montserrat leading-normal text-lg text-slate-gray">
+                                        <a
+                                            href="/login"
+                                            className="font-montserrat leading-normal text-lg text-slate-gray"
+                                        >
                                             {t("main_dashboard.login")}
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="/register"
-                                           className="font-montserrat leading-normal text-lg text-slate-gray">
+                                        <a
+                                            href="/register"
+                                            className="font-montserrat leading-normal text-lg text-slate-gray"
+                                        >
                                             {t("main_dashboard.register")}
                                         </a>
                                     </li>
                                 </>
-                            }
-                            {user &&
+                            )}
+                            {user && (
                                 <li>
-                                    <a href="/dashboard"
-                                       className="font-montserrat leading-normal text-lg text-slate-gray">
+                                    <a
+                                        href="/dashboard"
+                                        className="font-montserrat leading-normal text-lg text-slate-gray"
+                                    >
                                         {t("user_dashboard.panel_name")}
                                     </a>
                                 </li>
-                            }
-                            {user?.admin &&
+                            )}
+                            {user?.admin && (
                                 <li>
-                                    <a href="/admin"
-                                       className="font-montserrat leading-normal text-lg text-slate-gray">
+                                    <a
+                                        href="/admin"
+                                        className="font-montserrat leading-normal text-lg text-slate-gray"
+                                    >
                                         {t("admin_dashboard.panel_name")}
                                     </a>
                                 </li>
-                            }
+                            )}
                         </ul>
                     </nav>
                 </div>
             )}
         </>
-
     );
 };
 

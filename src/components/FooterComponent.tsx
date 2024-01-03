@@ -7,7 +7,8 @@ const FooterComponent: React.FC = () => {
         <footer className="hidden lg:block bg-neutral-900 p-4 fixed bottom-0 w-full">
             <div className="flex justify-between">
                 <div className="text-white">
-                    {t("footer.created_by")} naft & heeaart<br />
+                    {t("footer.created_by")} naft & heeaart
+                    <br />
                     {t("footer.copyright")}
                 </div>
 
@@ -33,7 +34,6 @@ const FooterComponent: React.FC = () => {
                 </div>
             </div>
         </footer>
-
     );
 };
 

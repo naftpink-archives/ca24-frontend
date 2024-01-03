@@ -69,15 +69,16 @@ i18n.use(LanguageDetector)
                     },
                     footer: {
                         created_by: "Created by: ",
-                        copyright: "Copyright © 2023 Aneta24. All Rights Reserved.",
+                        copyright:
+                            "Copyright © 2023 Aneta24. All Rights Reserved.",
                         contact: {
-                          text: "Contact",
-                          email: "Email",
+                            text: "Contact",
+                            email: "Email",
                         },
                         games: {
-                          text: "Games",
-                          poker: "Poker",
-                          roulette: "Roulette",
+                            text: "Games",
+                            poker: "Poker",
+                            roulette: "Roulette",
                         },
                     },
                     errors: {
@@ -140,7 +141,8 @@ i18n.use(LanguageDetector)
                     },
                     footer: {
                         created_by: "Stworzone przez: ",
-                        copyright: "Copyright © 2023 Aneta24. Wszelkie prawa zastrzeżone.",
+                        copyright:
+                            "Copyright © 2023 Aneta24. Wszelkie prawa zastrzeżone.",
                         contact: {
                             text: "Kontakt",
                             email: "Adres e-mail",
