@@ -63,23 +63,38 @@ const RegisterForm: React.FC = () => {
             <div className="text-center justify-center">
                 <p className="mt-2">{t("register_form.text")}</p>
                 <form onSubmit={handleSubmit}>
-                    <FormInputComponent type="email" text={t("forms.email_address")} name="email"
-                                        onChange={handleInputChange} />
+                    <FormInputComponent
+                        type="email"
+                        text={t("forms.email_address")}
+                        name="email"
+                        onChange={handleInputChange}
+                    />
                     <br />
-                    <FormInputComponent type="text" text={t("forms.username")} name="login"
-                                        onChange={handleInputChange} />
+                    <FormInputComponent
+                        type="text"
+                        text={t("forms.username")}
+                        name="login"
+                        onChange={handleInputChange}
+                    />
                     <br />
-                    <FormInputComponent type="password" text={t("forms.password")} name="password"
-                                        onChange={handleInputChange} />
+                    <FormInputComponent
+                        type="password"
+                        text={t("forms.password")}
+                        name="password"
+                        onChange={handleInputChange}
+                    />
                     <br />
-                    <FormInputComponent type="password" text={t("forms.password")} name="password2"
-                                        onChange={handleInputChange} />
+                    <FormInputComponent
+                        type="password"
+                        text={t("forms.password")}
+                        name="password2"
+                        onChange={handleInputChange}
+                    />
                     <br />
                     <SubmitButtonComponent text={t("forms.submit")} />
                 </form>
             </div>
-            {
-                /* <form onSubmit={handleSubmit}>
+            {/* <form onSubmit={handleSubmit}>
                 <label htmlFor="email">{t("forms.email_address")}</label>
                 <input
                     type="email"

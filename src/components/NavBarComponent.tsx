@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { AiOutlineClose } from "react-icons/ai";
 import { useUser } from "../contexts/UserContext";
+import NavItemComponent from "./NavItemComponent";
 
 export const DefaultNavbarComponent: React.FC = () => {
     const { t } = useTranslation();
@@ -14,53 +15,33 @@ export const DefaultNavbarComponent: React.FC = () => {
             <nav className="flex justify-between items-center max-container bg-blue-800">
                 <img src="/logo.png" className="max-w-16" alt="logo" />
                 <ul className="flex-1 flex justify-center items-center gap-16 max-lg:hidden">
-                    <li key="Home">
-                        <a
-                            href="/"
-                            className="font-montserrat leading-normal text-lg text-slate-gray"
-                        >
-                            {t("main_dashboard.home")}
-                        </a>
-                    </li>
+                    <NavItemComponent
+                        href="/"
+                        text={t("main_dashboard.home")}
+                    />
                     {!user && (
                         <>
-                            <li key="Login">
-                                <a
-                                    href="/login"
-                                    className="font-montserrat leading-normal text-lg text-slate-gray"
-                                >
-                                    {t("main_dashboard.login")}
-                                </a>
-                            </li>
-                            <li key="Register">
-                                <a
-                                    href="/register"
-                                    className="font-montserrat leading-normal text-lg text-slate-gray"
-                                >
-                                    {t("main_dashboard.register")}
-                                </a>
-                            </li>
+                            <NavItemComponent
+                                href="/login"
+                                text={t("main_dashboard.login")}
+                            />
+                            <NavItemComponent
+                                href="/register"
+                                text={t("main_dashboard.register")}
+                            />
                         </>
                     )}
                     {user && (
-                        <li key="dashboard">
-                            <a
-                                href="/dashboard"
-                                className="font-montserrat leading-normal text-lg text-slate-gray"
-                            >
-                                {t("user_dashboard.panel_name")}
-                            </a>
-                        </li>
+                        <NavItemComponent
+                            href="/dashboard"
+                            text={t("user_dashboard.panel_name")}
+                        />
                     )}
                     {user?.admin && (
-                        <li key="admin_dashboard">
-                            <a
-                                href="/admin"
-                                className="font-montserrat leading-normal text-lg text-slate-gray"
-                            >
-                                {t("admin_dashboard.panel_name")}
-                            </a>
-                        </li>
+                        <NavItemComponent
+                            href="/admin"
+                            text={t("admin_dashboard.panel_name")}
+                        />
                     )}
                 </ul>
                 <div
@@ -84,53 +65,33 @@ export const DefaultNavbarComponent: React.FC = () => {
                             <AiOutlineClose className="text-4xl" />
                         </div>
                         <ul className=" lg:hidden flex flex-col items-center justify-center h-full ">
-                            <li>
-                                <a
-                                    href="/"
-                                    className="font-montserrat leading-normal text-lg text-slate-gray"
-                                >
-                                    {t("main_dashboard.home")}
-                                </a>
-                            </li>
+                            <NavItemComponent
+                                href="/"
+                                text={t("main_dashboard.home")}
+                            />
                             {!user && (
                                 <>
-                                    <li>
-                                        <a
-                                            href="/login"
-                                            className="font-montserrat leading-normal text-lg text-slate-gray"
-                                        >
-                                            {t("main_dashboard.login")}
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="/register"
-                                            className="font-montserrat leading-normal text-lg text-slate-gray"
-                                        >
-                                            {t("main_dashboard.register")}
-                                        </a>
-                                    </li>
+                                    <NavItemComponent
+                                        href="/login"
+                                        text={t("main_dashboard.login")}
+                                    />
+                                    <NavItemComponent
+                                        href="/register"
+                                        text={t("main_dashboard.register")}
+                                    />
                                 </>
                             )}
                             {user && (
-                                <li>
-                                    <a
-                                        href="/dashboard"
-                                        className="font-montserrat leading-normal text-lg text-slate-gray"
-                                    >
-                                        {t("user_dashboard.panel_name")}
-                                    </a>
-                                </li>
+                                <NavItemComponent
+                                    href="/dashboard"
+                                    text={t("user_dashboard.panel_name")}
+                                />
                             )}
                             {user?.admin && (
-                                <li>
-                                    <a
-                                        href="/admin"
-                                        className="font-montserrat leading-normal text-lg text-slate-gray"
-                                    >
-                                        {t("admin_dashboard.panel_name")}
-                                    </a>
-                                </li>
+                                <NavItemComponent
+                                    href="/admin"
+                                    text={t("admin_dashboard.panel_name")}
+                                />
                             )}
                         </ul>
                     </nav>

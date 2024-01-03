@@ -95,11 +95,19 @@ const LoginForm: React.FC = () => {
             <div className="text-center justify-center">
                 <p className="mt-2">{t("login_form.text")}</p>
                 <form onSubmit={handleSubmit}>
-                    <FormInputComponent type="text" text={t("forms.username")} name="login"
-                                        onChange={handleInputChange} />
+                    <FormInputComponent
+                        type="text"
+                        text={t("forms.username")}
+                        name="login"
+                        onChange={handleInputChange}
+                    />
                     <br />
-                    <FormInputComponent type="password" text={t("forms.password")} name="password"
-                                        onChange={handleInputChange} />
+                    <FormInputComponent
+                        type="password"
+                        text={t("forms.password")}
+                        name="password"
+                        onChange={handleInputChange}
+                    />
                     <br />
                     <SubmitButtonComponent text={t("forms.submit")} />
                 </form>
