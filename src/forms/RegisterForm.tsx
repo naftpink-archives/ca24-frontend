@@ -69,21 +69,18 @@ const RegisterForm: React.FC = () => {
                         name="email"
                         onChange={handleInputChange}
                     />
-                    <br />
                     <FormInputComponent
                         type="text"
                         text={t("forms.username")}
                         name="login"
                         onChange={handleInputChange}
                     />
-                    <br />
                     <FormInputComponent
                         type="password"
                         text={t("forms.password")}
                         name="password"
                         onChange={handleInputChange}
                     />
-                    <br />
                     <FormInputComponent
                         type="password"
                         text={t("forms.repeat_password")}

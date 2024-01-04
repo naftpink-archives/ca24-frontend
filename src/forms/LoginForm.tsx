@@ -101,7 +101,6 @@ const LoginForm: React.FC = () => {
                         name="login"
                         onChange={handleInputChange}
                     />
-                    <br />
                     <FormInputComponent
                         type="password"
                         text={t("forms.password")}
