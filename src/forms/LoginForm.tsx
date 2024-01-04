@@ -108,7 +108,7 @@ const LoginForm: React.FC = () => {
                         onChange={handleInputChange}
                     />
                     <br />
-                    <SubmitButtonComponent text={t("forms.submit")} />
+                    <SubmitButtonComponent text={t("login_form.button_text")} />
                 </form>
             </div>
         </>

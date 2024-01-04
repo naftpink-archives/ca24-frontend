@@ -58,11 +58,13 @@ i18n.use(LanguageDetector)
                     },
                     register_form: {
                         text: "Register Form",
+                        button_text: "Sign up!",
                         user_created_successfully:
                             "Registration success! Redirect to login page in ",
                     },
                     login_form: {
                         text: "Login Form",
+                        button_text: "Sign in!",
                         user_logged_successfully:
                             "Login success! Redirect to dashboard in ",
                     },
@@ -133,11 +135,13 @@ i18n.use(LanguageDetector)
                     },
                     register_form: {
                         text: "Formularz Rejestracji",
+                        button_text: "Zarejestruj się!",
                         user_created_successfully:
                             "Rejestracja udana! Przekierowanie na stronę logowania za ",
                     },
                     login_form: {
                         text: "Formularz Logowania",
+                        button_text: "Zaloguj się!",
                         user_logged_successfully:
                             "Logowanie się powiodło! Przekierowanie do dashboardu za ",
                     },

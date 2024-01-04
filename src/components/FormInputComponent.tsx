@@ -10,7 +10,7 @@ const FormInputComponent = (props: {
         <>
             <br />
             <input
-                className="w-96 h-16 bg-neutral-900 rounded-2xl border-amber-300 border-2 mb-3"
+                className="w-96 h-16 bg-neutral-900 rounded-2xl border-amber-300 border-2 mb-3 p-4"
                 type={props.type}
                 name={props.name}
                 id={props.name}

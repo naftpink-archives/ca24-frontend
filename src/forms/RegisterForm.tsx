@@ -88,44 +88,11 @@ const RegisterForm: React.FC = () => {
                         onChange={handleInputChange}
                     />
                     <br />
-                    <SubmitButtonComponent text={t("forms.submit")} />
+                    <SubmitButtonComponent
+                        text={t("register_form.button_text")}
+                    />
                 </form>
             </div>
-            {/* <form onSubmit={handleSubmit}>
-                <label htmlFor="email">{t("forms.email_address")}</label>
-                <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    placeholder={t("forms.email_address")}
-                    onChange={handleInputChange}
-                ></input>
-                <label htmlFor="login">{t("forms.username")}</label>
-                <input
-                    type="text"
-                    name="login"
-                    id="login"
-                    placeholder={t("forms.username")}
-                    onChange={handleInputChange}
-                ></input>
-                <label htmlFor="password">{t("forms.password")}</label>
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    placeholder={t("forms.password")}
-                    onChange={handleInputChange}
-                ></input>
-                <label htmlFor="password2">{t("forms.password")}</label>
-                <input
-                    type="password"
-                    name="password2"
-                    id="password2"
-                    placeholder={t("forms.password")}
-                    onChange={handleInputChange}
-                ></input>
-                <button type="submit">{t("forms.submit")}</button>
-            </form>*/}
         </>
     );
 };
