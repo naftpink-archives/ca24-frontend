@@ -4,12 +4,15 @@ import constance_variables from "../utils/constance_variables";
 import { useNavigate } from "react-router-dom";
 import FormInputComponent from "../components/FormInputComponent";
 import SubmitButtonComponent from "../components/SubmitButtonComponent";
+import AlertComponent from "../components/AlertComponent";
 
 const timeout = constance_variables.timeout;
 
 const RegisterForm: React.FC = () => {
     const [t] = useTranslation();
     const navigate = useNavigate();
+    const [error, setError] = useState(false);
+    const [text, setText] = useState("");
     const [formData, setFormData] = useState({
         username: "",
         email: "",
@@ -26,6 +29,8 @@ const RegisterForm: React.FC = () => {
     };
 
     const handleSubmit = (event: React.FormEvent) => {
+        setError(false);
+        setText("");
         event.preventDefault();
         if (formData.password !== formData.password2) {
             return;
@@ -43,7 +48,9 @@ const RegisterForm: React.FC = () => {
             },
             body: JSON.stringify(postData),
         }).then((response: Response) => {
-            if (response.status != 201) {
+            if (!response.ok) {
+                setText("Error!");
+                setError(true);
                 return;
             }
             const json_resp = response.json();
@@ -60,6 +67,7 @@ const RegisterForm: React.FC = () => {
 
     return (
         <>
+            {error && <AlertComponent text={text} title="asd" />}
             <div className="text-center justify-center">
                 <p className="mt-2">{t("register_form.text")}</p>
                 <form onSubmit={handleSubmit}>

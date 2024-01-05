@@ -5,6 +5,7 @@ import { useUser } from "../contexts/UserContext";
 import { useNavigate } from "react-router-dom";
 import SubmitButtonComponent from "../components/SubmitButtonComponent";
 import FormInputComponent from "../components/FormInputComponent";
+import AlertComponent from "../components/AlertComponent";
 
 const timeout: number = constance_variables.timeout;
 const LoginForm: React.FC = () => {
@@ -15,6 +16,8 @@ const LoginForm: React.FC = () => {
         username: "",
         password: "",
     });
+    const [error, setError] = useState(false);
+    const [text, setText] = useState("");
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
@@ -25,6 +28,8 @@ const LoginForm: React.FC = () => {
     };
 
     const fetchUserData = async () => {
+        setError(false);
+        setText("");
         try {
             const token = localStorage.getItem("token");
             if (!token) {
@@ -41,7 +46,9 @@ const LoginForm: React.FC = () => {
                 },
             );
             if (!response.ok) {
-                console.error("Error fetching user data");
+                setText("Error fetching user data");
+                setError(true);
+                console.error({ text });
                 return;
             }
             const userData = await response.json();
@@ -57,11 +64,14 @@ const LoginForm: React.FC = () => {
                 }
             }, timeout);
         } catch (error) {
-            console.error("Error fetching user data:", error);
+            setError(true);
+            setText("Error fetching user data");
         }
     };
 
     const handleLogin = async () => {
+        setError(false);
+        setText("");
         try {
             const response = await fetch(
                 `${process.env.PUBLIC_API_URL}/login/`,
@@ -81,7 +91,8 @@ const LoginForm: React.FC = () => {
             localStorage.setItem("token", `${data.token}`);
             await fetchUserData();
         } catch (error) {
-            console.error("Error during login:", error);
+            setError(true);
+            setText("Error during login");
         }
     };
 
@@ -92,6 +103,7 @@ const LoginForm: React.FC = () => {
 
     return (
         <>
+            {error && <AlertComponent text={text} title="asd" />}
             <div className="text-center justify-center">
                 <p className="mt-2">{t("login_form.text")}</p>
                 <form onSubmit={handleSubmit}>
