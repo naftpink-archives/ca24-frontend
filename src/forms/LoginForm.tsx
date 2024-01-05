@@ -35,7 +35,6 @@ const LoginForm: React.FC = () => {
             if (!token) {
                 return;
             }
-            console.log(token);
             const response = await fetch(
                 `${process.env.PUBLIC_API_URL}/get_info/`,
                 {
@@ -52,7 +51,7 @@ const LoginForm: React.FC = () => {
                 return;
             }
             const userData = await response.json();
-            console.log(userData);
+            if (process.env.NODE_ENV === "development") console.log(userData);
             setUser(userData);
             localStorage.setItem("user", JSON.stringify(userData));
             setTimeout(() => {
