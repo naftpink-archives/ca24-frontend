@@ -12,7 +12,7 @@ const LoginForm: React.FC = () => {
     const navigate = useNavigate();
     const { user, setUser } = useUser();
     const [formData, setFormData] = useState({
-        login: "",
+        username: "",
         password: "",
     });
 
@@ -98,7 +98,7 @@ const LoginForm: React.FC = () => {
                     <FormInputComponent
                         type="text"
                         text={t("forms.username")}
-                        name="login"
+                        name="username"
                         onChange={handleInputChange}
                         minLength={2}
                         maxLength={10}

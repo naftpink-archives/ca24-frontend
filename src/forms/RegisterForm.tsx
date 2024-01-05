@@ -11,7 +11,7 @@ const RegisterForm: React.FC = () => {
     const [t] = useTranslation();
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
-        login: "",
+        username: "",
         email: "",
         password: "",
         password2: "",
@@ -31,7 +31,7 @@ const RegisterForm: React.FC = () => {
             return;
         }
         const postData = {
-            login: formData.login,
+            username: formData.username,
             email: formData.email,
             password: formData.password,
         };
@@ -72,7 +72,7 @@ const RegisterForm: React.FC = () => {
                     <FormInputComponent
                         type="text"
                         text={t("forms.username")}
-                        name="login"
+                        name="username"
                         onChange={handleInputChange}
                         minLength={2}
                         maxLength={10}
