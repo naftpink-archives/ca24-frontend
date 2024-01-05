@@ -74,18 +74,24 @@ const RegisterForm: React.FC = () => {
                         text={t("forms.username")}
                         name="login"
                         onChange={handleInputChange}
+                        minLength={2}
+                        maxLength={10}
                     />
                     <FormInputComponent
                         type="password"
                         text={t("forms.password")}
                         name="password"
                         onChange={handleInputChange}
+                        minLength={8}
+                        maxLength={20}
                     />
                     <FormInputComponent
                         type="password"
                         text={t("forms.repeat_password")}
                         name="password2"
                         onChange={handleInputChange}
+                        minLength={8}
+                        maxLength={20}
                     />
                     <br />
                     <SubmitButtonComponent
