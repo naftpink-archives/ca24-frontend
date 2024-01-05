@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
+// @ts-ignore
 i18n.use(LanguageDetector)
     .use(initReactI18next)
     .init({
@@ -103,6 +104,13 @@ i18n.use(LanguageDetector)
                             },
                             title: "Access Denied",
                         },
+                        service_not_available: {
+                            texts: {
+                                text1: "Our service is currently unavailable",
+                                text2: "We're sorry",
+                            },
+                            title: "Service Not Available",
+                        },
                     },
                 },
             },
@@ -179,6 +187,13 @@ i18n.use(LanguageDetector)
                                     "Nie masz uprawnień, aby wejść na te stronę",
                             },
                             title: "Odmowa Dostępu",
+                        },
+                        service_not_available: {
+                            texts: {
+                                text1: "Nasze usługi są tymczasowo niedostępne",
+                                text2: "Przepraszamy",
+                            },
+                            title: "Usługa niedostępna",
                         },
                     },
                 },

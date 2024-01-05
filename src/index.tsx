@@ -7,6 +7,10 @@ import reportWebVitals from "./reportWebVitals"; //DEBUG
 import { disableReactDevTools } from "@fvilers/disable-react-devtools";
 import { UserProvider } from "./contexts/UserContext";
 import { HelmetProvider } from "react-helmet-async";
+import {
+    HeartbeatContext,
+    HeartbeatProvider,
+} from "./contexts/HeartbeatContext";
 
 const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement,
@@ -16,14 +20,26 @@ if (process.env.NODE_ENV !== "development") {
     disableReactDevTools();
 }
 
-root.render(
-    <React.StrictMode>
+/*
+<React.StrictMode>
         <HelmetProvider>
             <UserProvider>
-                <App />
+                <HeartbeatProvider>
+                    <App />
+                </HeartbeatProvider>
             </UserProvider>
         </HelmetProvider>
     </React.StrictMode>,
+*/
+
+root.render(
+    <HelmetProvider>
+        <UserProvider>
+            <HeartbeatProvider>
+                <App />
+            </HeartbeatProvider>
+        </UserProvider>
+    </HelmetProvider>,
 );
 
 if (process.env.NODE_ENV === "development") {

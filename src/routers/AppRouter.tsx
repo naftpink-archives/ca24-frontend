@@ -9,6 +9,7 @@ import React, { lazy, Suspense } from "react";
 import { useUser } from "../contexts/UserContext";
 import ErrorPermissionDeniedPage from "../pages/errors/ErrorPermissionDeniedPage";
 import Spinner from "../utils/Spinner";
+import ErrorServiceNotAvailablePage from "../pages/errors/ErrorServiceNotAvailablePage";
 
 const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
@@ -85,6 +86,10 @@ const AppRouter: React.FC = () => {
                             <Route
                                 path="access_denied"
                                 element={<ErrorPermissionDeniedPage />}
+                            />
+                            <Route
+                                path="service_not_available"
+                                element={<ErrorServiceNotAvailablePage />}
                             />
                         </Route>
                         <Route
