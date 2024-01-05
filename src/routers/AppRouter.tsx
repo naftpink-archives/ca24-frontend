@@ -75,8 +75,12 @@ const AppRouter: React.FC = () => {
                                     )
                                 }
                             />
+                            <Route
+                                path="*"
+                                element={<Navigate replace to="/errors/404" />}
+                            />
                         </Route>
-                        <Route path="/errors/">
+                        <Route path="/errors/" element={<RootLayout />}>
                             <Route path="404" element={<ErrorNotFoundPage />} />
                             <Route
                                 path="access_denied"
@@ -99,6 +103,10 @@ const AppRouter: React.FC = () => {
                         >
                             <Route index element={<AdminDashboardPage />} />
                             <Route path="users" element={<UsersManagePage />} />
+                            <Route
+                                path="*"
+                                element={<Navigate replace to="/errors/404" />}
+                            />
                         </Route>
                         <Route
                             path="/dashboard/"
@@ -118,6 +126,10 @@ const AppRouter: React.FC = () => {
                             <Route
                                 path="topup"
                                 element={<h1>Placeholder</h1>}
+                            />
+                            <Route
+                                path="*"
+                                element={<Navigate replace to="/errors/404" />}
                             />
                         </Route>
                     </Routes>
