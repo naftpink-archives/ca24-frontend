@@ -103,23 +103,55 @@ export const DefaultNavbarComponent: React.FC = () => {
 
 export const UserNavbarComponent: React.FC = () => {
     const { t } = useTranslation();
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { user } = useUser();
     return (
-        <nav className="bg-body-tertiary">
-            <div>
-                {/*<Navbar.Brand href="/dashboard">
-                    Aneta24 - {t("user_dashboard.panel_name")}
-                </Navbar.Brand>
-                <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                <Navbar.Collapse id="basic-navbar-nav">
-                    <Nav className="me-auto">
-                        <Nav.Link href="/">
-                            {t("dashboards.return_to_main_page")}
-                        </Nav.Link>
-                        <Nav.Link href="/dashboard/topup">
-                            {t("user_dashboard.top_up")}
-                        </Nav.Link>
-                        {/* <Nav.Link href="/register">Register</Nav.Link> */}
-            </div>
-        </nav>
+        <>
+            <nav className="flex justify-between items-center max-container bg-blue-800">
+                <img src="/logo.png" className="max-w-16" alt="logo" />
+                <ul className="flex-1 flex justify-center items-center gap-16 max-lg:hidden">
+                    <NavItemComponent
+                        href="/"
+                        text={t("dashboards.return_to_main_page")}
+                    />
+                    <NavItemComponent
+                        href="/dashboard/topup"
+                        text={t("user_dashboard.top_up")}
+                    />
+                </ul>
+                <div
+                    className="hidden max-lg:block cursor-pointer"
+                    onClick={() => {
+                        setIsMenuOpen(!isMenuOpen);
+                    }}
+                >
+                    <RxHamburgerMenu className="text-4xl" />
+                </div>
+            </nav>
+            {isMenuOpen && (
+                <div>
+                    <nav className="fixed top-0 right-0 left-0 bottom-0 lg:bottom-auto bg-neutral-900">
+                        <div
+                            className="hidden max-lg:block fixed right-0  px-8 py-4 cursor-pointer"
+                            onClick={() => {
+                                setIsMenuOpen(!isMenuOpen);
+                            }}
+                        >
+                            <AiOutlineClose className="text-4xl" />
+                        </div>
+                        <ul className=" lg:hidden flex flex-col items-center justify-center h-full ">
+                            <NavItemComponent
+                                href="/"
+                                text={t("dashboards.return_to_main_page")}
+                            />
+                            <NavItemComponent
+                                href="/dashboard/topup"
+                                text={t("user_dashboard.top_up")}
+                            />
+                        </ul>
+                    </nav>
+                </div>
+            )}
+        </>
     );
 };
