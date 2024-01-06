@@ -5,6 +5,7 @@ import SubmitButtonComponent from "../components/SubmitButtonComponent";
 import FormInputComponent from "../components/FormInputComponent";
 import AlertComponent from "../components/AlertComponent";
 import Spinner from "../utils/Spinner";
+import { delay } from "../utils/HelperUtils";
 
 const RouletteForm: React.FC = () => {
     const [t] = useTranslation();
@@ -41,6 +42,7 @@ const RouletteForm: React.FC = () => {
             };
             const token: string = localStorage.getItem("token")!!;
             setLoading(true);
+            await delay(5000);
             const response = await fetch(
                 `${process.env.PUBLIC_GAMES_URL}/games/roulette`,
                 {
