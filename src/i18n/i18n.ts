@@ -73,6 +73,19 @@ i18n.use(LanguageDetector)
                         close_button: "Close me",
                         show_alert: "Show Alert",
                     },
+                    games: {
+                        roulette: {
+                            name: "Roulette",
+                            betTypes: {
+                                number: "Number",
+                                black: "Black",
+                                red: "Red",
+                            },
+                            betNumber: "Your bet number",
+                            betAmount: "Your bet amount",
+                        },
+                        play_button: "Play!",
+                    },
                     footer: {
                         created_by: "Created by: ",
                         copyright:
@@ -156,6 +169,19 @@ i18n.use(LanguageDetector)
                     alert: {
                         close_button: "Zamknij",
                         show_alert: "Pokaż Wiadomość",
+                    },
+                    games: {
+                        roulette: {
+                            name: "Ruletka",
+                            betTypes: {
+                                number: "Numer",
+                                black: "Czarne",
+                                red: "Czerwone",
+                            },
+                            betNumber: "Liczba",
+                            betAmount: "Kwota",
+                        },
+                        play_button: "Zagraj!",
                     },
                     footer: {
                         created_by: "Stworzone przez: ",

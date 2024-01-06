@@ -1,0 +1,131 @@
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import SubmitButtonComponent from "../components/SubmitButtonComponent";
+import FormInputComponent from "../components/FormInputComponent";
+import AlertComponent from "../components/AlertComponent";
+import Spinner from "../utils/Spinner";
+
+const RouletteForm: React.FC = () => {
+    const [t] = useTranslation();
+    const navigate = useNavigate();
+    const [formData, setFormData] = useState({
+        betType: "number",
+        betNumber: 0,
+        betAmount: 0,
+    });
+    const [error, setError] = useState(false);
+    const [text, setText] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [result, setResult] = useState<boolean | null>(null);
+
+    const handleInputChange = (
+        event:
+            | React.ChangeEvent<HTMLInputElement>
+            | React.ChangeEvent<HTMLSelectElement>,
+    ) => {
+        let { name, value } = event.target;
+        setFormData((prevFormData) => ({
+            ...prevFormData,
+            [name]: value,
+        }));
+    };
+
+    const play = async () => {
+        setResult(null);
+        try {
+            const serialized_data = {
+                betType: formData.betType,
+                betNumber: parseInt(String(formData.betNumber)),
+                betAmount: parseInt(String(formData.betAmount)),
+            };
+            const token: string = localStorage.getItem("token")!!;
+            setLoading(true);
+            const response = await fetch(
+                `${process.env.PUBLIC_GAMES_URL}/games/roulette`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: token,
+                    },
+                    body: JSON.stringify(serialized_data),
+                },
+            );
+            if (!response.ok) {
+                console.error("");
+                return;
+            }
+            const respData = await response.json();
+            if (respData["winner"] == true) {
+                setResult(true);
+                setLoading(false);
+            } else if (respData["winner"] == false) {
+                setResult(false);
+                setLoading(false);
+            }
+        } catch (error) {
+            setLoading(false);
+            console.error(error);
+        }
+    };
+
+    const handleSubmit = (event: React.FormEvent) => {
+        event.preventDefault();
+        play();
+    };
+
+    return (
+        <>
+            {error && <AlertComponent text={text} title="asd" />}
+            <div className="text-center justify-center">
+                <p className="mt-2">{t("games.roulette.name")}</p>
+                <form onSubmit={handleSubmit}>
+                    <select
+                        id="betType"
+                        name="betType"
+                        onChange={handleInputChange}
+                        className="bg-neutral-900 text-white"
+                    >
+                        <option value="number" defaultChecked>
+                            {t("games.roulette.betTypes.number")}
+                        </option>
+                        <option value="black">
+                            {t("games.roulette.betTypes.black")}
+                        </option>
+                        <option value="red">
+                            {t("games.roulette.betTypes.red")}
+                        </option>
+                    </select>
+                    <FormInputComponent
+                        type="number"
+                        text={t("games.roulette.betNumber")}
+                        name="betNumber"
+                        onChange={handleInputChange}
+                        min={1}
+                        max={36}
+                    />
+                    <FormInputComponent
+                        type="number"
+                        text={t("games.roulette.betAmount")}
+                        name="betAmount"
+                        onChange={handleInputChange}
+                        min={5}
+                        max={25}
+                    />
+                    <br />
+                    <SubmitButtonComponent text={t("games.play_button")} />
+                </form>
+                {loading && <Spinner />}
+                {!loading && result == true && (
+                    <p className="text-center text-amber-400">You won!</p>
+                )}
+                {!loading && result == false && (
+                    <p className="text-center text-red-600">You lost!</p>
+                )}
+            </div>
+        </>
+    );
+};
+
+export default RouletteForm;

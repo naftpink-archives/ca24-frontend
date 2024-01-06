@@ -11,6 +11,7 @@ import ErrorPermissionDeniedPage from "../pages/errors/ErrorPermissionDeniedPage
 import Spinner from "../utils/Spinner";
 import ErrorServiceNotAvailablePage from "../pages/errors/ErrorServiceNotAvailablePage";
 
+const RoulettePage = lazy(() => import("../pages/games/RoulettePage"));
 const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const LogoutPage = lazy(() => import("../pages/LogoutPage"));
@@ -80,6 +81,9 @@ const AppRouter: React.FC = () => {
                                 path="*"
                                 element={<Navigate replace to="/errors/404" />}
                             />
+                        </Route>
+                        <Route path="/games/" element={<RootLayout />}>
+                            <Route path="roulette" element={<RoulettePage />} />
                         </Route>
                         <Route path="/errors/" element={<RootLayout />}>
                             <Route path="404" element={<ErrorNotFoundPage />} />

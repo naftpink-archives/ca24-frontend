@@ -7,6 +7,8 @@ const FormInputComponent = (props: {
     onChange: React.ChangeEventHandler<HTMLInputElement>;
     minLength?: number;
     maxLength?: number;
+    min?: number;
+    max?: number;
 }) => {
     return (
         <>
@@ -19,6 +21,8 @@ const FormInputComponent = (props: {
                 placeholder={props.text}
                 minLength={props.minLength}
                 maxLength={props.maxLength}
+                min={props.min}
+                max={props.max}
                 onChange={props.onChange}
             />
         </>
