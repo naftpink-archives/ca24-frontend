@@ -27,13 +27,13 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
 
     const sendHeartbeat = async () => {
         if (!user) return;
+        const token = localStorage.getItem("token");
+        if (!token) {
+            return;
+        }
         try {
             console.log("Sending heartbeat");
             window.addEventListener("beforeunload", handleBeforeUnload);
-            const token = localStorage.getItem("token");
-            if (!token) {
-                return;
-            }
             const response = await fetch(
                 `${process.env.PUBLIC_API_URL}/get_info/`,
                 {
