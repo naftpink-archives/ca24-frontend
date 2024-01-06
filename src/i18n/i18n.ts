@@ -74,6 +74,9 @@ i18n.use(LanguageDetector)
                         show_alert: "Show Alert",
                     },
                     games: {
+                        won: "You won!",
+                        lost: "You lost!",
+                        not_enough_balance: "Not enough balance!",
                         roulette: {
                             name: "Roulette",
                             betTypes: {
@@ -180,6 +183,9 @@ i18n.use(LanguageDetector)
                         show_alert: "Pokaż Wiadomość",
                     },
                     games: {
+                        won: "Wygrałeś",
+                        lost: "Przegrałeś",
+                        not_enough_balance: "Za mało środków!",
                         roulette: {
                             name: "Ruletka",
                             betTypes: {

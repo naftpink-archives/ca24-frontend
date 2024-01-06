@@ -1,15 +1,15 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import SubmitButtonComponent from "../components/SubmitButtonComponent";
 import FormInputComponent from "../components/FormInputComponent";
 import AlertComponent from "../components/AlertComponent";
 import Spinner from "../utils/Spinner";
-import { delay } from "../utils/HelperUtils";
+import { delay, randomInt } from "../utils/HelperUtils";
+import { useUser } from "../contexts/UserContext";
 
 const RouletteForm: React.FC = () => {
     const [t] = useTranslation();
-    const navigate = useNavigate();
+    const { user } = useUser();
     const [formData, setFormData] = useState({
         betType: "number",
         betNumber: 0,
@@ -19,6 +19,7 @@ const RouletteForm: React.FC = () => {
     const [text, setText] = useState("");
     const [loading, setLoading] = useState(false);
     const [result, setResult] = useState<boolean | null>(null);
+    const [playing, setPlaying] = useState<boolean | null>(null); //hacky fix
 
     const handleInputChange = (
         event:
@@ -33,16 +34,25 @@ const RouletteForm: React.FC = () => {
     };
 
     const play = async () => {
+        const timeout: number = randomInt(2, 7) * 1000;
+        if (process.env.NODE_ENV === "development")
+            console.log(`Current timeout: ${timeout}`);
         setResult(null);
+        setLoading(true);
+        setPlaying(true);
+        const serialized_data = {
+            betType: formData.betType,
+            betNumber: parseInt(String(formData.betNumber)),
+            betAmount: parseInt(String(formData.betAmount)),
+        };
+        if (user!!.balance - serialized_data["betAmount"] <= 0) {
+            setResult(null);
+            setLoading(false);
+            return;
+        }
         try {
-            const serialized_data = {
-                betType: formData.betType,
-                betNumber: parseInt(String(formData.betNumber)),
-                betAmount: parseInt(String(formData.betAmount)),
-            };
             const token: string = localStorage.getItem("token")!!;
-            setLoading(true);
-            await delay(5000);
+            await delay(timeout);
             const response = await fetch(
                 `${process.env.PUBLIC_GAMES_URL}/games/roulette`,
                 {
@@ -120,10 +130,19 @@ const RouletteForm: React.FC = () => {
                 </form>
                 {loading && <Spinner />}
                 {!loading && result == true && (
-                    <p className="text-center text-amber-400">You won!</p>
+                    <p className="text-center text-amber-400">
+                        {t("games.won")}
+                    </p>
                 )}
                 {!loading && result == false && (
-                    <p className="text-center text-red-600">You lost!</p>
+                    <p className="text-center text-red-600">
+                        {t("games.lost")}
+                    </p>
+                )}
+                {!loading && result == null && playing != null && (
+                    <p className="text-center text-red-600">
+                        {t("games.not_enough_balance")}
+                    </p>
                 )}
             </div>
         </>
