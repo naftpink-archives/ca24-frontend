@@ -1,6 +1,7 @@
 import React, { createContext, FC, ReactNode, useEffect } from "react";
 import { useUser } from "./UserContext";
 import { useNavigate } from "react-router-dom";
+import { delay } from "../utils/HelperUtils";
 
 const HEARTBEAT_timeout: number = 15000;
 
@@ -19,10 +20,16 @@ const HeartbeatContext = createContext<HeartbeatContextProps>({
 const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
     const { user, setUser, setModbyscript } = useUser();
 
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+        event.preventDefault();
+        event.returnValue = true;
+    };
+
     const sendHeartbeat = async () => {
         if (!user) return;
         try {
             console.log("Sending heartbeat");
+            window.addEventListener("beforeunload", handleBeforeUnload);
             const token = localStorage.getItem("token");
             if (!token) {
                 return;
@@ -46,6 +53,7 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
             setUser(userData);
             localStorage.setItem("user", JSON.stringify(userData));
             setModbyscript(false);
+            window.removeEventListener("beforeunload", handleBeforeUnload);
             console.log("Received heartbeat");
         } catch (error) {
             console.error("Error while sending heartbeat:", error);
