@@ -32,10 +32,16 @@ export const DefaultNavbarComponent: React.FC = () => {
                         </>
                     )}
                     {user && (
-                        <NavItemComponent
-                            href="/dashboard"
-                            text={t("user_dashboard.panel_name")}
-                        />
+                        <>
+                            <NavItemComponent
+                                href="/dashboard"
+                                text={t("user_dashboard.panel_name")}
+                            />
+                            <NavItemComponent
+                                href="/logout"
+                                text={t("main_dashboard.logout")}
+                            />
+                        </>
                     )}
                     {user?.admin && (
                         <NavItemComponent
@@ -82,10 +88,16 @@ export const DefaultNavbarComponent: React.FC = () => {
                                 </>
                             )}
                             {user && (
-                                <NavItemComponent
-                                    href="/dashboard"
-                                    text={t("user_dashboard.panel_name")}
-                                />
+                                <>
+                                    <NavItemComponent
+                                        href="/dashboard"
+                                        text={t("user_dashboard.panel_name")}
+                                    />
+                                    <NavItemComponent
+                                        href="/logout"
+                                        text={t("main_dashboard.logout")}
+                                    />
+                                </>
                             )}
                             {user?.admin && (
                                 <NavItemComponent

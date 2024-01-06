@@ -36,6 +36,7 @@ i18n.use(LanguageDetector)
                         home: "Home",
                         login: "Login",
                         register: "Register",
+                        logout: "Logout",
                     },
                     dashboards: {
                         return_to_main_page: "Return to Main Page",
@@ -145,6 +146,7 @@ i18n.use(LanguageDetector)
                         home: "Strona Główna",
                         login: "Zaloguj się",
                         register: "Zarejestruj się",
+                        logout: "Wyloguj się",
                     },
                     dashboards: {
                         return_to_main_page: "Powrót na Stronę Główną",
