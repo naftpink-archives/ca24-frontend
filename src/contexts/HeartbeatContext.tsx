@@ -1,7 +1,5 @@
 import React, { createContext, FC, ReactNode, useEffect } from "react";
 import { useUser } from "./UserContext";
-import { useNavigate } from "react-router-dom";
-import { delay } from "../utils/HelperUtils";
 
 const HEARTBEAT_timeout: number = 15000;
 
@@ -61,6 +59,11 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
                 setModbyscript(true);
                 localStorage.removeItem("user");
                 setUser(undefined);
+                setModbyscript(false);
+            }
+            if (localStorage.getItem("token")) {
+                setModbyscript(true);
+                localStorage.removeItem("token");
                 setModbyscript(false);
             }
             if (!window.location.href.includes("/errors/service_not_available"))
