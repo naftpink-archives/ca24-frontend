@@ -84,6 +84,15 @@ i18n.use(LanguageDetector)
                             betNumber: "Your bet number",
                             betAmount: "Your bet amount",
                         },
+                        blackjack: {
+                            name: "Blackjack",
+                        },
+                        bingo: {
+                            name: "Bingo",
+                        },
+                        hash_dice: {
+                            name: "Hash dice",
+                        },
                         play_button: "Play!",
                     },
                     footer: {
@@ -180,6 +189,15 @@ i18n.use(LanguageDetector)
                             },
                             betNumber: "Liczba",
                             betAmount: "Kwota",
+                        },
+                        blackjack: {
+                            name: "Oczko",
+                        },
+                        bingo: {
+                            name: "Bingo",
+                        },
+                        hash_dice: {
+                            name: "Rzut kością",
                         },
                         play_button: "Zagraj!",
                     },
