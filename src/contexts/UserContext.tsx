@@ -20,6 +20,7 @@ interface UserContextProps {
     user: UserInt | null;
     setUser: React.Dispatch<React.SetStateAction<any>>;
     setModbyscript: React.Dispatch<React.SetStateAction<any>>;
+    modbyscript: boolean;
 }
 
 const UserContext = createContext<UserContextProps | undefined>(undefined);
@@ -97,7 +98,9 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
     }, [user]);
 
     return (
-        <UserContext.Provider value={{ user, setUser, setModbyscript }}>
+        <UserContext.Provider
+            value={{ user, setUser, setModbyscript, modbyscript }}
+        >
             {children}
         </UserContext.Provider>
     );

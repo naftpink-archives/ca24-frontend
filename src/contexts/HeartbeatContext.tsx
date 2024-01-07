@@ -16,7 +16,7 @@ const HeartbeatContext = createContext<HeartbeatContextProps>({
 });
 
 const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
-    const { user, setUser, setModbyscript } = useUser();
+    const { user, setUser, setModbyscript, modbyscript } = useUser();
 
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
         event.preventDefault();
@@ -25,6 +25,7 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
 
     const sendHeartbeat = async () => {
         if (!user) return;
+        if (modbyscript) return;
         const token = localStorage.getItem("token");
         if (!token) {
             return;

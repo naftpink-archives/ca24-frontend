@@ -9,6 +9,9 @@ const FormInputComponent = (props: {
     maxLength?: number;
     min?: number;
     max?: number;
+    default_value?: string | number;
+    value?: string | number;
+    required?: boolean;
 }) => {
     return (
         <>
@@ -24,6 +27,9 @@ const FormInputComponent = (props: {
                 min={props.min}
                 max={props.max}
                 onChange={props.onChange}
+                defaultValue={props.default_value}
+                value={props.value}
+                required={props.required}
             />
         </>
     );

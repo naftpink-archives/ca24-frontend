@@ -44,6 +44,8 @@ i18n.use(LanguageDetector)
                     user_dashboard: {
                         panel_name: "User Dashboard",
                         top_up: "Top up",
+                        update_info: "Update your informations:",
+                        update_button: "Update",
                     },
                     admin_dashboard: {
                         panel_name: "Admin Dashboard",
@@ -154,6 +156,8 @@ i18n.use(LanguageDetector)
                     user_dashboard: {
                         panel_name: "Panel Użytkownika",
                         top_up: "Doładuj konto",
+                        update_info: "Zaaktualizuj swoje informacje:",
+                        update_button: "Zaaktualizuj",
                     },
                     admin_dashboard: {
                         panel_name: "Panel Admina",
