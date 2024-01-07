@@ -9,12 +9,12 @@ const UsersManagePage: React.FC = () => {
         <>
             <Helmet>
                 <title>
-                    {document.title} - {t("admin_dashboard.users_manager")}
+                    {document.title} - {t("admin_dashboard.user_manager")}
                 </title>
             </Helmet>
             <h1 className="text-center">
                 {t("admin_dashboard.panel_name")} -{" "}
-                {t("admin_dashboard.users_manager")}
+                {t("admin_dashboard.user_manager")}
             </h1>
             <SearchUserForm />
         </>

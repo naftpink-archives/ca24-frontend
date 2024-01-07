@@ -55,7 +55,7 @@ i18n.use(LanguageDetector)
                     },
                     admin_dashboard: {
                         panel_name: "Admin Dashboard",
-                        user_manager: "Users Management",
+                        user_manager: "User Manager",
                         send_button: "Send!",
                     },
                     forms: {
@@ -176,7 +176,7 @@ i18n.use(LanguageDetector)
                     },
                     admin_dashboard: {
                         panel_name: "Panel Admina",
-                        users_manager: "Zarządzanie Użytkownikami",
+                        user_manager: "Zarządzanie Użytkownikami",
                         send_button: "Wyślij!",
                     },
                     forms: {
