@@ -83,7 +83,19 @@ const AppRouter: React.FC = () => {
                                 element={<Navigate replace to="/errors/404" />}
                             />
                         </Route>
-                        <Route path="/games/" element={<RootLayout />}>
+                        <Route
+                            path="/games/"
+                            element={
+                                user ? (
+                                    <RootLayout />
+                                ) : (
+                                    <Navigate
+                                        replace
+                                        to="/errors/access_denied"
+                                    />
+                                )
+                            }
+                        >
                             <Route path="roulette" element={<RoulettePage />} />
                             <Route
                                 path="hash_dice"
