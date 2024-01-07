@@ -31,10 +31,10 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
             return;
         }
         try {
-            console.log("Sending heartbeat");
+            console.log("[HEARTBEAT] Sending heartbeat");
             window.addEventListener("beforeunload", handleBeforeUnload);
             const response = await fetch(
-                `${process.env.PUBLIC_API_URL}/get_info/`,
+                `${process.env.PUBLIC_API_URL}/get_user/`,
                 {
                     method: "GET",
                     headers: {
@@ -47,13 +47,12 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
                 return;
             }
             const userData = await response.json();
-            // console.log(userData);
             setModbyscript(true);
             setUser(userData);
             localStorage.setItem("user", JSON.stringify(userData));
             setModbyscript(false);
             window.removeEventListener("beforeunload", handleBeforeUnload);
-            console.log("Received heartbeat");
+            console.log("[HEARTBEAT] Received heartbeat");
         } catch (error) {
             console.error("Error while sending heartbeat:", error);
             if (localStorage.getItem("user")) {

@@ -36,7 +36,7 @@ const LoginForm: React.FC = () => {
                 return;
             }
             const response = await fetch(
-                `${process.env.PUBLIC_API_URL}/get_info/`,
+                `${process.env.PUBLIC_API_URL}/get_user/`,
                 {
                     method: "GET",
                     headers: {
