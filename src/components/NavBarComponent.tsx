@@ -12,7 +12,7 @@ export const DefaultNavbarComponent: React.FC = () => {
 
     return (
         <>
-            <nav className="flex justify-between items-center max-container bg-blue-800">
+            <nav className="flex justify-between items-center max-container bg-[#171717]">
                 <img src="/logo.png" className="max-w-16" alt="logo" />
                 <ul className="flex-1 flex justify-center items-center gap-16 max-lg:hidden">
                     <NavItemComponent
@@ -119,7 +119,7 @@ export const UserNavbarComponent: React.FC = () => {
     const { user } = useUser();
     return (
         <>
-            <nav className="flex justify-between items-center max-container bg-blue-800">
+            <nav className="flex justify-between items-center max-container bg-[#171717]">
                 <img src="/logo.png" className="max-w-16" alt="logo" />
                 <ul className="flex-1 flex justify-center items-center gap-16 max-lg:hidden">
                     <NavItemComponent
@@ -190,7 +190,7 @@ export const AdminNavbarComponent: React.FC = () => {
     const { user } = useUser();
     return (
         <>
-            <nav className="flex justify-between items-center max-container bg-blue-800">
+            <nav className="flex justify-between items-center max-container bg-[#171717]">
                 <img src="/logo.png" className="max-w-16" alt="logo" />
                 <ul className="flex-1 flex justify-center items-center gap-16 max-lg:hidden">
                     <NavItemComponent
