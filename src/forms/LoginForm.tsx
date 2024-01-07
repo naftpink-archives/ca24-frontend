@@ -113,6 +113,7 @@ const LoginForm: React.FC = () => {
                         onChange={handleInputChange}
                         minLength={2}
                         maxLength={10}
+                        required={true}
                     />
                     <FormInputComponent
                         type="password"
@@ -121,6 +122,7 @@ const LoginForm: React.FC = () => {
                         onChange={handleInputChange}
                         minLength={8}
                         maxLength={20}
+                        required={true}
                     />
                     <br />
                     <SubmitButtonComponent text={t("login_form.button_text")} />

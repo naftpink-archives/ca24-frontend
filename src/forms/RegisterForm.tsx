@@ -76,6 +76,7 @@ const RegisterForm: React.FC = () => {
                         text={t("forms.email_address")}
                         name="email"
                         onChange={handleInputChange}
+                        required={true}
                     />
                     <FormInputComponent
                         type="text"
@@ -84,6 +85,7 @@ const RegisterForm: React.FC = () => {
                         onChange={handleInputChange}
                         minLength={2}
                         maxLength={10}
+                        required={true}
                     />
                     <FormInputComponent
                         type="password"
@@ -92,6 +94,7 @@ const RegisterForm: React.FC = () => {
                         onChange={handleInputChange}
                         minLength={8}
                         maxLength={20}
+                        required={true}
                     />
                     <FormInputComponent
                         type="password"
@@ -100,6 +103,7 @@ const RegisterForm: React.FC = () => {
                         onChange={handleInputChange}
                         minLength={8}
                         maxLength={20}
+                        required={true}
                     />
                     <br />
                     <SubmitButtonComponent

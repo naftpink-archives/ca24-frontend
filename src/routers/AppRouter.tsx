@@ -17,6 +17,7 @@ const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const LogoutPage = lazy(() => import("../pages/LogoutPage"));
 const RegisterPage = lazy(() => import("../pages/RegisterPage"));
+const UpdateInfoPage = lazy(() => import("../pages/users/UpdateInfoPage"));
 const RootLayout = lazy(() => import("../layouts/RootLayout"));
 const UserDashboardLayout = lazy(
     () => import("../layouts/UserDashboardLayout"),
@@ -152,6 +153,10 @@ const AppRouter: React.FC = () => {
                             <Route
                                 path="topup"
                                 element={<h1>Placeholder</h1>}
+                            />
+                            <Route
+                                path="update_info"
+                                element={<UpdateInfoPage />}
                             />
                             <Route
                                 path="*"

@@ -13,7 +13,8 @@ interface UserInt {
     username: string;
     balance: number;
     admin: boolean;
-    created_at: Date;
+    created_at: number;
+    updated_at: number;
 }
 
 interface UserContextProps {

@@ -127,6 +127,14 @@ export const UserNavbarComponent: React.FC = () => {
                         text={t("dashboards.return_to_main_page")}
                     />
                     <NavItemComponent
+                        href="/dashboard"
+                        text={t("user_dashboard.panel_name")}
+                    />
+                    <NavItemComponent
+                        href="/dashboard/update_info"
+                        text={t("user_dashboard.update_data")}
+                    />
+                    <NavItemComponent
                         href="/dashboard/topup"
                         text={t("user_dashboard.top_up")}
                     />
@@ -155,6 +163,14 @@ export const UserNavbarComponent: React.FC = () => {
                             <NavItemComponent
                                 href="/"
                                 text={t("dashboards.return_to_main_page")}
+                            />
+                            <NavItemComponent
+                                href="/dashboard"
+                                text={t("user_dashboard.panel_name")}
+                            />
+                            <NavItemComponent
+                                href="/dashboard/update_info"
+                                text={t("user_dashboard.update_data")}
                             />
                             <NavItemComponent
                                 href="/dashboard/topup"
