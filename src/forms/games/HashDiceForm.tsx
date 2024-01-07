@@ -100,6 +100,7 @@ const HashDiceForm: React.FC = () => {
                         name="clientSeed"
                         onChange={handleInputChange}
                         max={36}
+                        required={false}
                     />
                     <FormInputComponent
                         type="number"
@@ -108,6 +109,7 @@ const HashDiceForm: React.FC = () => {
                         onChange={handleInputChange}
                         min={5}
                         max={25}
+                        required={true}
                     />
                     <br />
                     <SubmitButtonComponent text={t("games.play_button")} />

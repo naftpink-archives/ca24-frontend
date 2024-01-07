@@ -1,7 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-//import SearchUserForm from "../../forms/SearchUserForm";
+import SearchUserForm from "../../forms/SearchUserForm";
 
 const UsersManagePage: React.FC = () => {
     const [t] = useTranslation();
@@ -16,10 +16,7 @@ const UsersManagePage: React.FC = () => {
                 {t("admin_dashboard.panel_name")} -{" "}
                 {t("admin_dashboard.user_manager")}
             </h1>
-            <h1 className="text-center">Disabled due to bug</h1>
-            {
-                //<SearchUserForm />
-            }
+            <SearchUserForm />
         </>
     );
 };

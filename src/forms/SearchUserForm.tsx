@@ -2,35 +2,29 @@ import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import FormInputComponent from "../components/FormInputComponent";
 import SubmitButtonComponent from "../components/SubmitButtonComponent";
-import { UserInt } from "../contexts/UserContext";
+import { UserInt, useUser } from "../contexts/UserContext";
 
 const SearchUserForm: React.FC = () => {
     const [t] = useTranslation();
+    const { user, setUser, setModbyscript } = useUser();
     const [username, setUsername] = useState("");
-    const [user_details, setUserDetails] = useState({
-        email: "",
-        username: "",
-        balance: 0,
-        admin: false,
-    });
-    const [user_details_server, setUserDetailsServer] =
-        useState<UserInt | null>(null);
-
+    const [user_details, setUserDetails] = useState<UserInt | null>(null);
+    const [success, setSuccess] = useState(false);
+    const [successMessage, setSuccessMessage] = useState("");
+    const [balance, setBalance] = useState<number>(0);
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = event.target;
         setUsername(value);
     };
 
     const handleInputChange2 = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = event.target;
-        setUserDetails((prevUserDetails) => ({
-            ...prevUserDetails,
-            [name]: value,
-        }));
+        const value: number = event.target.valueAsNumber;
+        setBalance(value);
     };
 
-    const handleResults = async () => {
+    const getUser = async () => {
         const token = localStorage.getItem("token");
+        setBalance(0);
         try {
             const response: Response = await fetch(
                 `${process.env.PUBLIC_API_URL}/get_user/${username}`,
@@ -47,41 +41,24 @@ const SearchUserForm: React.FC = () => {
                 return;
             }
             const data = await response.json();
-            setUserDetailsServer(data);
-            console.log(user_details_server);
+            setUserDetails(data);
+            setBalance(data["balance"]);
         } catch (error) {
             console.error("Error during login:", error);
         }
     };
 
-    const updateUser = async () => {
+    const updateBalance = async () => {
         const token = localStorage.getItem("token");
         try {
             const formData = {
-                email: `${
-                    user_details.email != null
-                        ? user_details.email
-                        : user_details_server!!.email
-                }`,
-                username: `${
-                    user_details.username != null
-                        ? user_details.username
-                        : user_details_server!!.username
-                }`,
-                old_username: `${username}`,
-                balance:
-                    user_details.balance != null && user_details.balance <= 0
-                        ? user_details.balance
-                        : user_details_server!!.balance,
-                admin:
-                    user_details.admin != null
-                        ? user_details.admin
-                        : user_details_server!!.admin,
+                username: username,
+                balance: balance,
             };
             const response: Response = await fetch(
-                `${process.env.PUBLIC_API_URL}/update_user_admin/`,
+                `${process.env.PUBLIC_API_URL}/manage_balance/`,
                 {
-                    method: "PUT",
+                    method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `${token}`,
@@ -90,11 +67,21 @@ const SearchUserForm: React.FC = () => {
                 },
             );
             if (!response.ok) {
-                console.error("Search failed");
+                console.error("Balance failed");
                 return;
             }
             const data = await response.json();
-            setUserDetailsServer(data);
+            if (data["message"]) {
+                setSuccess(true);
+                setSuccessMessage(data["message"]);
+                setUserDetails(data["user"]);
+                if (user_details!!.id == user!!.id) {
+                    setModbyscript(true);
+                    localStorage.setItem("user", JSON.stringify(user_details));
+                    setUser(user);
+                    setModbyscript(false);
+                }
+            }
         } catch (error) {
             console.error("Error during login:", error);
         }
@@ -102,66 +89,57 @@ const SearchUserForm: React.FC = () => {
 
     const updateUserSubmit = (event: React.FormEvent) => {
         event.preventDefault();
-        updateUser();
+        updateBalance();
     };
 
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault();
-        handleResults();
+        getUser();
     };
 
     return (
-        <>
-            {/*
+        <div className="text-center justify-center">
+            <form onSubmit={handleSubmit}>
+                <FormInputComponent
+                    type="text"
+                    text={t("forms.username")}
+                    name="username1"
+                    onChange={handleInputChange}
+                    minLength={2}
+                    maxLength={10}
+                    required={true}
+                />
+                <br />
+                <SubmitButtonComponent
+                    text={t("admin_dashboard.send_button")}
+                />
+            </form>
+            <br />
+            {user_details != null && (
                 <>
-                <form onSubmit={handleSubmit}>
-                    <FormInputComponent
-                        type="text"
-                        text={t("forms.username")}
-                        name="username1"
-                        onChange={handleInputChange}
-                        minLength={2}
-                        maxLength={10}
-                    />
-                    <br/>
-                    <SubmitButtonComponent text={t("login_form.button_text")} />
-                </form>
-                {user_details_server != null && (
+                    <p>Current user balance: {user_details.balance}</p>
                     <form onSubmit={updateUserSubmit}>
                         <FormInputComponent
-                            type="text"
-                            text={t("forms.username")}
-                            default_value={user_details_server.username}
-                            name="username1"
-                            onChange={handleInputChange2}
-                            minLength={2}
-                            maxLength={10}
-                            required={true}
-                        />
-                        <FormInputComponent
-                            type="email"
-                            text={t("forms.email_address")}
-                            default_value={user_details_server.email}
-                            name="email"
-                            onChange={handleInputChange2}
-                            required={true}
-                        />
-                        <br/>
-                        <input type="checkbox" defaultChecked={user_details_server.admin}></input>
-                        <FormInputComponent
                             type="number"
-                            text={t("forms.admin")}
-                            default_value={user_details_server.balance}
+                            text="Balance"
+                            default_value={user_details.balance}
                             name="balance"
                             onChange={handleInputChange2}
                             required={true}
                         />
-                        <br/>
-                        <SubmitButtonComponent text={t("login_form.button_text")} />
+                        <br />
+                        <SubmitButtonComponent
+                            text={t("admin_dashboard.send_button")}
+                        />
                     </form>
-                )}
-            </>*/}
-        </>
+                </>
+            )}
+            {success && (
+                <>
+                    <p className="text-center">{successMessage}</p>
+                </>
+            )}
+        </div>
     );
 };
 

@@ -119,6 +119,7 @@ const RouletteForm: React.FC = () => {
                         onChange={handleInputChange}
                         min={1}
                         max={36}
+                        required={true}
                     />
                     <FormInputComponent
                         type="number"
@@ -127,6 +128,7 @@ const RouletteForm: React.FC = () => {
                         onChange={handleInputChange}
                         min={5}
                         max={25}
+                        required={true}
                     />
                     <br />
                     <SubmitButtonComponent text={t("games.play_button")} />
