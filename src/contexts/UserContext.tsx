@@ -19,8 +19,8 @@ interface UserInt {
 
 interface UserContextProps {
     user: UserInt | null;
-    setUser: React.Dispatch<React.SetStateAction<any>>;
-    setModbyscript: React.Dispatch<React.SetStateAction<any>>;
+    setUser: React.Dispatch<React.SetStateAction<UserInt | null>>;
+    setModbyscript: React.Dispatch<React.SetStateAction<boolean>>;
     modbyscript: boolean;
 }
 

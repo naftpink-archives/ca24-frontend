@@ -16,8 +16,8 @@ const LoginForm: React.FC = () => {
         username: "",
         password: "",
     });
-    const [error, setError] = useState(false);
-    const [text, setText] = useState("");
+    const [error, setError] = useState<boolean>(false);
+    const [text, setText] = useState<string>("");
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
@@ -31,11 +31,11 @@ const LoginForm: React.FC = () => {
         setError(false);
         setText("");
         try {
-            const token = localStorage.getItem("token");
+            const token: string | null = localStorage.getItem("token");
             if (!token) {
                 return;
             }
-            const response = await fetch(
+            const response: Response = await fetch(
                 `${process.env.PUBLIC_API_URL}/get_user/`,
                 {
                     method: "GET",
@@ -72,7 +72,7 @@ const LoginForm: React.FC = () => {
         setError(false);
         setText("");
         try {
-            const response = await fetch(
+            const response: Response = await fetch(
                 `${process.env.PUBLIC_API_URL}/login/`,
                 {
                     method: "POST",
