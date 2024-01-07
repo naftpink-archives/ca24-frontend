@@ -35,11 +35,11 @@ dependencies:
 
 devDependencies:
   '@rsbuild/core':
-    specifier: ^0.2.16
-    version: 0.2.16
+    specifier: ^0.2.18
+    version: 0.2.18
   '@rsbuild/plugin-react':
-    specifier: ^0.2.16
-    version: 0.2.16
+    specifier: ^0.2.18
+    version: 0.2.18
   '@rspack/core':
     specifier: ^0.4.5
     version: 0.4.5
@@ -53,8 +53,8 @@ devDependencies:
     specifier: ^20.10.6
     version: 20.10.6
   '@types/react':
-    specifier: ^18.2.46
-    version: 18.2.46
+    specifier: ^18.2.47
+    version: 18.2.47
   '@types/react-dom':
     specifier: ^18.2.18
     version: 18.2.18
@@ -77,8 +77,8 @@ devDependencies:
     specifier: ^0.14.0
     version: 0.14.0
   tailwindcss:
-    specifier: ^3.4.0
-    version: 3.4.0
+    specifier: ^3.4.1
+    version: 3.4.1
   typescript:
     specifier: ^5.3.3
     version: 5.3.3
@@ -258,28 +258,28 @@ packages:
     engines: {node: '>=14.0.0'}
     dev: false
 
-  /@rsbuild/core@0.2.16:
-    resolution: {integrity: sha512-1U0Ewci41y5Twa6XFO5CW7ITcS/b8TDlCA41VJ5qezViXoFxzpSa7IpMW7iEQ+nUaOcgDGOGSXGtxV6E+lglxA==}
+  /@rsbuild/core@0.2.18:
+    resolution: {integrity: sha512-y7iVgs/QcCRjHJYK8JMs2KbJRT1K6mNdxlETCCREQoZAok6YMlph72KQjnBUbQ+2bCYoK47bmW8hCdGspyIloA==}
     engines: {node: '>=14.0.0'}
     hasBin: true
     dependencies:
-      '@rsbuild/shared': 0.2.16
+      '@rsbuild/shared': 0.2.18
       '@rspack/core': 0.4.5
       core-js: 3.32.2
       html-webpack-plugin: /html-rspack-plugin@5.5.7
       postcss: 8.4.31
     dev: true
 
-  /@rsbuild/plugin-react@0.2.16:
-    resolution: {integrity: sha512-aQCoa1Xjia6P9bwpUX9Z6WUvu8gW4T8Uuj6ocuvPltPoNUrlsgthcQEmmNvpHxKbgJ5f4YbzHzzA4N9T/+Pk8w==}
+  /@rsbuild/plugin-react@0.2.18:
+    resolution: {integrity: sha512-EQ0+AvnuL+JeEtL6WKiCmy5S8CRkSBOCuI16QrQ4oVQDn/xhRuq+0vaUaNzqP2F/uCbgIrjgdfrmJOiI6Fuyug==}
     dependencies:
-      '@rsbuild/shared': 0.2.16
+      '@rsbuild/shared': 0.2.18
       '@rspack/plugin-react-refresh': 0.4.5(react-refresh@0.14.0)
       react-refresh: 0.14.0
     dev: true
 
-  /@rsbuild/shared@0.2.16:
-    resolution: {integrity: sha512-vGmdrePpCLwzpqwilCTzSVoNM5KybjMoqsQfC0GZ2YmMxAao8/LNxGRNLfvUsfUfXA5Ivklss2Rj1Qw5fkP1EA==}
+  /@rsbuild/shared@0.2.18:
+    resolution: {integrity: sha512-8Zv2unsGLVEQhaVZrPBua2GWlrx0WcqukAT5tr/UCJHV+lB9gaPLmBGLo2NxlE/fa6WWTAsCpP+GUctJ7Kjtmw==}
     dependencies:
       '@rspack/core': 0.4.5
       caniuse-lite: 1.0.30001574
@@ -474,17 +474,17 @@ packages:
   /@types/react-dom@18.2.18:
     resolution: {integrity: sha512-TJxDm6OfAX2KJWJdMEVTwWke5Sc/E/RlnPGvGfS0W7+6ocy2xhDVQVh/KvC2Uf7kACs+gDytdusDSdWfWkaNzw==}
     dependencies:
-      '@types/react': 18.2.46
+      '@types/react': 18.2.47
     dev: true
 
   /@types/react-helmet@6.1.11:
     resolution: {integrity: sha512-0QcdGLddTERotCXo3VFlUSWO3ztraw8nZ6e3zJSgG7apwV5xt+pJUS8ewPBqT4NYB1optGLprNQzFleIY84u/g==}
     dependencies:
-      '@types/react': 18.2.46
+      '@types/react': 18.2.47
     dev: true
 
-  /@types/react@18.2.46:
-    resolution: {integrity: sha512-nNCvVBcZlvX4NU1nRRNV/mFl1nNRuTuslAJglQsq+8ldXe5Xv0Wd2f7WTE3jOxhLH2BFfiZGC6GCp+kHQbgG+w==}
+  /@types/react@18.2.47:
+    resolution: {integrity: sha512-xquNkkOirwyCgoClNk85BjP+aqnIS+ckAJ8i37gAbDs14jfW/J23f2GItAf33oiUPQnqNMALiFeoM9Y5mbjpVQ==}
     dependencies:
       '@types/prop-types': 15.7.11
       '@types/scheduler': 0.16.8
@@ -759,7 +759,7 @@ packages:
     hasBin: true
     dependencies:
       caniuse-lite: 1.0.30001574
-      electron-to-chromium: 1.4.622
+      electron-to-chromium: 1.4.623
       node-releases: 2.0.14
       update-browserslist-db: 1.0.13(browserslist@4.22.2)
     dev: true
@@ -915,8 +915,8 @@ packages:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
     dev: true
 
-  /electron-to-chromium@1.4.622:
-    resolution: {integrity: sha512-GZ47DEy0Gm2Z8RVG092CkFvX7SdotG57c4YZOe8W8qD4rOmk3plgeNmiLVRHP/Liqj1wRiY3uUUod9vb9hnxZA==}
+  /electron-to-chromium@1.4.623:
+    resolution: {integrity: sha512-lKoz10iCYlP1WtRYdh5MvocQPWVRoI7ysp6qf18bmeBgR8abE6+I2CsfyNKztRDZvhdWc+krKT6wS7Neg8sw3A==}
     dev: true
 
   /emoji-regex@8.0.0:
@@ -1908,8 +1908,8 @@ packages:
     engines: {node: '>= 0.4'}
     dev: true
 
-  /tailwindcss@3.4.0:
-    resolution: {integrity: sha512-VigzymniH77knD1dryXbyxR+ePHihHociZbXnLZHUyzf2MMs2ZVqlUrZ3FvpXP8pno9JzmILt1sZPD19M3IxtA==}
+  /tailwindcss@3.4.1:
+    resolution: {integrity: sha512-qAYmXRfk3ENzuPBakNK0SRrUDipP8NQnEY6772uDhflcQz5EhRdD7JNZxyrFHVQNCwULPBn6FNPp9brpO7ctcA==}
     engines: {node: '>=14.0.0'}
     hasBin: true
     dependencies:
