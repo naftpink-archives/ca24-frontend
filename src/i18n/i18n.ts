@@ -83,6 +83,7 @@ i18n.use(LanguageDetector)
                         show_alert: "Show Alert",
                     },
                     games: {
+                        text: "Games:",
                         won: "You won!",
                         lost: "You lost!",
                         not_enough_balance: "Not enough balance!",
@@ -202,6 +203,7 @@ i18n.use(LanguageDetector)
                         show_alert: "Pokaż Wiadomość",
                     },
                     games: {
+                        text: "Gry:",
                         won: "Wygrałeś",
                         lost: "Przegrałeś",
                         not_enough_balance: "Za mało środków!",

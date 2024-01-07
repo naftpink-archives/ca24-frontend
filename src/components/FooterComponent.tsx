@@ -17,13 +17,13 @@ const FooterComponent: React.FC = () => {
                 </div>
 
                 <div className="text-white flex justify-between space-x-4">
-                    <div>
+                    {/*    <div>
                         <strong>{t("footer.games.text")}:</strong>
                         <ul>
                             <li>{t("footer.games.poker")}</li>
                             <li>{t("footer.games.roulette")}</li>
                         </ul>
-                    </div>
+                        </div>*/}
 
                     <div>
                         <strong>{t("footer.contact.text")}:</strong>
