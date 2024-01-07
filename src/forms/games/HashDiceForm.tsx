@@ -1,0 +1,136 @@
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import SubmitButtonComponent from "../../components/SubmitButtonComponent";
+import FormInputComponent from "../../components/FormInputComponent";
+import AlertComponent from "../../components/AlertComponent";
+import Spinner from "../../utils/Spinner";
+import { delay, randomInt } from "../../utils/HelperUtils";
+import { useUser } from "../../contexts/UserContext";
+
+const HashDiceForm: React.FC = () => {
+    const [t] = useTranslation();
+    const { user } = useUser();
+    const [formData, setFormData] = useState({
+        clientSeed: "",
+        betAmount: 0,
+    });
+    const [error, setError] = useState(false);
+    const [text, setText] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [result, setResult] = useState<boolean | null>(null);
+    const [playing, setPlaying] = useState<boolean | null>(null); //hacky fix
+
+    const handleInputChange = (
+        event:
+            | React.ChangeEvent<HTMLInputElement>
+            | React.ChangeEvent<HTMLSelectElement>,
+    ) => {
+        let { name, value } = event.target;
+        setFormData((prevFormData) => ({
+            ...prevFormData,
+            [name]: value,
+        }));
+    };
+
+    const play = async () => {
+        const timeout: number = randomInt(2, 7) * 1000;
+        if (process.env.NODE_ENV === "development")
+            console.log(`Current timeout: ${timeout}`);
+        setResult(null);
+        setLoading(true);
+        setPlaying(true);
+        const serialized_data = {
+            clientSeed: formData.clientSeed,
+            betAmount: parseFloat(String(formData.betAmount)),
+        };
+        if (user!!.balance - serialized_data["betAmount"] <= 0) {
+            setResult(null);
+            setLoading(false);
+            return;
+        }
+        try {
+            const token: string = localStorage.getItem("token")!!;
+            await delay(timeout);
+            const response = await fetch(
+                `${process.env.PUBLIC_GAMES_URL}/games/hash_dice`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: token,
+                    },
+                    body: JSON.stringify(serialized_data),
+                },
+            );
+            if (!response.ok) {
+                console.error("");
+                return;
+            }
+            const respData = await response.json();
+            if (respData["isWin"] == true) {
+                setResult(true);
+                setLoading(false);
+            } else if (respData["isWin"] == false) {
+                setResult(false);
+                setLoading(false);
+            } else {
+                setLoading(false);
+                console.error(respData["message"]);
+            }
+        } catch (error) {
+            setLoading(false);
+            console.error(error);
+        }
+    };
+
+    const handleSubmit = (event: React.FormEvent) => {
+        event.preventDefault();
+        play();
+    };
+
+    return (
+        <>
+            {error && <AlertComponent text={text} title="asd" />}
+            <div className="text-center justify-center">
+                <p className="mt-2">{t("games.hash_dice.name")}</p>
+                <form onSubmit={handleSubmit}>
+                    <FormInputComponent
+                        type="text"
+                        text={t("games.hash_dice.client_seed")}
+                        name="clientSeed"
+                        onChange={handleInputChange}
+                        max={36}
+                    />
+                    <FormInputComponent
+                        type="number"
+                        text={t("games.roulette.betAmount")}
+                        name="betAmount"
+                        onChange={handleInputChange}
+                        min={5}
+                        max={25}
+                    />
+                    <br />
+                    <SubmitButtonComponent text={t("games.play_button")} />
+                </form>
+                {loading && <Spinner />}
+                {!loading && result == true && (
+                    <p className="text-center text-amber-400">
+                        {t("games.won")}
+                    </p>
+                )}
+                {!loading && result == false && (
+                    <p className="text-center text-red-600">
+                        {t("games.lost")}
+                    </p>
+                )}
+                {!loading && result == null && playing != null && (
+                    <p className="text-center text-red-600">
+                        {t("games.not_enough_balance")}
+                    </p>
+                )}
+            </div>
+        </>
+    );
+};
+
+export default HashDiceForm;

@@ -12,6 +12,7 @@ import Spinner from "../utils/Spinner";
 import ErrorServiceNotAvailablePage from "../pages/errors/ErrorServiceNotAvailablePage";
 
 const RoulettePage = lazy(() => import("../pages/games/RoulettePage"));
+const HashDicePage = lazy(() => import("../pages/games/HashDicePage"));
 const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const LogoutPage = lazy(() => import("../pages/LogoutPage"));
@@ -84,6 +85,10 @@ const AppRouter: React.FC = () => {
                         </Route>
                         <Route path="/games/" element={<RootLayout />}>
                             <Route path="roulette" element={<RoulettePage />} />
+                            <Route
+                                path="hash_dice"
+                                element={<HashDicePage />}
+                            />
                         </Route>
                         <Route path="/errors/" element={<RootLayout />}>
                             <Route path="404" element={<ErrorNotFoundPage />} />

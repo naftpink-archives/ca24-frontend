@@ -98,6 +98,7 @@ i18n.use(LanguageDetector)
                         },
                         hash_dice: {
                             name: "Hash dice",
+                            client_seed: "Client Seed",
                         },
                         play_button: "Play!",
                     },

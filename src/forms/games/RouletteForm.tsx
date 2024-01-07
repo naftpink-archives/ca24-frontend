@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import SubmitButtonComponent from "../components/SubmitButtonComponent";
-import FormInputComponent from "../components/FormInputComponent";
-import AlertComponent from "../components/AlertComponent";
-import Spinner from "../utils/Spinner";
-import { delay, randomInt } from "../utils/HelperUtils";
-import { useUser } from "../contexts/UserContext";
+import SubmitButtonComponent from "../../components/SubmitButtonComponent";
+import FormInputComponent from "../../components/FormInputComponent";
+import AlertComponent from "../../components/AlertComponent";
+import Spinner from "../../utils/Spinner";
+import { delay, randomInt } from "../../utils/HelperUtils";
+import { useUser } from "../../contexts/UserContext";
 
 const RouletteForm: React.FC = () => {
     const [t] = useTranslation();
@@ -43,7 +43,7 @@ const RouletteForm: React.FC = () => {
         const serialized_data = {
             betType: formData.betType,
             betNumber: parseInt(String(formData.betNumber)),
-            betAmount: parseInt(String(formData.betAmount)),
+            betAmount: parseFloat(String(formData.betAmount)),
         };
         if (user!!.balance - serialized_data["betAmount"] <= 0) {
             setResult(null);
@@ -75,6 +75,9 @@ const RouletteForm: React.FC = () => {
             } else if (respData["winner"] == false) {
                 setResult(false);
                 setLoading(false);
+            } else {
+                setLoading(false);
+                console.error(respData["message"]);
             }
         } catch (error) {
             setLoading(false);

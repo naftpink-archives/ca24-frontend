@@ -35,7 +35,7 @@ const HomePage: React.FC = () => {
                     text={t("games.hash_dice.name")}
                     color="bg-lime-600"
                     logo="/hash_dice.png"
-                    href=""
+                    href="/games/hash_dice"
                 />
             </div>
         </>

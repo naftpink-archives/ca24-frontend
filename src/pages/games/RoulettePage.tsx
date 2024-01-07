@@ -1,7 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import RouletteForm from "../../forms/RouletteForm";
+import RouletteForm from "../../forms/games/RouletteForm";
 
 const RoulettePage: React.FC = () => {
     const [t] = useTranslation();
