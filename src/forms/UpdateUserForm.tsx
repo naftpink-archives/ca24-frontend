@@ -32,8 +32,8 @@ const UpdateUserForm: React.FC = () => {
             }
             const data = await response.json();
             setModbyscript(true);
-            const new_data = JSON.stringify(data["new_info"]);
-            localStorage.setItem("user", new_data);
+            const new_data = data["new_info"];
+            localStorage.setItem("user", JSON.stringify(new_data));
             setUser(new_data);
             setModbyscript(false);
         } catch (error) {

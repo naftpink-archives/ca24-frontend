@@ -58,7 +58,7 @@ const HeartbeatProvider: FC<HeartbeatProviderProps> = ({ children }) => {
             if (localStorage.getItem("user")) {
                 setModbyscript(true);
                 localStorage.removeItem("user");
-                setUser(undefined);
+                setUser(null);
                 setModbyscript(false);
             }
             if (localStorage.getItem("token")) {
