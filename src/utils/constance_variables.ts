@@ -1,5 +1,5 @@
 const constance_variables = {
-    timeout: 3000,
+    timeout: 2000,
 };
 
 export default constance_variables;

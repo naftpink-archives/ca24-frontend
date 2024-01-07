@@ -55,8 +55,7 @@ const RegisterForm: React.FC = () => {
             }
             const json_resp = response.json();
             json_resp.then((respData) => {
-                if (respData.detail && respData.token) {
-                    localStorage.setItem("token", `${respData.token}`);
+                if (respData.message) {
                     setTimeout(() => {
                         navigate("/login");
                     }, timeout);
