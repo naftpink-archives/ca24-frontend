@@ -46,26 +46,6 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
         JSON.parse(localStorage.getItem("user")!!),
     );
 
-    const revalidateData = (newData: string | null): boolean => {
-        const token = localStorage.getItem("token");
-        const headers: HeadersInit = {
-            Authorization: token ? `${token}` : "",
-        };
-        console.log(`${process.env.PUBLIC_API_URL}`);
-        fetch(`${process.env.PUBLIC_API_URL}/get_info/`, {
-            //to fix
-            method: "GET",
-            headers,
-        })
-            .then((response) => response.json())
-            .then((response) => {
-                if (JSON.stringify(response) === newData) {
-                    return false;
-                }
-            });
-        return true;
-    };
-
     const handlelocalStorage = (event: StorageEvent) => {
         if (event.key == "user") {
             if (modbyscript) return;
@@ -78,16 +58,11 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
                 return;
             const originalData = JSON.parse(localStorage.getItem("user")!!);
             const newData = JSON.parse(event.newValue!!);
-            if (originalData.length !== 0) {
-                if (originalData !== newData) {
-                    console.log("Data changed! Sending request to server...");
-                    if (revalidateData(newData)) {
-                        setUser(null);
-                        localStorage.removeItem("user");
-                        localStorage.removeItem("token");
-                    }
-                }
-            }
+            setModbyscript(true);
+            if (localStorage.getItem("token")) localStorage.removeItem("token");
+            if (localStorage.getItem("user")) localStorage.removeItem("user");
+            if (user) setUser(null);
+            setModbyscript(false);
         }
     };
 
