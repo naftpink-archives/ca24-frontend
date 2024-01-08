@@ -27,7 +27,7 @@ const UserDashboardPage: React.FC = () => {
                     <p className="text-2xl font-bold">
                         {t("user_dashboard.balance")}
                         <span className="text-2xl font-normal">
-                            {user!!.balance} PLN
+                            {user!!.balance} AnetaCoin
                         </span>
                     </p>
                     <p className="text-2xl font-bold">

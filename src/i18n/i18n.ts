@@ -85,8 +85,8 @@ i18n.use(LanguageDetector)
                     },
                     games: {
                         text: "Games:",
-                        won: "You won!",
-                        lost: "You lost!",
+                        won: "You won",
+                        lost: "You lost",
                         not_enough_balance: "Not enough balance!",
                         roulette: {
                             name: "Roulette",

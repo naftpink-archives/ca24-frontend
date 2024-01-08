@@ -20,6 +20,7 @@ const RouletteForm: React.FC = () => {
     const [loading, setLoading] = useState(false);
     const [result, setResult] = useState<boolean | null>(null);
     const [playing, setPlaying] = useState<boolean | null>(null); //hacky fix
+    const [amount, setAmount] = useState<boolean | null>(null);
 
     const handleInputChange = (
         event:
@@ -72,6 +73,7 @@ const RouletteForm: React.FC = () => {
             if (respData["winner"] == true) {
                 setResult(true);
                 setLoading(false);
+                setAmount(respData["amount"]);
             } else if (respData["winner"] == false) {
                 setResult(false);
                 setLoading(false);
@@ -136,7 +138,7 @@ const RouletteForm: React.FC = () => {
                 {loading && <Spinner />}
                 {!loading && result == true && (
                     <p className="text-center text-amber-400">
-                        {t("games.won")}
+                        {t("games.won")} {amount} AnetaCoins!
                     </p>
                 )}
                 {!loading && result == false && (
