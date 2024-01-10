@@ -56,8 +56,6 @@ const UserProvider: FC<UserProviderProps> = ({ children }) => {
                 localStorage.getItem("user")!!.length === 0
             )
                 return;
-            const originalData = JSON.parse(localStorage.getItem("user")!!);
-            const newData = JSON.parse(event.newValue!!);
             setModbyscript(true);
             if (localStorage.getItem("token")) localStorage.removeItem("token");
             if (localStorage.getItem("user")) localStorage.removeItem("user");
