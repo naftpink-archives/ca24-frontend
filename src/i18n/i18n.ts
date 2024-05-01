@@ -113,7 +113,7 @@ i18n.use(LanguageDetector)
                     footer: {
                         created_by: "Created by: ",
                         copyright:
-                            "Copyright © 2023 Aneta24. All Rights Reserved.",
+                            "Copyright © 2023-2024 Aneta24. All Rights Reserved.",
                         contact: {
                             text: "Contact",
                             email: "Email",
@@ -233,7 +233,7 @@ i18n.use(LanguageDetector)
                     footer: {
                         created_by: "Stworzone przez: ",
                         copyright:
-                            "Copyright © 2023 Aneta24. Wszelkie prawa zastrzeżone.",
+                            "Copyright © 2023-2024 Aneta24. Wszelkie prawa zastrzeżone.",
                         contact: {
                             text: "Kontakt",
                             email: "Adres e-mail",

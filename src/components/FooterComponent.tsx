@@ -7,9 +7,12 @@ const FooterComponent: React.FC = () => {
         <footer className="hidden lg:block bg-neutral-900 p-4 fixed bottom-0 w-full">
             <div className="flex justify-between">
                 <div className="text-white">
-                    {t("footer.created_by")} naft & heeaart
-                    <br />
-                    {t("footer.copyright")}
+                    <p>
+                        {t("footer.created_by")}
+                        <p className="inline font-bold">naft</p>
+                        <br />
+                        {t("footer.copyright")}
+                    </p>
                 </div>
 
                 <div className="text-white">
@@ -28,7 +31,7 @@ const FooterComponent: React.FC = () => {
                     <div>
                         <strong>{t("footer.contact.text")}:</strong>
                         <ul>
-                            <li>{t("footer.contact.email")}: asdsdsd@asd.pl</li>
+                            <li>{t("footer.contact.email")}: test@test.pl</li>
                         </ul>
                     </div>
                 </div>
