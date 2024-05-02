@@ -17,7 +17,8 @@
     "start": "rsbuild dev",
     "build": "rsbuild build",
     "preview": "rsbuild preview",
-    "prettier": "pnpm exec prettier . --write"
+    "prettier": "pnpm exec prettier . --write",
+    "prepare": "node .husky/install.mjs"
   },
   "devDependencies": {
     "@rsbuild/core": "^0.6.8",
@@ -30,6 +31,7 @@
     "@types/react-dom": "^18.3.0",
     "@types/react-helmet": "^6.1.11",
     "autoprefixer": "^10.4.19",
+    "husky": "^9.0.11",
     "postcss": "^8.4.38",
     "postcss-loader": "^8.1.1",
     "prettier": "3.2.5",

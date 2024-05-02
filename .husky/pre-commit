@@ -1,0 +1,2 @@
+pnpm prettier
+node scripts/restoreFiles.mjs
