@@ -7,12 +7,12 @@ const FooterComponent: React.FC = () => {
         <footer className="hidden lg:block bg-neutral-900 p-4 fixed bottom-0 w-full">
             <div className="flex justify-between">
                 <div className="text-white">
-                    <p>
-                        {t("footer.created_by")}
+                    <div>
+                        <p className="inline">{t("footer.created_by")}</p>
                         <p className="inline font-bold">naft</p>
                         <br />
-                        {t("footer.copyright")}
-                    </p>
+                        <p className="inline">{t("footer.copyright")}</p>
+                    </div>
                 </div>
 
                 <div className="text-white">
