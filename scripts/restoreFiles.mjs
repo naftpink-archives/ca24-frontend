@@ -1,5 +1,6 @@
 import { promisify } from "util";
 import { exec } from "child_process";
+import fs from "fs";
 const exec1 = promisify(exec);
 
 const fn = async () => {
@@ -14,7 +15,9 @@ const fn = async () => {
     }
     const outputarr = output.stdout.split("\n");
     outputarr.forEach(async (item) => {
-        await exec1(`git add ${item}`);
+        if (fs.existsSync(item)) {
+            await exec1(`git add ${item}`);
+        }
     });
 };
 
