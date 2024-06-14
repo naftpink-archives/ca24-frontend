@@ -1,2 +1,2 @@
 bun prettier
-node scripts/restoreFiles.mjs
+bun scripts/restoreFiles.mjs
