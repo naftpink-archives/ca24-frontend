@@ -4,7 +4,6 @@ import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 
 const ServiceNotAvailable: React.FC = () => {
-    const { user } = useUser();
     const [t] = useTranslation();
     return (
         <>

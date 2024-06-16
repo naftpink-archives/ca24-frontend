@@ -1,5 +1,3 @@
-import React from "react";
-
 const AlertComponent = (props: {
     text: string;
     title: string;

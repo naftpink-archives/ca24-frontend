@@ -1,5 +1,3 @@
-import React from "react";
-
 const NavItemComponent = (props: { href: string; text: string }) => {
     return (
         <>
