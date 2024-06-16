@@ -1,0 +1,10 @@
+{
+    "recommendations": [
+        "esbenp.prettier-vscode",
+        "codezombiech.gitignore",
+        "aaron-bond.better-comments",
+        "jasonnutter.search-node-modules",
+        "mikestead.dotenv",
+        "vscode-icons-team.vscode-icons"
+    ]
+}
