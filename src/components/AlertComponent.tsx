@@ -5,7 +5,7 @@ const AlertComponent = (props: {
 }) => {
     return (
         <>
-            <div className="justify-center grid text-center content-center">
+            <div className="justify-center grid text-center content-center z-20">
                 <div className="border-red-500 border-2">{props.text}</div>
             </div>
         </>
