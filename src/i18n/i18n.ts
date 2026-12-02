@@ -176,6 +176,10 @@ i18n.use(LanguageDetector)
                         won: "You won",
                         lost: "You lost",
                         not_enough_balance: "Not enough balance!",
+                        not_connected:
+                            "Connecting to the casino… try again in a moment.",
+                        connection_lost:
+                            "Connection lost. Check your balance and try again.",
                         roulette: {
                             name: "Roulette",
                             betTypes: {
@@ -386,6 +390,9 @@ i18n.use(LanguageDetector)
                         won: "Wygrałeś",
                         lost: "Przegrałeś",
                         not_enough_balance: "Za mało środków!",
+                        not_connected: "Łączenie z kasynem… spróbuj za chwilę.",
+                        connection_lost:
+                            "Utracono połączenie. Sprawdź saldo i spróbuj ponownie.",
                         roulette: {
                             name: "Ruletka",
                             betTypes: {

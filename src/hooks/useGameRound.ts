@@ -1,7 +1,11 @@
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+    GameName,
+    RoundFailure,
+    useGameSocket,
+} from "../contexts/GameSocketContext";
 import { useUser } from "../contexts/UserContext";
-import { request } from "../utils/api";
-import { delay, randomInt } from "../utils/HelperUtils";
 
 export type RoundState =
     | { status: "idle" }
@@ -11,20 +15,14 @@ export type RoundState =
     | { status: "insufficient" }
     | { status: "error"; message: string };
 
-interface GameResponse {
-    winner: boolean;
-    /** Total paid out on a win, 0 on a loss. */
-    amount: number;
-    message?: string;
-}
-
 /**
- * Plays one round of a game against the games service and tracks its state.
- * A short random pause keeps the "spinning" feel even when the server answers
- * instantly.
+ * Plays one round of a game over the games websocket and tracks its state.
+ * The server paces the round: "playing" lasts until it reveals the result.
  */
-export const useGameRound = (game: "roulette" | "hash_dice") => {
-    const { user, refreshUser } = useUser();
+export const useGameRound = (game: GameName) => {
+    const { t } = useTranslation();
+    const { user } = useUser();
+    const socket = useGameSocket();
     const [state, setState] = useState<RoundState>({ status: "idle" });
 
     const play = useCallback(
@@ -35,27 +33,40 @@ export const useGameRound = (game: "roulette" | "hash_dice") => {
             }
             setState({ status: "playing" });
             try {
-                const [result] = await Promise.all([
-                    request<GameResponse>("games", `/games/${game}`, {
-                        body: { ...bet, betAmount },
-                    }),
-                    delay(randomInt(1, 3) * 1000),
-                ]);
+                const result = await socket.play(game, { ...bet, betAmount });
                 setState(
                     result.winner
                         ? { status: "won", amount: result.amount }
                         : { status: "lost" },
                 );
-                void refreshUser();
             } catch (error) {
-                setState({
-                    status: "error",
-                    message:
-                        error instanceof Error ? error.message : String(error),
-                });
+                if (
+                    error instanceof RoundFailure &&
+                    error.code === "insufficient"
+                ) {
+                    setState({ status: "insufficient" });
+                } else if (error instanceof RoundFailure) {
+                    setState({
+                        status: "error",
+                        message:
+                            error.code === "not_connected"
+                                ? t("games.not_connected")
+                                : error.code === "lost"
+                                  ? t("games.connection_lost")
+                                  : error.message,
+                    });
+                } else {
+                    setState({
+                        status: "error",
+                        message:
+                            error instanceof Error
+                                ? error.message
+                                : String(error),
+                    });
+                }
             }
         },
-        [game, refreshUser, user],
+        [game, socket, t, user],
     );
 
     return { state, play };

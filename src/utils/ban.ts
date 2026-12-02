@@ -15,16 +15,14 @@ export interface BanInfo {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null;
 
+/** The ban inside a "banned" response body, if there is one. */
+export const banFromBody = (data: unknown): BanInfo | null =>
+    isRecord(data) && data.banned === true && isRecord(data.ban)
+        ? (data.ban as unknown as BanInfo)
+        : null;
+
 /** The ban described by an error response, if the account is banned. */
-export const getBan = (error: unknown): BanInfo | null => {
-    if (
-        error instanceof ApiError &&
-        error.status === 403 &&
-        isRecord(error.data) &&
-        error.data.banned === true &&
-        isRecord(error.data.ban)
-    ) {
-        return error.data.ban as unknown as BanInfo;
-    }
-    return null;
-};
+export const getBan = (error: unknown): BanInfo | null =>
+    error instanceof ApiError && error.status === 403
+        ? banFromBody(error.data)
+        : null;

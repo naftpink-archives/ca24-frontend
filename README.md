@@ -11,7 +11,9 @@ a small multi-service system. This repo is the web client; it talks to the
 
 - Registration, login and profile editing
 - User dashboard: balance, rounds played, win rate, net result and recent rounds
-- Roulette and Hash Dice, played against the games service
+- Roulette and Hash Dice, played over a websocket to the games service; the
+  server pushes balance changes and bans, so the balance stays live and a ban
+  signs you out at once (the app falls back to polling if the socket is down)
 - Admin dashboard: 24-hour and all-time stats (players, rounds, wagered, paid out, house profit) and active bans
 - User manager: searchable, paginated player list with balance, ban controls and round history
 - A banned player's session ends immediately and a notice explains why

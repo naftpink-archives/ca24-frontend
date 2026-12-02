@@ -40,9 +40,20 @@ export interface UserContextProps {
     refreshUser: () => Promise<UserInt | null>;
     /** Replace the user with data the server just returned. */
     setUser: (user: UserInt) => void;
+    /** Update just the balance, from a live push. */
+    setBalance: (balance: number) => void;
+    /** Sign out because the server banned the account. */
+    endSession: (ban: BanInfo) => void;
+    /**
+     * Tell the context a live connection is delivering updates, so it can
+     * stop polling. Set back to false when the connection drops.
+     */
+    setLive: (live: boolean) => void;
 }
 
 const REFRESH_INTERVAL_MS = 15_000;
+/** Safety net while live updates flow: catches profile changes. */
+const LIVE_REFRESH_INTERVAL_MS = 120_000;
 
 const UserContext = createContext<UserContextProps | undefined>(undefined);
 
@@ -59,6 +70,7 @@ const fetchCurrentUser = () => request<UserInt>("auth", "/get_user/");
 const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
     const [user, setUser] = useState<UserInt | null>(null);
     const [ban, setBan] = useState<BanInfo | null>(null);
+    const [live, setLive] = useState(false);
     const [status, setStatus] = useState<AuthStatus>(
         tokenStore.get() ? "loading" : "ready",
     );
@@ -95,6 +107,20 @@ const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
         }
     }, [logout]);
 
+    const setBalance = useCallback(
+        (balance: number) =>
+            setUser((current) => (current ? { ...current, balance } : current)),
+        [],
+    );
+
+    const endSession = useCallback(
+        (banInfo: BanInfo) => {
+            logout();
+            setBan(banInfo);
+        },
+        [logout],
+    );
+
     const dismissBan = useCallback(() => setBan(null), []);
 
     const login = useCallback(async (token: string) => {
@@ -126,17 +152,21 @@ const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
         return () => window.removeEventListener("storage", onStorage);
     }, [refreshUser]);
 
-    // Keep the balance fresh while a user is signed in and the tab is visible.
+    // Without a live connection, poll to keep the balance fresh while a user
+    // is signed in and the tab is visible; with one, refresh only rarely.
     const isSignedIn = user !== null;
     useEffect(() => {
         if (!isSignedIn) return;
-        const timer = setInterval(() => {
-            if (document.visibilityState === "visible") {
-                void refreshUser();
-            }
-        }, REFRESH_INTERVAL_MS);
+        const timer = setInterval(
+            () => {
+                if (document.visibilityState === "visible") {
+                    void refreshUser();
+                }
+            },
+            live ? LIVE_REFRESH_INTERVAL_MS : REFRESH_INTERVAL_MS,
+        );
         return () => clearInterval(timer);
-    }, [isSignedIn, refreshUser]);
+    }, [isSignedIn, live, refreshUser]);
 
     const value = useMemo(
         () => ({
@@ -148,8 +178,21 @@ const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
             logout,
             refreshUser,
             setUser,
+            setBalance,
+            endSession,
+            setLive,
         }),
-        [user, status, ban, dismissBan, login, logout, refreshUser],
+        [
+            user,
+            status,
+            ban,
+            dismissBan,
+            login,
+            logout,
+            refreshUser,
+            setBalance,
+            endSession,
+        ],
     );
 
     return (

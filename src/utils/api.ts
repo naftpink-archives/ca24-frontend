@@ -42,6 +42,10 @@ const baseUrls: Record<Service, string | undefined> = {
     games: process.env.PUBLIC_GAMES_URL,
 };
 
+/** The games service websocket: same host as its REST API, ws(s) scheme. */
+export const gamesSocketUrl = (): string =>
+    `${(baseUrls.games ?? "").replace(/^http/, "ws")}/ws`;
+
 interface RequestOptions {
     method?: "GET" | "POST" | "PUT" | "DELETE";
     /** JSON body. A body without an explicit method defaults to POST. */
