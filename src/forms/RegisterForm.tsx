@@ -56,8 +56,10 @@ const RegisterForm: React.FC = () => {
             {error && (
                 <AlertComponent title={t("errors.common.error")} text={error} />
             )}
-            <div className="text-center">
-                <p className="mt-2">{t("register_form.text")}</p>
+            <div className="mx-auto mt-2 w-full max-w-md rounded-3xl bg-surface p-6 text-center sm:p-8">
+                <h1 className="text-2xl font-extrabold">
+                    {t("register_form.text")}
+                </h1>
                 <form
                     onSubmit={handleSubmit}
                     className="mx-auto mt-4 w-full max-w-sm text-left"

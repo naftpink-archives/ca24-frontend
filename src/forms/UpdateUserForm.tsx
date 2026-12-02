@@ -18,6 +18,7 @@ const UpdateUserForm: React.FC = () => {
     });
     const [error, setError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
+    const [saved, setSaved] = useState(false);
 
     const unchanged =
         draft.username === user.username && draft.email === user.email;
@@ -30,6 +31,7 @@ const UpdateUserForm: React.FC = () => {
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
         setError(null);
+        setSaved(false);
         setSaving(true);
         try {
             const data = await request<{ new_info: UserInt }>(
@@ -38,6 +40,7 @@ const UpdateUserForm: React.FC = () => {
                 { method: "PUT", body: draft },
             );
             setUser(data.new_info);
+            setSaved(true);
         } catch (err) {
             setError(
                 err instanceof ApiError
@@ -50,11 +53,11 @@ const UpdateUserForm: React.FC = () => {
     };
 
     return (
-        <div className="text-center">
+        <div className="mx-auto mt-2 w-full max-w-md rounded-3xl bg-surface p-6 text-center sm:p-8">
             {error && (
                 <AlertComponent title={t("errors.common.error")} text={error} />
             )}
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-2xl font-extrabold">
                 {t("user_dashboard.update_info")}
             </h1>
             <form
@@ -79,6 +82,11 @@ const UpdateUserForm: React.FC = () => {
                     text={t("forms.email_address")}
                     required={true}
                 />
+                {saved && (
+                    <p className="mb-3 text-center text-green-500">
+                        {t("user_dashboard.saved")}
+                    </p>
+                )}
                 <SubmitButtonComponent
                     text={t("user_dashboard.update_button")}
                     disabled={unchanged || saving}
