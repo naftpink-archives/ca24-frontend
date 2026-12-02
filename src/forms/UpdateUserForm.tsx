@@ -60,7 +60,10 @@ const UpdateUserForm: React.FC = () => {
                 <h1 className="text-2xl font-bold">
                     {t("user_dashboard.update_info")}
                 </h1>
-                <form onSubmit={handleSubmit}>
+                <form
+                    onSubmit={handleSubmit}
+                    className="mx-auto mt-4 w-full max-w-sm text-left"
+                >
                     <FormInputComponent
                         type="text"
                         name="username"

@@ -94,15 +94,20 @@ const RouletteForm: React.FC = () => {
 
     return (
         <>
-            {error && <AlertComponent text={text} title="asd" />}
+            {error && (
+                <AlertComponent text={text} title={t("errors.common.error")} />
+            )}
             <div className="text-center justify-center">
                 <p className="mt-2">{t("games.roulette.name")}</p>
-                <form onSubmit={handleSubmit}>
+                <form
+                    onSubmit={handleSubmit}
+                    className="mx-auto mt-4 w-full max-w-sm text-left"
+                >
                     <select
                         id="betType"
                         name="betType"
                         onChange={handleInputChange}
-                        className="bg-neutral-900 text-white"
+                        className="mb-3 h-14 w-full rounded-2xl border-2 border-amber-300 bg-raised px-4 text-ink"
                     >
                         <option value="number" defaultChecked>
                             {t("games.roulette.betTypes.number")}

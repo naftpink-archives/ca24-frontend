@@ -92,10 +92,15 @@ const HashDiceForm: React.FC = () => {
 
     return (
         <>
-            {error && <AlertComponent text={text} title="asd" />}
+            {error && (
+                <AlertComponent text={text} title={t("errors.common.error")} />
+            )}
             <div className="text-center justify-center">
                 <p className="mt-2">{t("games.hash_dice.name")}</p>
-                <form onSubmit={handleSubmit}>
+                <form
+                    onSubmit={handleSubmit}
+                    className="mx-auto mt-4 w-full max-w-sm text-left"
+                >
                     <FormInputComponent
                         type="text"
                         text={t("games.hash_dice.client_seed")}

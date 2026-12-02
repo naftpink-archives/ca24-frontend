@@ -14,10 +14,9 @@ const FormInputComponent = (props: {
     required?: boolean;
 }) => {
     return (
-        <>
-            <br />
+        <div className="mb-3">
             <input
-                className="w-96 h-16 bg-neutral-900 rounded-2xl border-amber-300 border-2 mb-3 p-4"
+                className="h-14 w-full rounded-2xl border-2 border-amber-300 bg-raised px-4 text-ink placeholder:text-muted"
                 type={props.type}
                 name={props.name}
                 id={props.name}
@@ -31,7 +30,7 @@ const FormInputComponent = (props: {
                 value={props.value}
                 required={props.required}
             />
-        </>
+        </div>
     );
 };
 

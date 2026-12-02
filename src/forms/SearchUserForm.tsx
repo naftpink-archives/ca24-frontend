@@ -99,7 +99,10 @@ const SearchUserForm: React.FC = () => {
 
     return (
         <div className="text-center justify-center">
-            <form onSubmit={handleSubmit}>
+            <form
+                onSubmit={handleSubmit}
+                className="mx-auto mt-4 w-full max-w-sm text-left"
+            >
                 <FormInputComponent
                     type="text"
                     text={t("forms.username")}
@@ -118,7 +121,10 @@ const SearchUserForm: React.FC = () => {
             {user_details != null && (
                 <>
                     <p>Current user balance: {user_details.balance}</p>
-                    <form onSubmit={updateUserSubmit}>
+                    <form
+                        onSubmit={updateUserSubmit}
+                        className="mx-auto mt-4 w-full max-w-sm text-left"
+                    >
                         <FormInputComponent
                             type="number"
                             text="Balance"

@@ -102,10 +102,15 @@ const LoginForm: React.FC = () => {
 
     return (
         <>
-            {error && <AlertComponent text={text} title="asd" />}
+            {error && (
+                <AlertComponent text={text} title={t("errors.common.error")} />
+            )}
             <div className="text-center justify-center">
                 <p className="mt-2">{t("login_form.text")}</p>
-                <form onSubmit={handleSubmit}>
+                <form
+                    onSubmit={handleSubmit}
+                    className="mx-auto mt-4 w-full max-w-sm text-left"
+                >
                     <FormInputComponent
                         type="text"
                         text={t("forms.username")}

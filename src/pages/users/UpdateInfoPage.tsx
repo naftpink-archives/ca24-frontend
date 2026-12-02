@@ -6,7 +6,7 @@ const UpdateInfoPage: React.FC = () => {
     const { t } = useTranslation();
     return (
         <>
-            <h1 className="text-center text-5xl font-bold">
+            <h1 className="text-center text-3xl font-bold sm:text-5xl">
                 {t("user_dashboard.panel_name")}
             </h1>
             <div className="flex flex-wrap justify-items-center justify-center">
