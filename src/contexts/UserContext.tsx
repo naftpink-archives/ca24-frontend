@@ -9,6 +9,7 @@ import React, {
     useState,
 } from "react";
 import { ApiError, request, TOKEN_STORAGE_KEY, tokenStore } from "../utils/api";
+import { BanInfo, getBan } from "../utils/ban";
 
 export interface UserInt {
     id: number;
@@ -18,6 +19,8 @@ export interface UserInt {
     admin: boolean;
     created_at: number;
     updated_at: number;
+    /** Only sent to admins looking a user up. */
+    ban?: BanInfo | null;
 }
 
 type AuthStatus = "loading" | "ready";
@@ -27,6 +30,9 @@ export interface UserContextProps {
     user: UserInt | null;
     /** "loading" until the stored token (if any) has been checked. */
     status: AuthStatus;
+    /** Set when the server ended the session because the account is banned. */
+    ban: BanInfo | null;
+    dismissBan: () => void;
     /** Store the token, load the user and return it. Throws on failure. */
     login: (token: string) => Promise<UserInt>;
     logout: () => void;
@@ -52,6 +58,7 @@ const fetchCurrentUser = () => request<UserInt>("auth", "/get_user/");
 
 const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
     const [user, setUser] = useState<UserInt | null>(null);
+    const [ban, setBan] = useState<BanInfo | null>(null);
     const [status, setStatus] = useState<AuthStatus>(
         tokenStore.get() ? "loading" : "ready",
     );
@@ -71,9 +78,14 @@ const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
             setUser(current);
             return current;
         } catch (error) {
-            // An expired or revoked token ends the session. Any other failure
-            // (server down, offline) keeps it, so a blip does not log you out.
-            if (
+            // A ban, an expired token or a revoked one ends the session. Any
+            // other failure (server down, offline) keeps it, so a blip does
+            // not log you out.
+            const banInfo = getBan(error);
+            if (banInfo) {
+                logout();
+                setBan(banInfo);
+            } else if (
                 error instanceof ApiError &&
                 (error.status === 401 || error.status === 403)
             ) {
@@ -83,10 +95,13 @@ const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
         }
     }, [logout]);
 
+    const dismissBan = useCallback(() => setBan(null), []);
+
     const login = useCallback(async (token: string) => {
         tokenStore.set(token);
         try {
             const current = await fetchCurrentUser();
+            setBan(null);
             setUser(current);
             return current;
         } catch (error) {
@@ -124,8 +139,17 @@ const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
     }, [isSignedIn, refreshUser]);
 
     const value = useMemo(
-        () => ({ user, status, login, logout, refreshUser, setUser }),
-        [user, status, login, logout, refreshUser],
+        () => ({
+            user,
+            status,
+            ban,
+            dismissBan,
+            login,
+            logout,
+            refreshUser,
+            setUser,
+        }),
+        [user, status, ban, dismissBan, login, logout, refreshUser],
     );
 
     return (

@@ -27,6 +27,8 @@ export class ApiError extends Error {
     constructor(
         readonly status: number,
         message: string,
+        /** The parsed error body, when the server sent JSON. */
+        readonly data: unknown = null,
     ) {
         super(message);
         this.name = "ApiError";
@@ -41,7 +43,7 @@ const baseUrls: Record<Service, string | undefined> = {
 };
 
 interface RequestOptions {
-    method?: "GET" | "POST" | "PUT";
+    method?: "GET" | "POST" | "PUT" | "DELETE";
     /** JSON body. A body without an explicit method defaults to POST. */
     body?: unknown;
     /** Send the stored token. Defaults to true. */
@@ -77,7 +79,7 @@ export async function request<T>(
             typeof data.message === "string"
                 ? data.message
                 : response.statusText;
-        throw new ApiError(response.status, message);
+        throw new ApiError(response.status, message, data);
     }
     return data as T;
 }
