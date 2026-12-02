@@ -68,6 +68,9 @@ i18n.use(LanguageDetector)
                         update_info: "Update your data:",
                         update_button: "Update",
                         update_data: "Edit profile",
+                        sign_out_everywhere: "Sign out on all devices",
+                        sign_out_everywhere_hint:
+                            "Ends every session of your account, including this one.",
                         username: "Username: ",
                         balance: "Balance: ",
                         email: "E-mail: ",
@@ -277,6 +280,10 @@ i18n.use(LanguageDetector)
                         update_info: "Zaaktualizuj swoje dane:",
                         update_button: "Zaaktualizuj",
                         update_data: "Edytuj profil",
+                        sign_out_everywhere:
+                            "Wyloguj na wszystkich urządzeniach",
+                        sign_out_everywhere_hint:
+                            "Kończy wszystkie sesje Twojego konta, także tę.",
                         username: "Nazwa użytkownika: ",
                         balance: "Balans: ",
                         email: "Adres email: ",

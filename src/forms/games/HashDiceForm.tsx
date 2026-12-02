@@ -38,6 +38,7 @@ const HashDiceForm: React.FC = () => {
                     onChange={(event) => setBetAmount(event.target.value)}
                     min={5}
                     max={25}
+                    step={0.01}
                     required={true}
                 />
                 <SubmitButtonComponent
