@@ -17,6 +17,7 @@
     "start": "rsbuild dev",
     "build": "rsbuild build",
     "preview": "rsbuild preview",
+    "typecheck": "tsc --noEmit",
     "prettier": "bunx prettier . --write",
     "prepare": "husky"
   },
