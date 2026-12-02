@@ -4,34 +4,64 @@ import { useTranslation } from "react-i18next";
 const FooterComponent: React.FC = () => {
     const [t] = useTranslation();
     return (
-        <footer className="hidden lg:block bg-neutral-900 p-4 fixed bottom-0 w-full">
-            <div className="flex justify-between">
-                <div className="text-white">
+        <footer className="mt-10 border-t border-ink/10 text-sm text-muted">
+            <div className="max-container grid items-start gap-8 py-8 md:grid-cols-[1fr_auto_1fr] md:gap-12">
+                <div className="space-y-1">
+                    <p className="text-base font-bold text-ink">
+                        {t("footer.created_by")}
+                        <a
+                            className="hover:underline"
+                            href="https://github.com/naftpink"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            naftpink
+                        </a>
+                    </p>
+                    <p>{t("footer.copyright")}</p>
+                    <p>{t("footer.demo_notice")}</p>
+                    <p>{t("footer.tagline")}</p>
+                </div>
+
+                <img
+                    src="/logo.png"
+                    alt="Aneta24"
+                    className="hidden h-14 w-14 rounded-xl md:block"
+                />
+
+                <div className="grid grid-cols-2 gap-8 md:justify-self-end">
                     <div>
-                        <p className="inline">{t("footer.created_by")}</p>
-                        <p className="inline font-bold">naft</p>
-                        <br />
-                        <p className="inline">{t("footer.copyright")}</p>
-                    </div>
-                </div>
-
-                <div className="text-white">
-                    <img src="/logo.png" alt="Logo" className="h-16 w-16" />
-                </div>
-
-                <div className="text-white flex justify-between space-x-4">
-                    {/*    <div>
-                        <strong>{t("footer.games.text")}:</strong>
-                        <ul>
-                            <li>{t("footer.games.poker")}</li>
-                            <li>{t("footer.games.roulette")}</li>
+                        <strong className="text-base text-ink">
+                            {t("footer.games.text")}
+                        </strong>
+                        <ul className="mt-2 space-y-1">
+                            <li>{t("games.poker.name")}</li>
+                            <li>
+                                <a
+                                    className="hover:text-ink"
+                                    href="/games/roulette"
+                                >
+                                    {t("games.roulette.name")}
+                                </a>
+                            </li>
+                            <li>{t("games.bingo.name")}</li>
                         </ul>
-                        </div>*/}
-
+                    </div>
                     <div>
-                        <strong>{t("footer.contact.text")}:</strong>
-                        <ul>
-                            <li>{t("footer.contact.email")}: test@test.pl</li>
+                        <strong className="text-base text-ink">
+                            {t("footer.contact.text")}
+                        </strong>
+                        <ul className="mt-2 space-y-1">
+                            <li>
+                                <a
+                                    className="hover:text-ink"
+                                    href="https://github.com/naftpink-archives"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    {t("footer.contact.source")}
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>

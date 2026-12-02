@@ -7,6 +7,9 @@ import { disableReactDevTools } from "@fvilers/disable-react-devtools";
 import { UserProvider } from "./contexts/UserContext";
 import { HelmetProvider } from "react-helmet-async";
 import { HeartbeatProvider } from "./contexts/HeartbeatContext";
+import { applyTheme, getStoredTheme } from "./utils/theme";
+
+applyTheme(getStoredTheme());
 
 const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement,

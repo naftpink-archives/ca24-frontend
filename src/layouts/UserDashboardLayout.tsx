@@ -9,17 +9,17 @@ const FooterComponent = lazy(() => import("../components/FooterComponent"));
 const UserLayout: React.FC = () => {
     const { t } = useTranslation();
     return (
-        <div className="App">
+        <div id="App" className="flex min-h-screen flex-col bg-page text-ink">
             <Helmet>
                 <title>Aneta24 - {t("user_dashboard.panel_name")}</title>
             </Helmet>
-            <header>
-                <UserNavbarComponent />
-            </header>
-            <main>
+            <UserNavbarComponent />
+            <main className="max-container flex-1 py-4 sm:py-6">
                 <Outlet />
             </main>
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense
+                fallback={<div className="p-4 text-center">Loading...</div>}
+            >
                 <FooterComponent />
             </Suspense>
         </div>

@@ -33,10 +33,28 @@ i18n.use(LanguageDetector)
             en: {
                 translation: {
                     main_dashboard: {
+                        menu: "Menu",
+                        toggle_theme: "Switch theme",
+                        top_up_balance: "Top up balance",
+                        coming_soon: "Coming soon",
+
                         home: "Home",
                         login: "Login",
                         register: "Register",
                         logout: "Logout",
+                    },
+                    nav: {
+                        free_wheel: "Free wheel",
+                        favorites: "Favorite games",
+                    },
+                    home: {
+                        bonus: "Bonus",
+                        of_deposit: "of deposit",
+                        top_up_now: "Top up now",
+                        popular_title: "Popular titles",
+                        popular_subtitle: "Our most popular games",
+                        play_now: "Play now",
+                        suggested_games: "Suggested games",
                     },
                     dashboards: {
                         return_to_main_page: "Return to Main Page",
@@ -84,6 +102,7 @@ i18n.use(LanguageDetector)
                         show_alert: "Show Alert",
                     },
                     games: {
+                        poker: { name: "Poker" },
                         text: "Games:",
                         won: "You won",
                         lost: "You lost",
@@ -114,15 +133,11 @@ i18n.use(LanguageDetector)
                         created_by: "Created by: ",
                         copyright:
                             "Copyright © 2023-2024 Aneta24. All Rights Reserved.",
-                        contact: {
-                            text: "Contact",
-                            email: "Email",
-                        },
-                        games: {
-                            text: "Games",
-                            poker: "Poker",
-                            roulette: "Roulette",
-                        },
+                        demo_notice:
+                            "Demo project: AnetaCoin is virtual currency, no real money is involved.",
+                        tagline: "Spin, roll and win AnetaCoin.",
+                        contact: { text: "Contact", source: "Source code" },
+                        games: { text: "Games" },
                     },
                     errors: {
                         common: {
@@ -154,10 +169,28 @@ i18n.use(LanguageDetector)
             pl: {
                 translation: {
                     main_dashboard: {
+                        menu: "Menu",
+                        toggle_theme: "Zmień motyw",
+                        top_up_balance: "Doładuj saldo",
+                        coming_soon: "Wkrótce",
+
                         home: "Strona Główna",
                         login: "Zaloguj się",
                         register: "Zarejestruj się",
                         logout: "Wyloguj się",
+                    },
+                    nav: {
+                        free_wheel: "Darmowe koło",
+                        favorites: "Ulubione gry",
+                    },
+                    home: {
+                        bonus: "Bonus",
+                        of_deposit: "depozytu",
+                        top_up_now: "Doładuj teraz",
+                        popular_title: "Popularne tytuły",
+                        popular_subtitle: "Najpopularniejsze tytuły",
+                        play_now: "Zagraj teraz",
+                        suggested_games: "Proponowane gry",
                     },
                     dashboards: {
                         return_to_main_page: "Powrót na Stronę Główną",
@@ -205,6 +238,7 @@ i18n.use(LanguageDetector)
                         show_alert: "Pokaż Wiadomość",
                     },
                     games: {
+                        poker: { name: "Poker" },
                         text: "Gry:",
                         won: "Wygrałeś",
                         lost: "Przegrałeś",
@@ -234,15 +268,11 @@ i18n.use(LanguageDetector)
                         created_by: "Stworzone przez: ",
                         copyright:
                             "Copyright © 2023-2024 Aneta24. Wszelkie prawa zastrzeżone.",
-                        contact: {
-                            text: "Kontakt",
-                            email: "Adres e-mail",
-                        },
-                        games: {
-                            text: "Gry",
-                            poker: "Poker",
-                            roulette: "Ruletka",
-                        },
+                        demo_notice:
+                            "Projekt demonstracyjny: AnetaCoin to waluta wirtualna, nie dotyczy prawdziwych pieniędzy.",
+                        tagline: "Zakręć, rzuć i wygrywaj AnetaCoin.",
+                        contact: { text: "Kontakt", source: "Kod źródłowy" },
+                        games: { text: "Gry" },
                     },
                     errors: {
                         common: {

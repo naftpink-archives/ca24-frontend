@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Theme tokens (space-separated RGB so Tailwind can apply opacity). */
+:root {
+    --c-page: 23 23 23;
+    --c-surface: 31 31 35;
+    --c-raised: 44 44 50;
+    --c-ink: 255 255 255;
+    --c-muted: 161 161 170;
+    color-scheme: dark;
+}
+
+:root.light {
+    --c-page: 244 244 245;
+    --c-surface: 255 255 255;
+    --c-raised: 228 228 231;
+    --c-ink: 24 24 27;
+    --c-muted: 82 82 91;
+    color-scheme: light;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid #fbbf24;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* Centered page column; the side gutter grows with the viewport. */
+    .max-container {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+}

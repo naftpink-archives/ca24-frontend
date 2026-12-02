@@ -6,14 +6,14 @@ const FooterComponent = lazy(() => import("../components/FooterComponent"));
 
 const RootLayout: React.FC = () => {
     return (
-        <div id="App" className="text-white">
-            <header>
-                <DefaultNavbarComponent />
-            </header>
-            <main>
+        <div id="App" className="flex min-h-screen flex-col bg-page text-ink">
+            <DefaultNavbarComponent />
+            <main className="max-container flex-1 py-4 sm:py-6">
                 <Outlet />
             </main>
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense
+                fallback={<div className="p-4 text-center">Loading...</div>}
+            >
                 <FooterComponent />
             </Suspense>
         </div>
