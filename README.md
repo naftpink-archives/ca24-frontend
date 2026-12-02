@@ -11,7 +11,8 @@ a small multi-service system. This repo is the web client; it talks to the
 
 - Registration, login and a user dashboard with profile editing
 - Roulette and Hash Dice, played against the games service
-- Admin dashboard to look up users and set balances
+- Admin dashboard to look up users, set balances, and ban or unban players
+- A banned player's session ends immediately and a notice explains why
 - Responsive layout: header and pill navigation collapse on phones, game tiles
   reflow from five columns down to two
 - Dark and light theme, remembered between visits
