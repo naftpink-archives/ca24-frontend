@@ -9,9 +9,11 @@ a small multi-service system. This repo is the web client; it talks to the
 
 ## Features
 
-- Registration, login and a user dashboard with profile editing
+- Registration, login and profile editing
+- User dashboard: balance, rounds played, win rate, net result and recent rounds
 - Roulette and Hash Dice, played against the games service
-- Admin dashboard to look up users, set balances, and ban or unban players
+- Admin dashboard: 24-hour and all-time stats (players, rounds, wagered, paid out, house profit) and active bans
+- User manager: searchable, paginated player list with balance, ban controls and round history
 - A banned player's session ends immediately and a notice explains why
 - Responsive layout: header and pill navigation collapse on phones, game tiles
   reflow from five columns down to two
@@ -57,6 +59,8 @@ Run the login and games services too (see their READMEs) to sign in and play.
   startup and every 15 seconds while the tab is visible. An expired token signs
   you out, a network blip does not. Signing in or out in one tab updates the
   others.
+- `src/hooks/useApi.ts` loads data for a component and exposes loading, error
+  and reload, so dashboards show the same states everywhere.
 - `src/hooks/useGameRound.ts` runs one round for any game and exposes a small
   state machine (`idle`, `playing`, `won`, `lost`, `insufficient`, `error`).
 - Colours are CSS variables (`src/main.css`), which is what the theme toggle
