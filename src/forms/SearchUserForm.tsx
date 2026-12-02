@@ -2,149 +2,109 @@ import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import FormInputComponent from "../components/FormInputComponent";
 import SubmitButtonComponent from "../components/SubmitButtonComponent";
+import AlertComponent from "../components/AlertComponent";
 import { UserInt, useUser } from "../contexts/UserContext";
+import { ApiError, request } from "../utils/api";
 
+// Admin tool: look a user up by name and set their balance.
 const SearchUserForm: React.FC = () => {
     const [t] = useTranslation();
-    const { user, setUser, setModbyscript } = useUser();
+    const { user: currentUser, setUser: setCurrentUser } = useUser();
     const [username, setUsername] = useState("");
-    const [user_details, setUserDetails] = useState<UserInt | null>(null);
-    const [success, setSuccess] = useState(false);
-    const [successMessage, setSuccessMessage] = useState("");
-    const [balance, setBalance] = useState<number>(0);
-    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const { value } = event.target;
-        setUsername(value);
-    };
+    const [found, setFound] = useState<UserInt | null>(null);
+    const [balance, setBalance] = useState(0);
+    const [message, setMessage] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
-    const handleInputChange2 = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const value: number = event.target.valueAsNumber;
-        setBalance(value);
-    };
+    const fail = (err: unknown) =>
+        setError(
+            err instanceof ApiError ? err.message : t("errors.common.error"),
+        );
 
-    const getUser = async () => {
-        const token = localStorage.getItem("token");
-        setBalance(0);
+    const handleSearch = async (event: React.FormEvent) => {
+        event.preventDefault();
+        setError(null);
+        setMessage(null);
         try {
-            const response: Response = await fetch(
-                `${process.env.PUBLIC_API_URL}/get_user/${username}`,
-                {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `${token}`,
-                    },
-                },
+            const data = await request<UserInt>(
+                "auth",
+                `/get_user/${encodeURIComponent(username)}`,
             );
-            if (!response.ok) {
-                console.error("Search failed");
-                return;
-            }
-            const data = await response.json();
-            setUserDetails(data);
-            setBalance(data["balance"]);
-        } catch (error) {
-            console.error("Error during login:", error);
+            setFound(data);
+            setBalance(data.balance);
+        } catch (err) {
+            setFound(null);
+            fail(err);
         }
     };
 
-    const updateBalance = async () => {
-        const token = localStorage.getItem("token");
+    const handleBalance = async (event: React.FormEvent) => {
+        event.preventDefault();
+        setError(null);
         try {
-            const formData = {
-                username: username,
-                balance: balance,
-            };
-            const response: Response = await fetch(
-                `${process.env.PUBLIC_API_URL}/manage_balance/`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `${token}`,
-                    },
-                    body: JSON.stringify(formData),
-                },
+            const data = await request<{ message?: string; user: UserInt }>(
+                "auth",
+                "/manage_balance/",
+                { body: { username, balance } },
             );
-            if (!response.ok) {
-                console.error("Balance failed");
-                return;
+            setFound(data.user);
+            setMessage(data.message ?? null);
+            if (currentUser && data.user.id === currentUser.id) {
+                setCurrentUser(data.user);
             }
-            const data = await response.json();
-            if (data["message"]) {
-                setSuccess(true);
-                setSuccessMessage(data["message"]);
-                setUserDetails(data["user"]);
-                if (user_details!!.id == user!!.id) {
-                    setModbyscript(true);
-                    localStorage.setItem("user", JSON.stringify(user_details));
-                    setUser(user);
-                    setModbyscript(false);
-                }
-            }
-        } catch (error) {
-            console.error("Error during login:", error);
+        } catch (err) {
+            fail(err);
         }
-    };
-
-    const updateUserSubmit = (event: React.FormEvent) => {
-        event.preventDefault();
-        updateBalance();
-    };
-
-    const handleSubmit = (event: React.FormEvent) => {
-        event.preventDefault();
-        getUser();
     };
 
     return (
-        <div className="text-center justify-center">
+        <div className="text-center">
+            {error && (
+                <AlertComponent title={t("errors.common.error")} text={error} />
+            )}
             <form
-                onSubmit={handleSubmit}
+                onSubmit={handleSearch}
                 className="mx-auto mt-4 w-full max-w-sm text-left"
             >
                 <FormInputComponent
                     type="text"
                     text={t("forms.username")}
-                    name="username1"
-                    onChange={handleInputChange}
+                    name="username"
+                    onChange={(event) => setUsername(event.target.value)}
                     minLength={2}
                     maxLength={10}
                     required={true}
                 />
-                <br />
                 <SubmitButtonComponent
                     text={t("admin_dashboard.send_button")}
                 />
             </form>
-            <br />
-            {user_details != null && (
+            {found && (
                 <>
-                    <p>Current user balance: {user_details.balance}</p>
+                    <p className="mt-6">
+                        {t("admin_dashboard.current_balance")}: {found.balance}
+                    </p>
                     <form
-                        onSubmit={updateUserSubmit}
+                        onSubmit={handleBalance}
                         className="mx-auto mt-4 w-full max-w-sm text-left"
                     >
                         <FormInputComponent
                             type="number"
-                            text="Balance"
-                            default_value={user_details.balance}
+                            text={t("admin_dashboard.balance")}
+                            default_value={found.balance}
                             name="balance"
-                            onChange={handleInputChange2}
+                            onChange={(event) =>
+                                setBalance(event.target.valueAsNumber)
+                            }
                             required={true}
                         />
-                        <br />
                         <SubmitButtonComponent
                             text={t("admin_dashboard.send_button")}
                         />
                     </form>
                 </>
             )}
-            {success && (
-                <>
-                    <p className="text-center">{successMessage}</p>
-                </>
-            )}
+            {message && <p className="mt-4 text-center">{message}</p>}
         </div>
     );
 };

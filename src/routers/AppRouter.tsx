@@ -17,6 +17,7 @@ const HomePage = lazy(() => import("../pages/HomePage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const LogoutPage = lazy(() => import("../pages/LogoutPage"));
 const RegisterPage = lazy(() => import("../pages/RegisterPage"));
+const TopUpPage = lazy(() => import("../pages/users/TopUpPage"));
 const UpdateInfoPage = lazy(() => import("../pages/users/UpdateInfoPage"));
 const RootLayout = lazy(() => import("../layouts/RootLayout"));
 const UserDashboardLayout = lazy(
@@ -37,7 +38,8 @@ const ErrorNotFoundPage = lazy(
 );
 
 const AppRouter: React.FC = () => {
-    const { user } = useUser();
+    const { user, status } = useUser();
+    if (status === "loading") return <Spinner />;
     return (
         <>
             <Router>
@@ -53,7 +55,14 @@ const AppRouter: React.FC = () => {
                                 path="login"
                                 element={
                                     user ? (
-                                        <Navigate replace to="/" />
+                                        <Navigate
+                                            replace
+                                            to={
+                                                user.admin
+                                                    ? "/admin"
+                                                    : "/dashboard"
+                                            }
+                                        />
                                     ) : (
                                         <LoginPage />
                                     )
@@ -63,7 +72,14 @@ const AppRouter: React.FC = () => {
                                 path="register"
                                 element={
                                     user ? (
-                                        <Navigate replace to="/" />
+                                        <Navigate
+                                            replace
+                                            to={
+                                                user.admin
+                                                    ? "/admin"
+                                                    : "/dashboard"
+                                            }
+                                        />
                                     ) : (
                                         <RegisterPage />
                                     )
@@ -117,7 +133,7 @@ const AppRouter: React.FC = () => {
                         <Route
                             path="/admin/"
                             element={
-                                !user?.admin!! ? (
+                                !user?.admin ? (
                                     <Navigate
                                         replace
                                         to="/errors/access_denied"
@@ -150,10 +166,7 @@ const AppRouter: React.FC = () => {
                             errorElement={<ErrorNotFoundPage />}
                         >
                             <Route index element={<UserDashboardPage />} />
-                            <Route
-                                path="topup"
-                                element={<h1>Placeholder</h1>}
-                            />
+                            <Route path="topup" element={<TopUpPage />} />
                             <Route
                                 path="update_info"
                                 element={<UpdateInfoPage />}

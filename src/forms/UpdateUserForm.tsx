@@ -1,98 +1,90 @@
 import React, { useState } from "react";
-import { useUser } from "../contexts/UserContext";
-import SubmitButtonComponent from "../components/SubmitButtonComponent";
 import { useTranslation } from "react-i18next";
+import { useUser } from "../contexts/UserContext";
+import { useRequiredUser } from "../hooks/useRequiredUser";
+import SubmitButtonComponent from "../components/SubmitButtonComponent";
 import FormInputComponent from "../components/FormInputComponent";
+import AlertComponent from "../components/AlertComponent";
+import { ApiError, request } from "../utils/api";
+import { UserInt } from "../contexts/UserContext";
 
 const UpdateUserForm: React.FC = () => {
-    const { user, setUser, setModbyscript } = useUser();
-    const [newuser, setNewuser] = useState({
-        email: `${user!!.email}`,
-        username: `${user!!.username}`,
-    });
     const [t] = useTranslation();
+    const user = useRequiredUser();
+    const { setUser } = useUser();
+    const [draft, setDraft] = useState({
+        email: user.email,
+        username: user.username,
+    });
+    const [error, setError] = useState<string | null>(null);
+    const [saving, setSaving] = useState(false);
 
-    const send_new_data = async () => {
-        try {
-            const token = localStorage.getItem("token");
-            const response = await fetch(
-                `${process.env.PUBLIC_API_URL}/update_user/`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `${token}`,
-                    },
-                    body: JSON.stringify(newuser),
-                },
-            );
-            if (!response.ok) {
-                console.error("Update failed");
-                return;
-            }
-            const data = await response.json();
-            setModbyscript(true);
-            const new_data = data["new_info"];
-            localStorage.setItem("user", JSON.stringify(new_data));
-            setUser(new_data);
-            setModbyscript(false);
-        } catch (error) {
-            console.error("Failed to change data!");
-        }
-    };
+    const unchanged =
+        draft.username === user.username && draft.email === user.email;
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
-        setNewuser((prevFormData) => ({
-            ...prevFormData,
-            [name]: value,
-        }));
+        setDraft((previous) => ({ ...previous, [name]: value }));
     };
 
-    const handleSubmit = (event: React.FormEvent) => {
+    const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
-        send_new_data();
+        setError(null);
+        setSaving(true);
+        try {
+            const data = await request<{ new_info: UserInt }>(
+                "auth",
+                "/update_user/",
+                { method: "PUT", body: draft },
+            );
+            setUser(data.new_info);
+        } catch (err) {
+            setError(
+                err instanceof ApiError
+                    ? err.message
+                    : t("errors.common.error"),
+            );
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (
-        <>
-            <div className="text-center justify-center">
-                <h1 className="text-2xl font-bold">
-                    {t("user_dashboard.update_info")}
-                </h1>
-                <form
-                    onSubmit={handleSubmit}
-                    className="mx-auto mt-4 w-full max-w-sm text-left"
-                >
-                    <FormInputComponent
-                        type="text"
-                        name="username"
-                        onChange={handleInputChange}
-                        default_value={user!!.username}
-                        minLength={2}
-                        maxLength={10}
-                        text={t("forms.username")}
-                        required={true}
-                    />
-                    <FormInputComponent
-                        type="email"
-                        name="email"
-                        onChange={handleInputChange}
-                        default_value={user!!.email}
-                        text={t("forms.email_address")}
-                        required={true}
-                    />
-                    <br />
-                    <SubmitButtonComponent
-                        text={t("user_dashboard.update_button")}
-                        disabled={
-                            newuser.username == user!!.username &&
-                            newuser.email == user!!.email
-                        }
-                    />
-                </form>
-            </div>
-        </>
+        <div className="text-center">
+            {error && (
+                <AlertComponent title={t("errors.common.error")} text={error} />
+            )}
+            <h1 className="text-2xl font-bold">
+                {t("user_dashboard.update_info")}
+            </h1>
+            <form
+                onSubmit={handleSubmit}
+                className="mx-auto mt-4 w-full max-w-sm text-left"
+            >
+                <FormInputComponent
+                    type="text"
+                    name="username"
+                    onChange={handleInputChange}
+                    default_value={user.username}
+                    minLength={2}
+                    maxLength={10}
+                    text={t("forms.username")}
+                    required={true}
+                />
+                <FormInputComponent
+                    type="email"
+                    name="email"
+                    onChange={handleInputChange}
+                    default_value={user.email}
+                    text={t("forms.email_address")}
+                    required={true}
+                />
+                <SubmitButtonComponent
+                    text={t("user_dashboard.update_button")}
+                    disabled={unchanged || saving}
+                />
+            </form>
+        </div>
     );
 };
 

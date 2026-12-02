@@ -1,18 +1,16 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import constance_variables from "../utils/constance_variables";
 import { useNavigate } from "react-router-dom";
 import FormInputComponent from "../components/FormInputComponent";
 import SubmitButtonComponent from "../components/SubmitButtonComponent";
 import AlertComponent from "../components/AlertComponent";
-
-const timeout = constance_variables.timeout;
+import { ApiError, request } from "../utils/api";
 
 const RegisterForm: React.FC = () => {
     const [t] = useTranslation();
     const navigate = useNavigate();
-    const [error, setError] = useState(false);
-    const [text, setText] = useState("");
+    const [error, setError] = useState<string | null>(null);
+    const [submitting, setSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         username: "",
         email: "",
@@ -22,54 +20,43 @@ const RegisterForm: React.FC = () => {
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
-        setFormData((prevFormData) => ({
-            ...prevFormData,
-            [name]: value,
-        }));
+        setFormData((previous) => ({ ...previous, [name]: value }));
     };
 
-    const handleSubmit = (event: React.FormEvent) => {
-        setError(false);
-        setText("");
+    const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        setError(null);
         if (formData.password !== formData.password2) {
+            setError(t("forms.passwords_do_not_match"));
             return;
         }
-        const postData = {
-            username: formData.username,
-            email: formData.email,
-            password: formData.password,
-        };
-        fetch(`${process.env.PUBLIC_API_URL}/register/`, {
-            method: "POST",
-            headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(postData),
-        }).then((response: Response) => {
-            if (!response.ok) {
-                setText("Error!");
-                setError(true);
-                return;
-            }
-            const json_resp = response.json();
-            json_resp.then((respData) => {
-                if (respData.message) {
-                    setTimeout(() => {
-                        navigate("/login");
-                    }, timeout);
-                }
+        setSubmitting(true);
+        try {
+            await request("auth", "/register/", {
+                body: {
+                    username: formData.username,
+                    email: formData.email,
+                    password: formData.password,
+                },
+                authenticated: false,
             });
-        });
+            navigate("/login");
+        } catch (err) {
+            setError(
+                err instanceof ApiError
+                    ? err.message
+                    : t("errors.common.error"),
+            );
+            setSubmitting(false);
+        }
     };
 
     return (
         <>
             {error && (
-                <AlertComponent text={text} title={t("errors.common.error")} />
+                <AlertComponent title={t("errors.common.error")} text={error} />
             )}
-            <div className="text-center justify-center">
+            <div className="text-center">
                 <p className="mt-2">{t("register_form.text")}</p>
                 <form
                     onSubmit={handleSubmit}
@@ -97,7 +84,6 @@ const RegisterForm: React.FC = () => {
                         name="password"
                         onChange={handleInputChange}
                         minLength={8}
-                        maxLength={20}
                         required={true}
                     />
                     <FormInputComponent
@@ -106,12 +92,11 @@ const RegisterForm: React.FC = () => {
                         name="password2"
                         onChange={handleInputChange}
                         minLength={8}
-                        maxLength={20}
                         required={true}
                     />
-                    <br />
                     <SubmitButtonComponent
                         text={t("register_form.button_text")}
+                        disabled={submitting}
                     />
                 </form>
             </div>

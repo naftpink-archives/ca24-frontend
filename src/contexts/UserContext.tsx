@@ -2,12 +2,15 @@ import React, {
     createContext,
     FC,
     ReactNode,
+    useCallback,
     useContext,
     useEffect,
+    useMemo,
     useState,
 } from "react";
+import { ApiError, request, TOKEN_STORAGE_KEY, tokenStore } from "../utils/api";
 
-interface UserInt {
+export interface UserInt {
     id: number;
     email: string;
     username: string;
@@ -17,66 +20,116 @@ interface UserInt {
     updated_at: number;
 }
 
-interface UserContextProps {
+type AuthStatus = "loading" | "ready";
+
+export interface UserContextProps {
+    /** The signed-in user, or null. Always comes from the server. */
     user: UserInt | null;
-    setUser: React.Dispatch<React.SetStateAction<UserInt | null>>;
-    setModbyscript: React.Dispatch<React.SetStateAction<boolean>>;
-    modbyscript: boolean;
+    /** "loading" until the stored token (if any) has been checked. */
+    status: AuthStatus;
+    /** Store the token, load the user and return it. Throws on failure. */
+    login: (token: string) => Promise<UserInt>;
+    logout: () => void;
+    /** Re-fetch the user (balance, profile). Resolves null if signed out. */
+    refreshUser: () => Promise<UserInt | null>;
+    /** Replace the user with data the server just returned. */
+    setUser: (user: UserInt) => void;
 }
+
+const REFRESH_INTERVAL_MS = 15_000;
 
 const UserContext = createContext<UserContextProps | undefined>(undefined);
 
-export type { UserInt, UserContextProps };
-
-interface UserProviderProps {
-    children: ReactNode;
-}
-
-export const useUser = () => {
-    const context: UserContextProps | undefined = useContext(UserContext);
+export const useUser = (): UserContextProps => {
+    const context = useContext(UserContext);
     if (!context) {
-        throw new Error("useUser can be only used within UserProvider");
+        throw new Error("useUser can only be used within UserProvider");
     }
     return context;
 };
 
-const UserProvider: FC<UserProviderProps> = ({ children }) => {
-    const [modbyscript, setModbyscript] = useState(false);
-    const [user, setUser] = useState<UserInt | null>(
-        JSON.parse(localStorage.getItem("user")!!),
+const fetchCurrentUser = () => request<UserInt>("auth", "/get_user/");
+
+const UserProvider: FC<{ children: ReactNode }> = ({ children }) => {
+    const [user, setUser] = useState<UserInt | null>(null);
+    const [status, setStatus] = useState<AuthStatus>(
+        tokenStore.get() ? "loading" : "ready",
     );
 
-    const handlelocalStorage = (event: StorageEvent) => {
-        if (event.key == "user") {
-            if (modbyscript) return;
-            if (!localStorage.getItem("user")) return;
-            if (!localStorage.getItem("token")) return;
-            if (
-                event.newValue!!.length === 0 ||
-                localStorage.getItem("user")!!.length === 0
-            )
-                return;
-            setModbyscript(true);
-            if (localStorage.getItem("token")) localStorage.removeItem("token");
-            if (localStorage.getItem("user")) localStorage.removeItem("user");
-            if (user) setUser(null);
-            setModbyscript(false);
-        }
-    };
+    const logout = useCallback(() => {
+        tokenStore.clear();
+        setUser(null);
+    }, []);
 
+    const refreshUser = useCallback(async () => {
+        if (!tokenStore.get()) {
+            setUser(null);
+            return null;
+        }
+        try {
+            const current = await fetchCurrentUser();
+            setUser(current);
+            return current;
+        } catch (error) {
+            // An expired or revoked token ends the session. Any other failure
+            // (server down, offline) keeps it, so a blip does not log you out.
+            if (
+                error instanceof ApiError &&
+                (error.status === 401 || error.status === 403)
+            ) {
+                logout();
+            }
+            return null;
+        }
+    }, [logout]);
+
+    const login = useCallback(async (token: string) => {
+        tokenStore.set(token);
+        try {
+            const current = await fetchCurrentUser();
+            setUser(current);
+            return current;
+        } catch (error) {
+            tokenStore.clear();
+            throw error;
+        }
+    }, []);
+
+    // Validate a previously stored token on startup.
     useEffect(() => {
-        window.addEventListener("storage", handlelocalStorage);
-        return () => {
-            window.removeEventListener("storage", handlelocalStorage);
+        refreshUser().finally(() => setStatus("ready"));
+    }, [refreshUser]);
+
+    // Keep tabs in sync: signing in or out in one tab updates the others.
+    useEffect(() => {
+        const onStorage = (event: StorageEvent) => {
+            if (event.key === TOKEN_STORAGE_KEY) {
+                void refreshUser();
+            }
         };
-    }, [user]);
+        window.addEventListener("storage", onStorage);
+        return () => window.removeEventListener("storage", onStorage);
+    }, [refreshUser]);
+
+    // Keep the balance fresh while a user is signed in and the tab is visible.
+    const isSignedIn = user !== null;
+    useEffect(() => {
+        if (!isSignedIn) return;
+        const timer = setInterval(() => {
+            if (document.visibilityState === "visible") {
+                void refreshUser();
+            }
+        }, REFRESH_INTERVAL_MS);
+        return () => clearInterval(timer);
+    }, [isSignedIn, refreshUser]);
+
+    const value = useMemo(
+        () => ({ user, status, login, logout, refreshUser, setUser }),
+        [user, status, login, logout, refreshUser],
+    );
 
     return (
-        <UserContext.Provider
-            value={{ user, setUser, setModbyscript, modbyscript }}
-        >
-            {children}
-        </UserContext.Provider>
+        <UserContext.Provider value={value}>{children}</UserContext.Provider>
     );
 };
 

@@ -62,6 +62,8 @@ i18n.use(LanguageDetector)
                     user_dashboard: {
                         panel_name: "User Dashboard",
                         top_up: "Top up",
+                        top_up_soon:
+                            "Top-ups are coming soon. AnetaCoin is virtual currency.",
                         update_info: "Update your data:",
                         update_button: "Update",
                         update_data: "Edit profile",
@@ -75,10 +77,13 @@ i18n.use(LanguageDetector)
                         panel_name: "Admin Dashboard",
                         user_manager: "User Manager",
                         send_button: "Send!",
+                        current_balance: "Current balance",
+                        balance: "Balance",
                     },
                     forms: {
                         username: "Username",
                         submit: "Submit",
+                        passwords_do_not_match: "Passwords do not match.",
                         email_address: "Email Address",
                         password: "Password",
                         repeat_password: "Repeat password",
@@ -198,6 +203,8 @@ i18n.use(LanguageDetector)
                     user_dashboard: {
                         panel_name: "Panel Użytkownika",
                         top_up: "Doładuj konto",
+                        top_up_soon:
+                            "Doładowania już wkrótce. AnetaCoin to waluta wirtualna.",
                         update_info: "Zaaktualizuj swoje dane:",
                         update_button: "Zaaktualizuj",
                         update_data: "Edytuj profil",
@@ -211,10 +218,13 @@ i18n.use(LanguageDetector)
                         panel_name: "Panel Admina",
                         user_manager: "Zarządzanie Użytkownikami",
                         send_button: "Wyślij!",
+                        current_balance: "Aktualne saldo",
+                        balance: "Saldo",
                     },
                     forms: {
                         username: "Nazwa użytkownika",
                         submit: "Wyślij",
+                        passwords_do_not_match: "Hasła nie są takie same.",
                         email_address: "Adres Email",
                         password: "Hasło",
                         repeat_password: "Powtórz hasło",
