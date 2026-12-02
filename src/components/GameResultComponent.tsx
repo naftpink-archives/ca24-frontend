@@ -14,7 +14,7 @@ const GameResultComponent: React.FC<{ state: RoundState }> = ({ state }) => {
             return <Spinner />;
         case "won":
             return (
-                <p className="mt-4 text-center text-amber-400">
+                <p className="mt-4 text-center text-accent">
                     {t("games.won")} {state.amount} AnetaCoins!
                 </p>
             );

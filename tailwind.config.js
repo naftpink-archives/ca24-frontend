@@ -14,6 +14,7 @@ module.exports = {
         raised: token("raised"),
         ink: token("ink"),
         muted: token("muted"),
+        accent: token("accent"),
       },
     },
   },

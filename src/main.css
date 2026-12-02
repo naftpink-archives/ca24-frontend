@@ -9,6 +9,7 @@
     --c-raised: 44 44 50;
     --c-ink: 255 255 255;
     --c-muted: 161 161 170;
+    --c-accent: 251 191 36;
     color-scheme: dark;
 }
 
@@ -18,6 +19,7 @@
     --c-raised: 228 228 231;
     --c-ink: 24 24 27;
     --c-muted: 82 82 91;
+    --c-accent: 180 83 9;
     color-scheme: light;
 }
 

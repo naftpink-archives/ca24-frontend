@@ -36,7 +36,7 @@ const NavItemComponent = (props: {
                 className={({ isActive }) =>
                     `${itemClasses} ${
                         isActive
-                            ? "bg-raised text-amber-400"
+                            ? "bg-raised text-accent"
                             : "text-ink hover:bg-raised"
                     }`
                 }
