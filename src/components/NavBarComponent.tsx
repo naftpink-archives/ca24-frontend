@@ -17,10 +17,12 @@ const authButtonClasses =
 // links on the first row, then a pill navigation bar. Below the `md`
 // breakpoint the account links collapse into a menu and the pill bar scrolls
 // horizontally instead of wrapping.
-const HeaderComponent: React.FC<{ items: NavItem[]; auth: AuthLink[] }> = ({
-    items,
-    auth,
-}) => {
+const HeaderComponent: React.FC<{
+    items: NavItem[];
+    auth: AuthLink[];
+    /** The top-up call to action; admin pages have no use for it. */
+    showTopUp?: boolean;
+}> = ({ items, auth, showTopUp = true }) => {
     const { t } = useTranslation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { pathname } = useLocation();
@@ -39,12 +41,14 @@ const HeaderComponent: React.FC<{ items: NavItem[]; auth: AuthLink[] }> = ({
                         className="h-12 w-12 rounded-xl sm:h-16 sm:w-16"
                     />
                 </Link>
-                <Link
-                    to="/dashboard/topup"
-                    className="grid h-12 place-items-center rounded-xl bg-yellow-400 px-4 text-sm font-bold text-neutral-900 transition-colors hover:bg-yellow-300 sm:h-14 sm:px-6"
-                >
-                    {t("main_dashboard.top_up_balance")}
-                </Link>
+                {showTopUp && (
+                    <Link
+                        to="/dashboard/topup"
+                        className="grid h-12 place-items-center rounded-xl bg-yellow-400 px-4 text-sm font-bold text-neutral-900 transition-colors hover:bg-yellow-300 sm:h-14 sm:px-6"
+                    >
+                        {t("main_dashboard.top_up_balance")}
+                    </Link>
+                )}
                 <div className="ml-auto flex items-center gap-3">
                     <ThemeToggleComponent />
                     <div className="hidden gap-3 md:flex">
@@ -158,6 +162,7 @@ export const AdminNavbarComponent: React.FC = () => {
 
     return (
         <HeaderComponent
+            showTopUp={false}
             items={[
                 { href: "/", text: t("dashboards.return_to_main_page") },
                 {
